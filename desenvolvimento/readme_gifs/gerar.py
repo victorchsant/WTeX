@@ -169,7 +169,7 @@ with C.servidor() as b:
                 if pg.locator('.ferr-pop').get_by_text('falha em', exact=False).count():
                     break
             g.legenda('It found the wrong step: (x+1)² is not x²+x+1')
-            g.zoom(pg.locator('.ferr-pop').get_by_text('falha em', exact=False), 2.3); g.espera(2600, 2); g.zoom(None)
+            g.zoom((g.vw / 2, g.vh * 0.4), 1.4); g.espera(3000, 2); g.zoom(None)
             salva(g, 'conferir_contas')
         if 'calcular' in CENAS:
             g.quadros = []
@@ -184,14 +184,21 @@ with C.servidor() as b:
 
     if 'grafico' in CENAS:
         pg = C.abre(b, doc)
-        g = Gravador(pg)
         pg.locator('button', has_text='Graphics').first.click(); pg.wait_for_timeout(2500)
         C.esconde_arvore(pg)
-        g.legenda('Function with a parameter: f(x) = sin(a·x)'); g.espera(1000, 1)
-        g.clicar('button:visible:has-text("Function")', apos=900)
-        g.legenda('The slider animates the graph'); g.zoom((170, 190), 2.4)
-        g.clicar('button:visible:has-text("▶")', apos=100); g.zoom((600, 330), 1.6)
-        for _ in range(14):
+        pg.locator('[data-da="modelos"]:visible').click(); pg.wait_for_timeout(1200)
+        pg.get_by_text('Reticulado de subgrupos', exact=False).first.click(); pg.wait_for_timeout(500)
+        pg.locator('button:has-text("Usar este modelo")').first.click(); pg.wait_for_timeout(1800)
+        g = Gravador(pg)
+        g.legenda('2D drawing: diagrams, shapes and 50+ ready-made models'); g.espera(1500, 1)
+        g.legenda('Edit it freely and export as TikZ'); g.espera(1600, 1)
+        g.clicar(pg.locator('button:visible', has_text=re.compile(r'^\W*3D$')).first, apos=2200); g.espera(600, 1)
+        g.legenda('3D drawing: rotate the scene with the mouse'); g.arrastar((300, 320), (560, 260)); g.arrastar((560, 260), (360, 400))
+        g.espera(500, 1)
+        g.clicar(pg.locator('button:visible', has_text='Function').first, apos=1500)
+        g.legenda('Functions with a slider that animates the graph'); g.zoom((170, 190), 1.7)
+        g.clicar('button:visible:has-text("▶")', apos=100); g.zoom((700, 330), 1.4)
+        for _ in range(12):
             pg.wait_for_timeout(260); g.foto(200)
         g.zoom(None)
         salva(g, 'grafico_funcao', cores=64); print('grafico', pg.erros)
@@ -219,25 +226,36 @@ with C.servidor() as b:
         semeia_biblioteca()
         pg.context.close()
         pg = C.abre(b, doc)
+        pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(6000)
         g = Gravador(pg)
-        g.legenda('TexAnalyst: a library of articles, statements and diagrams'); g.espera(800, 1)
-        g.clicar(pg.locator('button', has_text='Library').first, apos=300)
-        pg.wait_for_timeout(5000); g.espera(500, 1)
+        g.legenda('TexAnalyst: a library of articles, statements and diagrams'); g.espera(1200, 1)
         f = [x for x in pg.frames if str(C.PORTA_TA) in x.url][0]
-        g.zoom((750, 130), 1.9); g.legenda('Articles are analysed: theorems, lemmas and definitions are found for you'); g.espera(1800, 1); g.zoom(None)
+        g.legenda('Articles are analysed: theorems, lemmas and definitions are found for you'); g.espera(1800, 1)
         g.clicar(f.locator('button, a, [role=tab]', has_text='Enunciados').first, apos=900)
-        g.legenda('Every statement, filtered by type and by article'); g.zoom((700, 250), 1.7); g.espera(1500, 1)
-        g.zoom(None)
-        g.clicar(f.locator('a', has_text='Abrir no artigo').first, apos=1500); g.legenda('And each one opens in its source PDF'); g.espera(1800, 1)
+        g.legenda('Every statement, filtered by type and by article'); g.espera(2000, 1)
+        g.clicar(f.locator('a', has_text='Diagramas').first, apos=1500)
+        ops = f.eval_on_selector_all('select option', "os => os.map(o => o.textContent)")
+        alvo = [o for o in ops if 'Cauchy' in o]
+        if alvo:
+            f.locator('select').last.select_option(label=alvo[0]); pg.wait_for_timeout(4500)
+        g.legenda('Diagrams of how statements relate to each other')
+        formas = f.locator('#b-form').evaluate("s => [...s.options].map(o => [o.value, o.textContent])")
+        curva = [v for v, n in formas if 'curv' in n.lower()]
+        if curva:
+            f.locator('#b-form').select_option(value=curva[0]); pg.wait_for_timeout(1200)
+        f.locator('#b-fit').click(); pg.wait_for_timeout(1500); g.espera(1500, 1)
+        f.locator('#b-anim').select_option(value='cometa'); pg.wait_for_timeout(300)
+        g.legenda('Animated arrows show the flow of the argument')
+        for _ in range(16):
+            pg.wait_for_timeout(200); g.foto(160)
         salva(g, 'capa_biblioteca'); print('biblioteca', pg.erros)
-        pg.context.close()
 
     if 'wgeometry' in CENAS:
         pg = C.abre(b, doc)
+        pg.locator('button', has_text='Graphics').first.click(); pg.wait_for_timeout(1500); C.esconde_arvore(pg)
+        pg.locator('button:visible', has_text=re.compile(r'^\W*3D$')).first.click(); pg.wait_for_timeout(2500)
         g = Gravador(pg)
-        g.clicar(pg.locator('button', has_text='Graphics').first, apos=1500); C.esconde_arvore(pg)
-        g.legenda('Wgeometry: 2D and 3D drawing, functions and simulations'); g.espera(900, 1)
-        g.clicar(pg.locator('button:visible', has_text=re.compile(r'^\W*3D$')).first, apos=2200); g.espera(700, 1)
+        g.legenda('Wgeometry: 2D and 3D drawing, functions and simulations'); g.espera(1500, 1)
         g.legenda('Rotate the 3D scene with the mouse'); g.arrastar((260, 300), (460, 250)); g.arrastar((460, 250), (330, 380))
         g.clicar(pg.locator('button:visible', has_text='Simulation').first, apos=2000)
         g.clicar(pg.locator('button:visible', has_text=re.compile(r'^\W*Cena 2D$')).first, apos=1200)
@@ -254,10 +272,10 @@ with C.servidor() as b:
 
     if 'lrender' in CENAS:
         pg = C.abre(b, doc)
+        pg.locator('button', has_text='Animation').first.click(); pg.wait_for_timeout(1500); C.esconde_arvore(pg)
+        pg.locator('button:visible', has_text='Editor de Vídeo').first.click(); pg.wait_for_timeout(3000)
         g = Gravador(pg)
-        g.clicar(pg.locator('button', has_text='Animation').first, apos=1500); C.esconde_arvore(pg)
-        g.legenda('LRender: presentations and mathematics videos'); g.espera(900, 1)
-        g.clicar(pg.locator('button:visible', has_text='Editor de Vídeo').first, apos=2500)
+        g.legenda('LRender: presentations and mathematics videos'); g.espera(1500, 1)
         g.legenda('Formulas, animated graphs and narration on a timeline'); g.espera(1000, 1)
         fl = [x for x in pg.frames if '/lr/' in x.url][0]
         g.clicar(fl.get_by_text('Traçar uma função', exact=False), apos=1500); g.espera(900, 1)
