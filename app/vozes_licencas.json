@@ -1,0 +1,386 @@
+{
+ "lido_em": "2026-11-25",
+ "fonte": "MODEL_CARD de cada voz em huggingface.co/rhasspy/piper-voices",
+ "vozes": {
+  "de_DE-eva_k-x_low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/"
+  },
+  "de_DE-karlsson-low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/"
+  },
+  "de_DE-kerstin-low": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/rhasspy/dataset-voice-kerstin"
+  },
+  "de_DE-kerstin-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "de_DE-mls-medium": {
+   "licenca": "CC-BY 4.0",
+   "classe": "credito",
+   "fonte": "http://openslr.org/94/"
+  },
+  "de_DE-pavoque-low": {
+   "licenca": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "classe": "nc",
+   "fonte": "https://github.com/marytts/pavoque-data"
+  },
+  "de_DE-ramona-low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/"
+  },
+  "de_DE-thorsten-high": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/thorstenMueller/Thorsten-Voice"
+  },
+  "de_DE-thorsten-low": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/thorstenMueller/Thorsten-Voice"
+  },
+  "de_DE-thorsten-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/thorstenMueller/Thorsten-Voice"
+  },
+  "de_DE-thorsten_emotional-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/thorstenMueller/Thorsten-Voice"
+  },
+  "en_GB-alan-low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic3-voices/blob/master/voices/en_UK/apope_low"
+  },
+  "en_GB-alan-medium": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic3-voices/blob/master/voices/en_UK/apope_low"
+  },
+  "en_GB-alba-medium": {
+   "licenca": "https://creativecommons.org/licenses/by/4.0/",
+   "classe": "credito",
+   "fonte": "https://datashare.ed.ac.uk/handle/10283/3270"
+  },
+  "en_GB-aru-medium": {
+   "licenca": "https://creativecommons.org/licenses/by/4.0/",
+   "classe": "credito",
+   "fonte": "https://www.liverpool.ac.uk/architecture/research/acoustics-research-unit/speech-corpus/"
+  },
+  "en_GB-cori-high": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://librivox.org"
+  },
+  "en_GB-cori-medium": {
+   "licenca": "CC BY 4.0 (Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation)",
+   "classe": "credito",
+   "fonte": "https://www.openslr.org/109/"
+  },
+  "en_GB-jenny_dioco-medium": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/dioco-group/jenny-tts-dataset"
+  },
+  "en_GB-northern_english_male-medium": {
+   "licenca": "CC-BY-SA 4.0 International",
+   "classe": "sa",
+   "fonte": "http://www.openslr.org/83/"
+  },
+  "en_GB-semaine-medium": {
+   "licenca": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "classe": "nc",
+   "fonte": "https://github.com/marytts/dfki-semaine-data"
+  },
+  "en_GB-southern_english_female-low": {
+   "licenca": "CC-BY-SA 4.0 International",
+   "classe": "sa",
+   "fonte": "http://www.openslr.org/83/"
+  },
+  "en_GB-vctk-medium": {
+   "licenca": "https://creativecommons.org/licenses/by/4.0/",
+   "classe": "credito",
+   "fonte": "https://datashare.ed.ac.uk/handle/10283/3443"
+  },
+  "en_US-amy-low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic3-voices"
+  },
+  "en_US-amy-medium": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic3-voices"
+  },
+  "en_US-arctic-medium": {
+   "licenca": "The seven original CMU ARCTIC speakers (awb, bdl, clb, jmk, ksp, rms, slt) are under the C",
+   "classe": "indefinida",
+   "fonte": "http://www.festvox.org/cmu_arctic/"
+  },
+  "en_US-bryce-medium": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": ""
+  },
+  "en_US-danny-low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic3-voices"
+  },
+  "en_US-hfc_female-medium": {
+   "licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en",
+   "classe": "nc",
+   "fonte": "https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/"
+  },
+  "en_US-hfc_male-medium": {
+   "licenca": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en",
+   "classe": "nc",
+   "fonte": "https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/"
+  },
+  "en_US-hifi_tts_92-medium": {
+   "licenca": "CC BY 4.0 (Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation)",
+   "classe": "credito",
+   "fonte": "https://www.openslr.org/109/"
+  },
+  "en_US-joe-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "en_US-john-medium": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://librivox.org"
+  },
+  "en_US-kathleen-low": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/rhasspy/dataset-voice-kathleen"
+  },
+  "en_US-kathleen-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "en_US-kristin-medium": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://librivox.org"
+  },
+  "en_US-kusal-medium": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://github.com/MycroftAI/mimic2"
+  },
+  "en_US-l2arctic-medium": {
+   "licenca": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "classe": "nc",
+   "fonte": "https://www.isca-speech.org/archive/interspeech_2018/zhao18b_interspeech.html"
+  },
+  "en_US-lessac-high": {
+   "licenca": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
+   "classe": "indefinida",
+   "fonte": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/"
+  },
+  "en_US-lessac-low": {
+   "licenca": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
+   "classe": "indefinida",
+   "fonte": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/"
+  },
+  "en_US-lessac-medium": {
+   "licenca": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
+   "classe": "indefinida",
+   "fonte": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/"
+  },
+  "en_US-libritts-high": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "http://www.openslr.org/60/"
+  },
+  "en_US-libritts_r-medium": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "http://www.openslr.org/141/"
+  },
+  "en_US-ljspeech-high": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://keithito.com/LJ-Speech-Dataset/"
+  },
+  "en_US-ljspeech-medium": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://keithito.com/LJ-Speech-Dataset/"
+  },
+  "en_US-mike-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "en_US-norman-medium": {
+   "licenca": "public domain",
+   "classe": "livre",
+   "fonte": "https://librivox.org"
+  },
+  "en_US-reza_ibrahim-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://huggingface.co/datasets/mah92/Hedayatfar-Persian-Quran-Audio-Dataset"
+  },
+  "en_US-ryan-high": {
+   "licenca": "CC BY-NC-SA 4.0",
+   "classe": "nc",
+   "fonte": "https://www.kaggle.com/datasets/roholazandie/ryanspeech"
+  },
+  "en_US-ryan-low": {
+   "licenca": "CC BY-NC-SA 4.0",
+   "classe": "nc",
+   "fonte": "https://www.kaggle.com/datasets/roholazandie/ryanspeech"
+  },
+  "en_US-ryan-medium": {
+   "licenca": "CC BY-NC-SA 4.0",
+   "classe": "nc",
+   "fonte": "https://www.kaggle.com/datasets/roholazandie/ryanspeech"
+  },
+  "en_US-sam-medium": {
+   "licenca": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "classe": "credito",
+   "fonte": "https://github.com/Sam-Accenture-Non-Binary-Voice/non-binary-voice-files"
+  },
+  "es_AR-daniela-high": {
+   "licenca": "Attribution-ShareAlike 4.0 International",
+   "classe": "sa",
+   "fonte": "https://www.openslr.org/61/"
+  },
+  "es_ES-carlfm-x_low": {
+   "licenca": "Public domain",
+   "classe": "livre",
+   "fonte": "https://github.com/carlfm01/my-speech-datasets"
+  },
+  "es_ES-davefx-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "es_ES-mls_10246-low": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "http://www.openslr.org/94/"
+  },
+  "es_ES-mls_9972-low": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "http://www.openslr.org/94/"
+  },
+  "es_ES-sharvard-medium": {
+   "licenca": "http://creativecommons.org/licenses/by/3.0/",
+   "classe": "credito",
+   "fonte": "https://datashare.ed.ac.uk/handle/10283/574"
+  },
+  "es_MX-ald-medium": {
+   "licenca": "http://unlicense.org",
+   "classe": "livre",
+   "fonte": "https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset"
+  },
+  "es_MX-ald-x_low": {
+   "licenca": "não informada",
+   "classe": "indefinida",
+   "fonte": ""
+  },
+  "es_MX-claude-high": {
+   "licenca": "apache-2.0",
+   "classe": "credito",
+   "fonte": "https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish"
+  },
+  "fr_FR-gilles-low": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://www.kaggle.com/datasets/bryanpark/french-single-speaker-speech-dataset"
+  },
+  "fr_FR-mls-medium": {
+   "licenca": "CC-BY 4.0",
+   "classe": "credito",
+   "fonte": "http://openslr.org/94/"
+  },
+  "fr_FR-mls_1840-low": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "http://www.openslr.org/94/"
+  },
+  "fr_FR-siwis-low": {
+   "licenca": "CC-BY 4.0",
+   "classe": "credito",
+   "fonte": "https://datashare.is.ed.ac.uk/handle/10283/2353"
+  },
+  "fr_FR-siwis-medium": {
+   "licenca": "CC-BY 4.0",
+   "classe": "credito",
+   "fonte": "https://datashare.is.ed.ac.uk/handle/10283/2353"
+  },
+  "fr_FR-tom-medium": {
+   "licenca": "AGPLv3",
+   "classe": "agpl",
+   "fonte": "https://git.bksp.space/Tjiho/French-tts-model-piper"
+  },
+  "fr_FR-upmc-medium": {
+   "licenca": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "classe": "sa",
+   "fonte": "https://github.com/marytts/upmc-pierre-data"
+  },
+  "it_IT-paola-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "it_IT-riccardo-x_low": {
+   "licenca": "See URL",
+   "classe": "indefinida",
+   "fonte": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/"
+  },
+  "it_IT-serena-high": {
+   "licenca": "CC-BY-4.0",
+   "classe": "credito",
+   "fonte": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h"
+  },
+  "it_IT-serena-medium": {
+   "licenca": "CC-BY-4.0",
+   "classe": "credito",
+   "fonte": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h"
+  },
+  "pt_BR-cadu-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "pt_BR-edresson-low": {
+   "licenca": "CC BY 4.0",
+   "classe": "credito",
+   "fonte": "https://github.com/Edresson/TTS-Portuguese-Corpus"
+  },
+  "pt_BR-faber-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "pt_BR-jeff-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  "pt_PT-tugão-medium": {
+   "licenca": "CC0",
+   "classe": "livre",
+   "fonte": "https://github.com/OHF-Voice/voice-datasets"
+  }
+ }
+}

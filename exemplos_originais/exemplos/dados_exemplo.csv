@@ -1,0 +1,5 @@
+Método;Erro (%);Tempo (s);Observação
+Newton;0,12;1,5;converge rápido
+Secante;0,25;2,1;sem derivada
+Bisseção;1,40;9,8;sempre converge
+Ponto fixo;3,05;4,2;depende de g & contração

@@ -1,0 +1,22 @@
+{
+  "nome": "WTeX",
+  "versao": "0.1 (em desenvolvimento)",
+  "descricao": "Editor de LaTeX com modos Visual, Híbrido e TeX, gráficos 2D/3D, animações, ferramentas de cálculo e biblioteca de artigos (TexAnalyst), tudo rodando localmente.",
+  "repositorio": "",
+  "licenca": "AGPL-3.0-or-later (versão 3 ou posterior), com permissão adicional para o que o usuário gera",
+  "autor": "Víctor Chaves Santos",
+  "contato": "",
+  "creditos": [
+    "KaTeX e MathLive (MIT)",
+    "pywebview (BSD-3-Clause), Bottle (MIT), pythonnet (MIT)",
+    "SymPy, NumPy e Matplotlib (BSD e PSF)",
+    "PyMuPDF (AGPL-3.0), pypdfium2 (BSD/Apache), pdfminer.six (MIT)",
+    "Tradução: modelos OPUS-MT empacotados pelo Argos Translate (CC-BY 4.0); CTranslate2 (MIT); SentencePiece (Apache-2.0)",
+    "OCR: TexTeller (Apache-2.0), pix2text-mfr (MIT)",
+    "Gramática: LanguageTool (LGPL-2.1), Harper (Apache-2.0)",
+    "Verificação formal: Lean e Mathlib (Apache-2.0)",
+    "Vozes: Kokoro (Apache-2.0; instala phonemizer e eSpeak NG, GPL-3.0) e Piper (GPL-3.0; cada voz tem a própria licença)",
+    "TikZ Editor de Dominik Peters (MIT)",
+    "Lista completa: THIRD_PARTY.md"
+  ]
+}

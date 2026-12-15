@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TexAnalyst</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="sm-ctrl" hidden>
+  <button id="sm-min" title="Minimizar" aria-label="Minimizar">&#8211;</button>
+  <button id="sm-max" title="Maximizar" aria-label="Maximizar">&#9633;</button>
+  <button id="sm-fechar" title="Fechar" aria-label="Fechar">&#10005;</button>
+</div>
+<div id="sm-alca" hidden></div>
+<div id="sm-bordas" hidden><i data-b="n"></i><i data-b="s"></i><i data-b="e"></i><i data-b="w"></i><i data-b="ne"></i><i data-b="nw"></i><i data-b="se"></i><i data-b="sw"></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/"><img class="logo" src="logo.png" alt=""><span>TexAnalyst</span></a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-t="lib">📚 Biblioteca</a>
+      <a href="#/enunciados" data-t="enun">📖 Enunciados</a>
+      <a href="#/diagramas" data-t="dg">🕸️ Diagramas</a>
+      <a href="#/construtor" data-t="tex">🛠️ Construtor</a>
+    </nav>
+    <div class="top-act">
+      <span class="pilula" id="status" title="Tudo é salvo automaticamente em dados/">pronto</span>
+      <button class="icone" id="motores" title="Motores de OCR de fórmulas: escolher, baixar ou remover" aria-label="Motores de OCR">OCR</button>
+      <button class="icone" id="abas-org" title="Organizar as abas: arraste, ou clique numa aba para levá-la ao meio da barra" aria-label="Organizar abas">⇅</button>
+      <button class="icone" id="rotulos" title="Rótulos extras: mostrar ou esconder" aria-label="Rótulos extras" aria-haspopup="true">🏷</button>
+      <button class="icone" id="estilo" title="Estilo das caixas: arredondado ou reto (pontas)" aria-label="Estilo das caixas">▢</button>
+      <button class="icone" id="tema" title="Tema: automático / claro / escuro" aria-label="Tema">🌓</button>
+    </div>
+  </div>
+</header>
+<main id="view" class="main"></main>
+<div id="tarefas" class="tarefas" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="app.js"></script>
+<script src="rotas.js"></script>
+<script src="diagramas.js"></script>
+<script src="tex.js"></script>
+<script>render();</script>
+</body>
+</html>

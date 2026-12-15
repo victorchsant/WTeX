@@ -1,0 +1,11 @@
+# termos em português
+subharmônica subharmônicas subharmônico subharmônicos superharmônica superharmônicas superharmônico superharmônicos harmônica
+homeomorfismo homeomorfismos homeomorfa homeomorfas homeomorfo homeomorfos difeomorfismo difeomorfismos difeomorfa difeomorfo isomorfismo isomorfismos isomorfa isomorfo isométrica isométrico isométricas isometria
+holomorfa holomorfas holomorfo holomorfos meromorfa meromorfas meromorfo analiticidade bijetiva bijetivas bijetivo bijetivos injetiva injetivas injetivo injetivos sobrejetiva sobrejetivas sobrejetivo sobrejetivos
+equicontínua equicontínuas equicontínuo equicontínuos equilimitada uniformemente compacidade compacta conexidade convexidade côncava semicontínua semicontinuidade monótona monotonia
+autovalor autovalores autovetor autovetores autoespaço autofunção autofunções laplaciano hessiano jacobiano wronskiano gradiente divergente rotacional
+integrável integráveis mensurável mensuráveis mensurabilidade diferenciável diferenciáveis diferenciabilidade contínua continuamente
+esparsidade ortogonalidade ortonormal ortonormais ortogonais coercividade coerciva elíptica parabólica hiperbólica
+funcional funcionais espectral semigrupo semigrupos resolvente resolventes pré-compacto precompacto fecho interior
+estocástico estocástica martingale martingales ergódico ergódica
+Navier--Stokes

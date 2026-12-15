@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+  \begin{axis}[xlabel=$x$, ylabel=$y$, legend pos=north west, grid=major, width=10cm, height=6cm]
+    \addplot[blue, thick, domain=0:6, samples=100] {x^2/6};
+    \addplot[red, thick, dashed, domain=0:6, samples=100] {2*sin(deg(x))+3};
+    \legend{$x^2/6$, $2\sin x+3$}
+  \end{axis}
+\end{tikzpicture}

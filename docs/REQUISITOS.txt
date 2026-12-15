@@ -1,0 +1,96 @@
+WTeX — REQUISITOS E RECOMENDAÇÕES DE MÁQUINA
+=============================================
+Atualizado em 23/11/2026 (WTeX em desenvolvimento, versão 0.1).
+
+Como ler este documento
+-----------------------
+ [medido]    = número medido no computador de desenvolvimento (Intel Core i5-7200U, 2 núcleos / 4 threads, 7,9 GB de RAM, SSD, Windows 10).
+ [informado] = número informado pelo próprio programa ou pelo site do componente (não medido aqui).
+ [estimado]  = estimativa razoável a partir dos números medidos; confirme na sua máquina.
+
+O WTeX roda inteiro no seu computador (servidor local + janela). Nada do documento sai da máquina, a menos que você baixe componentes (LaTeX, modelos de OCR,
+LanguageTool…) — a internet só é usada para esses downloads e para instalar pacotes LaTeX que faltarem.
+
+
+1. MÍNIMO (funciona, com limitações)
+------------------------------------
+ Sistema ........ Windows 10 64-bit (ou mais novo). O código é em Python e HTML e foi testado só no Windows; Linux/macOS não foram testados.
+ Processador .... 2 núcleos, ~2,5 GHz (como o i5-7200U) [medido: dá para trabalhar].
+ Memória ........ 4 GB de RAM.  Com 4 GB: edição, PDF e compilação funcionam; NÃO ligue ao mesmo tempo o LanguageTool, o OCR TexTeller e o WLean.
+ Disco .......... 5 GB livres, de preferência SSD (HD comum deixa a compilação e a abertura de PDFs mais lentas).
+ Tela ........... 1280 x 720. Em janela estreita o WTeX reorganiza as barras, mas fica apertado.
+ Software ....... Python 3.10 ou mais novo + MiKTeX (ou TeX Live) para gerar PDF.  Navegador Edge/WebView2 (já vem no Windows 10/11) para a janela sem moldura.
+ O que fica de fora com o mínimo:
+   - LanguageTool (revisão de gramática): use o revisor "Regras do WTeX (embutido)", que não pede nada.
+   - OCR de fórmulas TexTeller (~2 GB de memória): use o motor leve pix2text-mfr ou o rapid_latex_ocr.
+   - WLean/Lean (verificação formal): precisa de ~10 GB de disco [medido: a pasta dados/wlean tem 10,2 GB].
+   - Documentos muito grandes (milhares de páginas) e muitos arquivos abertos ao mesmo tempo.
+
+
+2. IDEAL (tudo ligado, sem espera)
+----------------------------------
+ Sistema ........ Windows 11 64-bit atualizado.
+ Processador .... 4 núcleos físicos ou mais (Core i5/Ryzen 5 recentes). Compilação LaTeX e OCR usam 1–2 núcleos; vários processos rodam juntos.
+ Memória ........ 16 GB de RAM (8 GB já ajuda muito). Referência medida: LanguageTool (Java) usa ~1,0 GB sozinho [medido]; TexTeller pede ~2 GB [informado pelo programa].
+ Disco .......... SSD NVMe com 30 GB livres: LaTeX (MiKTeX/TeX Live) + LanguageTool (400 MB descompactado) + modelos de OCR (1,3 GB) + Pandoc (230 MB) + WLean/Lean (10 GB)
+                  + caches de PDF e de compilação (cada documento grande guarda 300–500 MB em dados/build) [medido].
+ Tela ........... 1920 x 1080 ou maior; o PDF e o Visual lado a lado pedem largura. Telas de alta densidade (DPR 1,5–2) ganham PDF mais nítido automaticamente (até 400 dpi).
+ Software ....... Python 3.10+, MiKTeX atualizado, Java 17+ (o WTeX acha o do Android Studio, Adoptium, Microsoft etc., ou baixa um só para ele),
+                  pacote Python pypdfium2 (páginas do PDF 5 a 9 vezes mais rápidas: ~0,1–0,2 s por página contra ~1 s com o pdftoppm) [medido].
+ Placa de vídeo . Não é necessária. Os gráficos 3D e as simulações usam a CPU (canvas/pygame).
+
+
+3. TEMPOS DE REFERÊNCIA (máquina de desenvolvimento = perto do mínimo)
+----------------------------------------------------------------------
+ Compilar um documento pequeno (1 página) .................... ~1,1 s por passada do pdflatex (a 2ª compilação do mesmo arquivo: ~1,5 s no total) [medido]
+ Compilar 2 mil linhas / 137 páginas (233 KB) ................ 7,4 s na primeira vez (o LaTeX roda 3 vezes por causa de sumário e referências), 2,6 s nas seguintes [medido]
+ Compilar 7 mil linhas / 437 páginas (751 KB) ................ 14,6 s na primeira vez, 6,6 s nas seguintes [medido]
+ Abrir o texto de 7 mil linhas no modo Visual ................ 0,4 s [medido]
+ Digitar em um texto de 7 mil linhas ......................... menos de 40 ms por tecla; congelamento de ~300 ms depois de parar de digitar (141 ms com 2 mil linhas) [medido]
+ Abrir 30 arquivos .tex de 2–3 mil linhas .................... ~190 ms cada; +36 MB de memória; trocar de aba ~40 ms [medido]
+ Desenho TikZ (aba Gráfico) .................................. ~2 s por desenho (7 s quando o preâmbulo é novo), 3,6 s com 400 elementos [medido]
+ Gráfico matplotlib .......................................... 2–3 s por execução [medido]
+ Página do PDF na tela ....................................... 0,16–0,45 s por página nova com pypdfium2 [medido]
+ LanguageTool: ligar o servidor .............................. ~5 s [medido]; 1ª verificação de cada idioma 9–22 s (carrega as regras), depois 0,2–1,5 s [medido]
+ TexAnalyst (Biblioteca): ligar o servidor ................... ~1,1 s [medido]
+ Com 4 núcleos/16 GB espere tempos menores [estimado]; com HD comum e 4 GB, maiores [estimado].
+
+
+4. USO DE DISCO POR COMPONENTE (aproximado)
+-------------------------------------------
+ WTeX (programa) ............................. algumas dezenas de MB
+ MiKTeX (básico + pacotes sob demanda) ....... 1–3 GB [estimado; vem do site do MiKTeX]
+ LanguageTool 6.9 ............................ 262 MB baixados, ~400 MB descompactados [medido]
+ Java 17 (só se você não tiver) .............. ~55 MB [informado]
+ Harper (revisor de inglês, opcional) ......... ~15 MB, sem Java e sem memória relevante [informado pelo site do projeto; testado: ~1 s na primeira verificação, 0,04 s depois]
+ pypdfium2 ................................... poucos MB
+ Modelos de OCR: TexTeller 1,25 GB; pix2text-mfr 120 MB; rapid_latex_ocr já incluso [informado pelo programa]
+ Pandoc (conversões) ......................... 230 MB [medido]
+ WLean (Lean 4 + Mathlib) .................... ~10 GB [medido]
+ Caches: dados/build (PDF e imagens das páginas por documento) 300–500 MB cada documento grande [medido]; formatos do TikZ 16 MB cada (até 6) [medido]
+
+
+5. USO DE MEMÓRIA (aproximado, com o WTeX aberto)
+-------------------------------------------------
+ Servidor Python do WTeX ..................... 80–120 MB [medido: 78 MB]
+ Janela/Navegador (interface) ................ 200–500 MB, cresce com PDFs longos; páginas longe da tela são descarregadas [medido: heap JS 55–90 MB]
+ LanguageTool (Java) ......................... ~1,0 GB enquanto ligado (desliga sozinho após 15 min sem uso) [medido]
+ TexTeller (OCR) ............................. ~2 GB durante a leitura [informado]
+ pdflatex .................................... 100–300 MB por compilação [estimado]
+
+
+6. DICAS PARA MÁQUINAS MAIS FRACAS
+---------------------------------
+ - Em Ferramentas > Gramática, escolha o revisor "Regras do WTeX (embutido)" e desligue a verificação automática.
+ - Em Motores de OCR, prefira pix2text-mfr (rápido e leve) ao TexTeller.
+ - Mantenha poucos PDFs/arquivos grandes abertos ao mesmo tempo e feche o modo Biblioteca (TexAnalyst) quando não precisar.
+ - Instale o pypdfium2 (pip install pypdfium2): é a maior melhora de rolagem e de nitidez no PDF.
+ - Deixe 5–10 GB livres no disco do sistema: o MiKTeX e os caches crescem com o uso.
+ - Se o disco estiver cheio, apague a pasta dados/build (são só caches; o WTeX recria).
+
+
+7. O QUE AINDA NÃO FOI TESTADO
+------------------------------
+ - Linux e macOS.  - Máquinas com 4 GB de RAM ou HD comum (os mínimos acima são estimativas prudentes, não testes).
+ - Telas 4K / DPR 2 reais (a escolha da resolução do PDF por DPR foi verificada por código, não nessa tela).
+ - Rolagem contínua do PDF com a janela visível em documentos de 500+ páginas.

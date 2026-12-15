@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[brazil]{babel}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{definition}{Definição}
+\newtheorem{remark}{Observação}
+
+\title{Documento de teste das ferramentas}
+\author{WTeX}
+\date{}
+
+\begin{document}
+\maketitle
+
+% Este arquivo tem problemas de propósito: use Ferramentas > Revisar documento.
+% Procure por: referência sem destino, rótulo repetido, citação inexistente, figura faltando,
+% enunciado sem demonstração, notação misturada e frases longas.
+
+\section{Introdução}\label{sec:intro}
+
+Seguimos a abordagem de \cite{knuth1984} e também de \cite{lamport1994}, mas ninguém citou \cite{naoexiste}.
+Veja a Seção~\ref{sec:resultados} e a Seção~\ref{sec:inexistente}.
+A estimativa usa $\epsilon>0$ pequeno e, mais adiante, $\varepsilon$ aparece outra vez, o que mistura as duas grafias do mesmo símbolo.
+
+Esta frase é propositalmente muito longa para que o revisor de estilo aponte o problema, porque ela continua e continua sem nenhum ponto final, acrescentando orações subordinadas, comentários paralelos, exemplos que ninguém pediu, repetições desnecessárias e mais alguns termos soltos até passar de cinquenta e cinco palavras no total.
+
+O método funciona bem porque o método simplifica o problema, e o método também reduz o custo.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figura_que_nao_existe.pdf}
+  \caption{Uma figura que não está na pasta.}
+  \label{fig:falta}
+\end{figure}
+
+\section{Resultados}\label{sec:resultados}
+
+\begin{definition}\label{def:basica}
+Uma função $f$ é \emph{limitada} se $|f(x)|\le M$ para algum $M$.
+\end{definition}
+
+\begin{lemma}\label{lem:um}
+Se $f$ é limitada, então $f^2$ é limitada.
+\end{lemma}
+\begin{proof}
+Pela Definição~\ref{def:basica}, existe $M$ com $|f|\leq M$; logo $f^2\le M^2$.
+\end{proof}
+
+\begin{theorem}[Resultado principal]\label{thm:principal}
+Toda soma de duas funções limitadas é limitada.
+\end{theorem}
+\begin{proof}
+Usamos o Lema~\ref{lem:um} e a Definição~\ref{def:basica}: se $|f|\le M$ e $|g|\le N$, então $|f+g|\le M+N$.
+\end{proof}
+
+\begin{theorem}\label{thm:sem-prova}
+Este teorema não tem demonstração logo depois dele.
+\end{theorem}
+
+\begin{lemma}\label{lem:usa-principal}
+Vale o Teorema~\ref{thm:principal} para somas de três funções.
+\end{lemma}
+\begin{proof}
+Aplique duas vezes o Teorema~\ref{thm:principal}.
+\end{proof}
+
+\begin{equation}\label{eq:repetida}
+a+b=b+a
+\end{equation}
+\begin{equation}\label{eq:repetida}
+ab=ba
+\end{equation}
+
+\begin{remark}\label{rem:solta}
+Esta observação nunca é citada.
+\end{remark}
+
+Os valores variam entre 10-20 e também entre 30--40, e vale $x\leq y$ junto com $y\le z$ e $z \leqslant w$.
+
+\begin{thebibliography}{9}
+\end{thebibliography}
+
+\bibliographystyle{plain}
+\bibliography{ferramentas_testes}
+
+\end{document}

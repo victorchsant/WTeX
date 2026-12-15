@@ -1,0 +1,169 @@
+{
+ "nome": "Exemplo",
+ "largura": 1920,
+ "altura": 1080,
+ "fps": 30,
+ "fundo": "#0b0f1a",
+ "duracao": 0,
+ "trilhas": [
+  {
+   "id": "V2",
+   "nome": "Matemática",
+   "tipo": "video"
+  },
+  {
+   "id": "V1",
+   "nome": "Mídia",
+   "tipo": "video"
+  },
+  {
+   "id": "A1",
+   "nome": "Narração",
+   "tipo": "audio"
+  },
+  {
+   "id": "A2",
+   "nome": "Música / áudio",
+   "tipo": "audio"
+  }
+ ],
+ "clipes": [
+  {
+   "id": "c8yz7l7",
+   "trilha": "V2",
+   "tipo": "texto",
+   "ini": 0.2,
+   "dur": 7.8,
+   "x": 0,
+   "y": -430,
+   "escala": 1,
+   "camada": 0,
+   "fx": {
+    "entrada": "nenhuma",
+    "dEnt": 0.5,
+    "saida": "nenhuma",
+    "dSai": 0.5,
+    "laco": "nenhum",
+    "opac": 1,
+    "giro": 0,
+    "blur": 0,
+    "brilho": 1,
+    "contraste": 1,
+    "satur": 1,
+    "matiz": 0,
+    "cinza": 0,
+    "sepia": 0,
+    "inverter": 0,
+    "sombra": 0
+   },
+   "params": {
+    "texto": "Área sob a parábola",
+    "tam": 84,
+    "cor": "#e8f0ff",
+    "larg": 1400,
+    "anim": "aparecer"
+   }
+  },
+  {
+   "id": "cpefwmp",
+   "trilha": "V2",
+   "tipo": "riemann",
+   "ini": 0.5,
+   "dur": 7.5,
+   "x": -430,
+   "y": 40,
+   "escala": 1,
+   "camada": 1,
+   "fx": {
+    "entrada": "nenhuma",
+    "dEnt": 0.5,
+    "saida": "nenhuma",
+    "dSai": 0.5,
+    "laco": "nenhum",
+    "opac": 1,
+    "giro": 0,
+    "blur": 0,
+    "brilho": 1,
+    "contraste": 1,
+    "satur": 1,
+    "matiz": 0,
+    "cinza": 0,
+    "sepia": 0,
+    "inverter": 0,
+    "sombra": 0
+   },
+   "params": {
+    "f": "x^2",
+    "xmin": -3.5,
+    "xmax": 3.5,
+    "ymin": -1,
+    "ymax": 10,
+    "larg": 406,
+    "cor": "#4aa3ff",
+    "rotulo": "f(x)=x^2",
+    "a": 0,
+    "b": 3,
+    "niveis": "3, 6, 12, 24, 48",
+    "metodo": "esq",
+    "destaque": "#ff9a3c"
+   }
+  },
+  {
+   "id": "c4t5wqu",
+   "trilha": "V2",
+   "tipo": "formula",
+   "ini": 1.32,
+   "dur": 6.68,
+   "x": 430,
+   "y": 40,
+   "escala": 1,
+   "camada": 2,
+   "fx": {
+    "entrada": "nenhuma",
+    "dEnt": 0.5,
+    "saida": "nenhuma",
+    "dSai": 0.5,
+    "laco": "nenhum",
+    "opac": 1,
+    "giro": 0,
+    "blur": 0,
+    "brilho": 1,
+    "contraste": 1,
+    "satur": 1,
+    "matiz": 0,
+    "cinza": 0,
+    "sepia": 0,
+    "inverter": 0,
+    "sombra": 0
+   },
+   "params": {
+    "latex": "\\int_0^3 x^2\\,dx=\\frac{3^3}{3}=9",
+    "tam": 76,
+    "cor": "#e8f0ff",
+    "anim": "escrever"
+   }
+  },
+  {
+   "id": "nar1",
+   "trilha": "A1",
+   "tipo": "audio",
+   "ini": 1.32,
+   "dur": 3.15575,
+   "total": 3.15575,
+   "in": 0,
+   "vol": 1,
+   "arq": "audio/nar_b4e61c064d.wav",
+   "texto": "A integral de xis ao quadrado, de zero a três, vale nove.",
+   "voz": "pm_alex",
+   "vel": 1.1,
+   "x": 0,
+   "y": 0,
+   "escala": 1,
+   "params": {}
+  }
+ ],
+ "fundoTipo": "cor",
+ "fundo2": "#16213a",
+ "fundoAngulo": 135,
+ "fundoAjuste": "cobrir"
+}

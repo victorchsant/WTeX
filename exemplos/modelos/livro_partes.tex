@@ -1,0 +1,59 @@
+\documentclass[12pt,a4paper,twoside,openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{makeidx}
+\makeindex
+
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{proposicao}[teorema]{Proposição}
+\theoremstyle{definition}
+\newtheorem{exemplo}[teorema]{Exemplo}
+
+\title{Introdução à Teoria dos Números}
+\author{Prof. Carla Mendes}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\chapter*{Prefácio}
+Este livro nasceu de notas de aula. \index{notas de aula}
+
+\mainmatter
+\part{Fundamentos}
+\chapter{Divisibilidade}\label{cap:div}
+\section{Primeiras definições}
+Dizemos que $a$ \emph{divide} $b$ e escrevemos $a\mid b$ se existe $k\in\mathbb{Z}$ com $b=ka$.
+
+\begin{teorema}[Algoritmo da divisão]\label{thm:div}
+Dados $a,b\in\mathbb{Z}$ com $b>0$, existem únicos $q,r\in\mathbb{Z}$ tais que $a=bq+r$ e $0\le r<b$.
+\end{teorema}
+\begin{proof}
+Considere o conjunto $S=\{a-bk : k\in\mathbb{Z},\ a-bk\ge 0\}$. Ele é não vazio, logo tem um menor elemento $r$.
+\end{proof}
+
+\begin{exemplo}
+Para $a=17$ e $b=5$ temos $17 = 5\cdot 3 + 2$.
+\end{exemplo}
+
+\chapter{Números primos}
+\section{Infinitude dos primos}
+\begin{proposicao}
+Há infinitos números primos.
+\end{proposicao}
+\begin{proof}
+Se $p_1,\dots,p_n$ fossem todos os primos, o número $p_1\cdots p_n+1$ teria um fator primo diferente deles.
+\end{proof}
+Veja o Teorema~\ref{thm:div} e o Capítulo~\ref{cap:div}.
+
+\part{Aplicações}
+\chapter{Criptografia}
+\section{O sistema RSA}
+Escolha primos $p,q$ e defina $n=pq$. \index{RSA}
+
+\backmatter
+\printindex
+\end{document}

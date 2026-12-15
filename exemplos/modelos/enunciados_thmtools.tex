@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{xcolor}
+
+\declaretheoremstyle[
+  headfont=\bfseries\color{blue!60!black},
+  bodyfont=\itshape,
+  spaceabove=8pt, spacebelow=8pt
+]{estilo-teo}
+\declaretheorem[style=estilo-teo,name=Teorema,numberwithin=section]{teo}
+\declaretheorem[style=estilo-teo,name=Lema,sibling=teo]{lem}
+\declaretheorem[style=definition,name=Definição]{defi}
+\declaretheorem[style=remark,name=Observação,numbered=no]{obs}
+
+\newtheoremstyle{caixa}{8pt}{8pt}{\itshape}{}{\bfseries}{.}{ }{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{caixa}
+\newtheorem{prop}{Proposição}[section]
+\newtheorem{conj}{Conjectura}
+
+\begin{document}
+\section{Enunciados com estilos próprios}
+\begin{defi}[Grupo]
+Um \emph{grupo} é um conjunto $G$ com uma operação associativa, elemento neutro e inversos.
+\end{defi}
+
+\begin{teo}[Lagrange]\label{teo:lagrange}
+Se $H\le G$ e $G$ é finito, então $|H|$ divide $|G|$.
+\end{teo}
+\begin{proof}
+As classes laterais de $H$ particionam $G$ e todas têm $|H|$ elementos.
+\end{proof}
+
+\begin{lem}\label{lem:classes}
+Duas classes laterais à esquerda de $H$ são iguais ou disjuntas.
+\end{lem}
+
+\begin{prop}[Cauchy]
+Se $p$ é primo e $p\mid |G|$, então $G$ tem um elemento de ordem $p$.
+\end{prop}
+
+\begin{conj}
+Todo número par maior que 2 é soma de dois primos.
+\end{conj}
+
+\begin{obs}
+O Teorema~\ref{teo:lagrange} não admite recíproca em geral.
+\end{obs}
+\end{document}

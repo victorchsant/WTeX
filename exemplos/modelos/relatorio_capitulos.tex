@@ -1,0 +1,71 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\newcommand{\vetor}[1]{\mathbf{#1}}
+\newcommand{\modulo}[1]{\left|#1\right|}
+\setlength{\parindent}{1.2em}
+
+\title{Relatório de Laboratório de Física}
+\author{Equipe 3}
+\date{Setembro de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\listoftables
+
+\chapter{Introdução}
+Este relatório descreve o experimento do pêndulo simples. O objetivo é medir a aceleração
+da gravidade $g$ a partir do período $T = 2\pi\sqrt{L/g}$.
+
+\section{Objetivos}
+\begin{itemize}
+  \item Medir o período para diferentes comprimentos.
+  \item Estimar $g$ e sua incerteza.
+  \item Comparar com o valor de referência $9{,}81\,\mathrm{m/s^2}$.
+\end{itemize}
+
+\section{Materiais}
+\begin{enumerate}[label=(\alph*)]
+  \item Fio inextensível e esfera metálica;
+  \item cronômetro digital;
+  \item régua milimetrada.
+\end{enumerate}
+
+\chapter{Metodologia}
+\section{Procedimento}
+Foram feitas dez medidas de cinco oscilações para cada comprimento $L$.
+\subsection{Tratamento dos dados}
+A incerteza do período é $\sigma_T = \sigma/\sqrt{N}$, com $N=10$.
+
+\chapter{Resultados}
+\begin{table}[ht]
+  \centering
+  \caption{Períodos medidos para cada comprimento.}\label{tab:periodos}
+  \begin{tabular}{@{}ccc@{}}
+    \toprule
+    $L$ (m) & $T$ (s) & $\sigma_T$ (s) \\
+    \midrule
+    0,40 & 1,27 & 0,02 \\
+    0,60 & 1,55 & 0,02 \\
+    0,80 & 1,79 & 0,03 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Os valores da Tabela~\ref{tab:periodos} levam a $g = 9{,}7 \pm 0{,}3\,\mathrm{m/s^2}$.
+
+\chapter{Conclusão}
+O resultado é compatível com o valor de referência dentro de uma incerteza.
+
+\appendix
+\chapter{Dados brutos}
+Os dados completos estão disponíveis mediante solicitação.
+\end{document}

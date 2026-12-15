@@ -1,0 +1,8 @@
+# English terms
+subharmonic superharmonic harmonic homeomorphism homeomorphisms homeomorphic diffeomorphism diffeomorphisms diffeomorphic isomorphism isomorphisms isomorphic isometry isometric
+holomorphic meromorphic analyticity bijective injective surjective equicontinuous equicontinuity equibounded uniformly compactness connectedness convexity semicontinuous semicontinuity monotone monotonicity
+eigenvalue eigenvalues eigenvector eigenvectors eigenspace eigenfunction eigenfunctions laplacian hessian jacobian wronskian gradient
+integrable measurable measurability differentiable differentiability nonnegative nonpositive nonzero nonempty noncompact nonlinear nonlinearity nonlocal
+orthogonality orthonormal coercivity coercive elliptic parabolic hyperbolic spectral semigroup semigroups resolvent resolvents precompact
+stochastic martingale martingales ergodic mollifier mollifiers
+nonnegativity nonpositivity nondegeneracy nonvanishing generatrix generatrices directrix directrices paraboloid hyperboloid ellipsoid catenoid helicoid pseudosphere horosphere horocycle submanifold submanifolds hypersurface hypersurfaces geodesically conformally precompact precompactness quasilinear semilinear

@@ -1,0 +1,133 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usetheme{Madrid}
+
+\tikzset{ponto/.style={circle,fill=red,inner sep=1.5pt}, caixa/.style={draw,rounded corners,fill=blue!10,minimum width=2cm}}
+
+\title[Visual no beamer]{Testando o modo Visual com beamer}
+\subtitle{Texto comum, listas, blocos, colunas, equações e desenhos}
+\author{Autor}
+\institute{Instituição}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \tableofcontents
+\end{frame}
+
+\section{Texto e listas}
+\begin{frame}{Texto comum e listas}
+  Este é um parágrafo de texto comum, com \textbf{negrito}, \emph{itálico} e uma
+  parte \alert{destacada}. A matemática no meio do texto, como f(x) = $x^5$ + \sin(x), aparece junto.
+
+  \begin{itemize}
+    \item Primeiro item
+    \item<2-> Segundo item, que aparece depois
+    \item<3-> Terceiro item com (a+b)$^2$ = $a^2$ + 2ab + $b^2$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Enumeração e \texttt{\textbackslash pause}}
+  \begin{enumerate}
+    \item Primeiro passo
+    \pause
+    \item Segundo passo
+    \pause
+    \item Terceiro passo
+  \end{enumerate}
+\end{frame}
+
+\section{Blocos e colunas}
+\begin{frame}{Blocos}
+  \begin{block}{Definição}
+    Um número $p>1$ é \emph{primo} se seus únicos divisores positivos são $1$ e $p$.
+  \end{block}
+  \begin{alertblock}{Cuidado}
+    O número $1$ não é primo.
+  \end{alertblock}
+  \begin{exampleblock}{Exemplo}
+    $2,3,5,7,11$ são primos.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Teoremas e definições do beamer}
+  \begin{definition}[Função contínua]
+    $f$ é contínua em $a$ se $\lim_{x\to a}f(x)=f(a)$.
+  \end{definition}
+  \begin{theorem}[Valor intermediário]
+    Se $f$ é contínua em $[a,b]$ e $k$ está entre $f(a)$ e $f(b)$, existe $c\in[a,b]$ com $f(c)=k$.
+  \end{theorem}
+  \begin{example}
+    $f(x)=x^2$ é contínua em todo $\mathbb{R}$.
+  \end{example}
+  \begin{proof}
+    Basta aplicar a definição.
+  \end{proof}
+\end{frame}
+
+\begin{frame}{Duas colunas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item Texto à esquerda
+        \item Mais um item
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}[scale=0.8]
+        \draw[->] (-2,0)--(2,0) node[right]{$x$};
+        \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+        \draw[thick,blue,domain=-1.6:1.6,smooth] plot (\x,{\x*\x});
+        \node<2->[ponto] at (1,1) {};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Equações}
+\begin{frame}{Equações}
+  \[ \int_{-\infty}^{\infty} e^{-x^2}\,dx=\sqrt{\pi} \]
+  \begin{align*}
+    (a+b)^2 &= a^2+2ab+b^2 \\
+    (a-b)^2 &= a^2-2ab+b^2
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Fluxo em TikZ (sobreposições e \texttt{\textbackslash alert})}
+  \begin{tikzpicture}[node distance=2.2cm]
+    \node[caixa] (a) {Dados};
+    \node[caixa,right=of a] (b) {Modelo};
+    \node[caixa,right=of b] (c) {\alert{Resultado}};
+    \draw[-{Stealth}] (a) -- (b);
+    \draw<2->[-{Stealth}] (b) -- (c);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[fragile]{Código}
+  \begin{verbatim}
+def f(x):
+    return x * x
+  \end{verbatim}
+\end{frame}
+
+\begin{frame}{Obrigado}
+  \centering
+  Perguntas?
+\end{frame}
+
+$\frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}$
+
+\begin{equation}
+  \frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}
+\end{equation}
+
+\end{document}

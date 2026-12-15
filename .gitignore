@@ -1,0 +1,55 @@
+# ===== PARTICULAR: nunca vai para o repositório =====
+# anotações de trabalho e scripts antigos (têm caminhos deste computador)
+/particular/
+# dados do usuário em qualquer nível: chaves de API, histórico, biblioteca, projetos de vídeo, programas e modelos baixados
+dados/
+caminhos.json
+# material de teste ligado à área de pesquisa do autor: liberar só depois de revisar um a um
+/testes/ocr_gabarito/ambientes.txt
+/testes/ocr_gabarito/cases.txt
+/testes/ocr_gabarito/formulas.txt
+/testes/traducao/corpus*.json
+
+# ===== baixado ou criado na máquina de cada um =====
+modelos_ocr/
+modelos_traducao/
+libs/
+ambiente/
+instalado.json
+# dicionários que o usuário baixa (ver THIRD_PARTY.md)
+app/web/vendor/dic/*.txt
+!app/web/vendor/dic/LEIA-ME.txt
+
+# ===== gerados =====
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.legado
+exemplos/*.pdf
+testes/*.png
+# o instalador e o que se baixa para montá-lo
+/empacotamento/windows/saida/
+*.exe
+
+# ===== cópias de segurança e temporários =====
+*.bak
+*.bak_*
+*.parte
+*.antes_*
+Thumbs.db
+desktop.ini
+
+# arquivos que gera_instalador.py recria a cada vez
+/empacotamento/windows/gerado.iss
+/empacotamento/windows/instalado.json

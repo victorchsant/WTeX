@@ -1,0 +1,31 @@
+{
+  "_leia": "Fonte única dos recursos do instalador. gera_instalador.py monta a tela de componentes a partir daqui e prepara_ambiente.py instala os pacotes. O nome usa \\ para subitem.",
+  "componentes": [
+    {"nome": "editor", "texto": "WTeX Editor (Documento) - obrigatório", "tipos": ["essencial", "completa", "personalizada"], "fixo": true, "pip": []},
+    {"nome": "editor\\extras", "texto": "Converter HTML e ler planilhas do Excel", "tipos": ["completa"], "pip": ["openpyxl>=3.1", "beautifulsoup4>=4.12"]},
+
+    {"nome": "biblioteca", "texto": "TexAnalyst (Biblioteca) - enunciados de artigos", "tipos": ["completa"], "pip": ["pdfplumber>=0.11"]},
+    {"nome": "biblioteca\\ocr", "texto": "OCR de textos e fórmulas (os modelos são baixados depois, no programa)", "tipos": ["completa"], "python_abaixo_de": "3.13",
+     "pip": ["onnxruntime>=1.20", "tokenizers>=0.20", "huggingface_hub>=0.26", "opencv-python-headless>=4.10", "rapid_latex_ocr>=0.0.9", "rapidocr_onnxruntime>=1.4"]},
+    {"nome": "biblioteca\\traducao", "texto": "Tradução sem internet (os modelos são baixados depois, no programa)", "tipos": ["completa"], "pip": ["ctranslate2>=4.4", "sentencepiece>=0.2"]},
+
+    {"nome": "grafico", "texto": "Wgeometry (Gráfico)", "tipos": ["completa"], "pip": []},
+    {"nome": "grafico\\simulacao", "texto": "Simulações com janela própria (pygame)", "tipos": ["completa"], "pip": ["pygame>=2.5"]},
+
+    {"nome": "animacao", "texto": "LRender (Animação)", "tipos": ["completa"], "pip": []},
+    {"nome": "animacao\\html", "texto": "Editor de Vídeo: render HTML (baixa também o navegador Chromium)", "tipos": ["completa"], "pip": ["playwright>=1.45"], "depois": [["-m", "playwright", "install", "chromium"]]},
+    {"nome": "animacao\\manim", "texto": "Editor de Vídeo: render com Manim", "tipos": ["completa"], "pip": ["manim>=0.19"]}
+  ],
+  "associacoes": [
+    {"ext": "tex", "texto": "Documento LaTeX (.tex)", "marcada": true, "propria": false},
+    {"ext": "bib", "texto": "Bibliografia (.bib)", "marcada": false, "propria": false},
+    {"ext": "sty", "texto": "Pacote LaTeX (.sty)", "marcada": false, "propria": false},
+    {"ext": "cls", "texto": "Classe LaTeX (.cls)", "marcada": false, "propria": false},
+    {"ext": "wgeo", "texto": "Desenho 2D do Wgeometry (.wgeo)", "marcada": true, "propria": true},
+    {"ext": "wfun", "texto": "Funções do Wgeometry (.wfun)", "marcada": true, "propria": true},
+    {"ext": "w3d", "texto": "Superfícies 3D do Wgeometry (.w3d)", "marcada": true, "propria": true},
+    {"ext": "wsim", "texto": "Simulação do Wgeometry (.wsim)", "marcada": true, "propria": true},
+    {"ext": "wd3", "texto": "Desenho 3D do Wgeometry (.wd3)", "marcada": true, "propria": true},
+    {"ext": "wscn", "texto": "Cena de simulação do Wgeometry (.wscn)", "marcada": true, "propria": true}
+  ]
+}

@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[brazil]{babel}
+
+% Neste arquivo vale o modo "reais quaisquer": as variáveis podem ser negativas.
+% (Sem esta linha, o conferidor assume variáveis reais positivas; a caixa "reais quaisquer" da janela faz o mesmo.)
+% conferir: reais
+
+\begin{document}
+
+\section*{Reais quaisquer}
+
+Identidades que só valem para $x>0$ falham aqui, e as que valem sempre passam:
+
+\textbf{[ERRO]} só vale para x positivo (a condição aqui não está escrita como fórmula):
+\begin{align}
+\sqrt{x^{2}} &= x \\
+x + \frac{1}{x} &\ge 2 .
+\end{align}
+
+\textbf{[OK]} vale para todo real:
+\begin{align}
+\sqrt{x^{2}} &= |x| \\
+x^{2} + 1 &\ge 2x \\
+(x-1)^{2} &\ge 0 \\
+\frac{x^{3} - y^{3}}{x - y} &= x^{2} + xy + y^{2} .
+\end{align}
+
+\textbf{[ERRO]} para $x<0$ o logaritmo não é real, e $\ln(x^{2}) = 2\ln x$ falha:
+\begin{equation}
+\ln(x^{2}) = 2 \ln x
+\end{equation}
+
+\textbf{[OK]} com a hipótese escrita no texto, volta a valer: para $x>0$, $x + \frac{1}{x} \ge 2$ e $\ln (x^{2}) = 2\ln x$.
+
+\textbf{[OK]} com inteiro: $n \in \mathbb{N}$, então $(-1)^{2n} = 1$.
+
+\end{document}

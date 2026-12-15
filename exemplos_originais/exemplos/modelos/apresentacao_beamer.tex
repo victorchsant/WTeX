@@ -1,0 +1,72 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title[Limites]{Limites e Continuidade}
+\subtitle{Uma introdução visual}
+\author{Autor}
+\institute{Instituição}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \note{Olá! Nesta apresentação vamos conhecer a ideia de limite e as principais propriedades.}
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \note{Primeiro a definição, depois um exemplo, e por fim as propriedades que usamos nas contas.}
+  \tableofcontents
+\end{frame}
+
+\section{Definição}
+\begin{frame}{Definição de limite}
+  \note{O limite de f em a vale L quando, para qualquer tolerância epsilon, existe um delta que garante que f de x fica a menos de epsilon de L.}
+  \begin{definition}
+    Dizemos que $\lim_{x\to a} f(x)=L$ se para todo $\varepsilon>0$ existe $\delta>0$ tal que
+    $0<|x-a|<\delta \Rightarrow |f(x)-L|<\varepsilon$.
+  \end{definition}
+  \pause
+  \begin{example}
+    $\lim_{x\to 2}(3x+1)=7$.
+  \end{example}
+\end{frame}
+
+\section{Propriedades}
+\begin{frame}{Propriedades}
+  \note{O limite da soma é a soma dos limites, o do produto é o produto dos limites, e o do quociente também, desde que o denominador não tenda a zero.}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item<1-> Soma: $\lim (f+g)=\lim f+\lim g$
+        \item<2-> Produto: $\lim (fg)=\lim f\cdot\lim g$
+        \item<3-> Quociente, se $\lim g\ne 0$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Atenção}
+        As propriedades valem apenas quando os limites individuais existem.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Código}
+  \note{Na prática, uma função como três x mais um pode ser calculada no computador, e conferimos o limite numericamente.}
+  \begin{verbatim}
+  def f(x):
+      return 3 * x + 1
+  \end{verbatim}
+\end{frame}
+
+\begin{frame}{Obrigado}
+  \note{Obrigado pela atenção! Fico à disposição para perguntas.}
+  \centering
+  Perguntas?
+\end{frame}
+
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+
+\begin{document}
+\section{Alinhamentos}
+\begin{align}
+  (a+b)^2 &= a^2 + 2ab + b^2 \label{eq:quad}\\
+  (a-b)^2 &= a^2 - 2ab + b^2 \nonumber\\
+  (a+b)(a-b) &= a^2 - b^2 \tag{diferença}
+\end{align}
+
+\begin{align*}
+  \int_0^1 x\,dx &= \frac12, & \int_0^1 x^2\,dx &= \frac13.
+\end{align*}
+
+\begin{gather}
+  e^{i\pi}+1=0 \\
+  \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+\end{gather}
+
+\begin{multline}
+  \sum_{i=1}^{n} (x_i-\bar x)^2 = \sum_{i=1}^{n} x_i^2 - 2\bar x\sum_{i=1}^{n} x_i \\
+  + n\bar x^2 = \sum_{i=1}^{n} x_i^2 - n\bar x^2
+\end{multline}
+
+\section{Estruturas}
+\begin{equation}
+  |x| = \begin{cases}
+    x, & x\ge 0,\\
+    -x, & x<0.
+  \end{cases}
+\end{equation}
+
+\[
+  A=\begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix},\qquad
+  \det A = a_{11}a_{22}-a_{12}a_{21}.
+\]
+
+\begin{equation}\label{eq:split}
+  \begin{split}
+    f(x) &= (x+1)^3\\
+         &= x^3+3x^2+3x+1.
+  \end{split}
+\end{equation}
+
+\begin{align}
+  \sum_{\substack{0<i<n\\ i \text{ ímpar}}} i &= \left(\frac{n}{2}\right)^2 \\
+  \intertext{e, no caso geral,}
+  \prod_{k=1}^{n}\left(1+\frac1k\right) &= n+1
+\end{align}
+
+Cada uma das equações \eqref{eq:quad} e \eqref{eq:split} pode ser citada. Inline: $\binom{n}{k}=\frac{n!}{k!(n-k)!}$ e
+$\displaystyle\lim_{n\to\infty}\Bigl(1+\tfrac1n\Bigr)^n=e$.
+
+\begin{eqnarray}
+  x &=& y + 1 \\
+  z &\le& w
+\end{eqnarray}
+\end{document}

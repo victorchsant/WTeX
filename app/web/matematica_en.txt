@@ -1,0 +1,50 @@
+# Termos de matemática em inglês (lista própria do WTeX). Separados por espaço; maiúsculas não importam.
+# O corretor também aceita o plural (-s, -es, -ies). Linhas com # são comentários.
+
+# álgebra
+abelian nonabelian semigroup monoid groupoid subgroup supergroup quotient coset conjugacy centralizer normalizer commutator nilpotent solvable semisimple simple torsion torsionfree
+homomorphism isomorphism automorphism endomorphism monomorphism epimorphism antihomomorphism representation subrepresentation irreducible indecomposable reducible
+ring subring ideal biideal semiring field subfield skewfield module submodule bimodule comodule algebra subalgebra superalgebra coalgebra bialgebra
+noetherian artinian euclidean factorial integral domain prime coprime idempotent invertible noninvertible unit unital nonunital zerodivisor
+polynomial monomial multinomial binomial trinomial splitting separable inseparable algebraic transcendental galois cyclotomic
+eigen eigenvalue eigenvector eigenfunction eigenspace eigenbasis eigenpair eigenmode spectrum spectral spectra resolvent determinant trace rank nullity kernel cokernel image coimage
+matrix matrices submatrix tensor tensorial tensorial multilinear bilinear sesquilinear linear nonlinear sublinear superlinear semilinear quasilinear antilinear
+adjoint selfadjoint skewadjoint unitary orthogonal orthonormal hermitian skewhermitian symmetric antisymmetric skewsymmetric diagonalizable triangularizable
+basis bases subspace hyperplane codimension dimension finitedimensional infinitedimensional annihilator dual bidual predual cofactor adjugate permutation transposition
+functor cofunctor bifunctor category subcategory groupoid morphism object colimit limit coproduct pushout pullback pushforward adjunction monad natural naturality
+cohomology homology cocycle coboundary cochain chain exact sheaf presheaf stalk scheme subscheme variety subvariety
+
+# análise
+supremum infimum suprema infima limsup liminf maximum minimum maxima minima codomain preimage inverse surjective injective bijective surjectivity injectivity bijectivity surjection injection bijection
+antiderivative differentiable nondifferentiable differentiability integrable nonintegrable integrability summable summability square-integrable measurable nonmeasurable measurability
+holomorphic meromorphic biholomorphic antiholomorphic analytic analyticity harmonic subharmonic superharmonic plurisubharmonic conformal quasiconformal
+continuity discontinuity continuous discontinuous semicontinuous semicontinuity equicontinuous equicontinuity uniformly pointwise lipschitz holder bilipschitz
+convergence convergent divergent divergence nonconvergent convolution mollifier mollification mollified distributional distribution distributions
+compactness precompact paracompact relatively compact completeness incompleteness completion separability metrizable metrizability
+boundedness unbounded bounded coercive coercivity noncoercive monotonicity monotone monotonic nonincreasing nondecreasing increasing decreasing
+convexity convex nonconvex concave concavity quasiconvex polyconvex subdifferential subgradient superdifferential
+gradient hessian jacobian laplacian bilaplacian wronskian divergence curl nabla differential partial
+regularity regularization regularized irregular smoothness smoothing nonsmooth asymptotic asymptotics asymptotically
+wellposed wellposedness well-posed well-posedness illposed ill-posed ill-posedness blowup blow-up quenching
+embedding embeddings imbedding interpolation extrapolation bootstrapping bootstrap approximation approximant discretization discretized
+isometry isometric isometrically contraction contractive nonexpansive expansive fixedpoint
+normed seminorm seminormed quasinorm norm inner product orthogonality orthogonalization orthonormalization
+operator operators suboperator unbounded closable closure interior exterior boundary
+hypersurface submanifold manifold submersion immersion diffeomorphism diffeomorphic homeomorphism homeomorphic homotopy homotopic isotopy isotopic
+topological topologically topology subtopology neighborhood neighbourhood connected disconnected simply pathwise
+codimensional foliation fibration cofibration fiber fibre bundle subbundle cotangent tangential normal geodesic curvature torsion metric semimetric pseudometric ultrametric
+
+# probabilidade, estatística e dinâmica
+stochastic martingale submartingale supermartingale semimartingale filtration adapted predictable ergodic ergodicity mixing recurrent transient markovian bayesian gaussian poissonian brownian
+variance covariance covariant contravariant invariance invariant equivariant equivariance estimator unbiased consistency likelihood posterior prior
+attractor repeller bifurcation equilibrium equilibria hyperbolicity hyperbolic parabolic elliptic ultraparabolic hypoelliptic dissipative dissipativity conservative autonomous nonautonomous
+
+# lógica, conjuntos, combinatória
+cardinality cardinal ordinal countable uncountable denumerable countably uncountably finitely infinitely axiomatic axiomatization decidable undecidable computable noncomputable
+tautology contrapositive biconditional quantifier predicate lemma lemmas lemmata corollary corollaries theorem proposition conjecture counterexample proof
+graph subgraph multigraph digraph hypergraph vertex vertices edge adjacency incidence chromatic planar bipartite acyclic spanning clique matroid poset lattice sublattice antichain
+
+# geral
+iff wlog resp respectively nontrivial trivially nonempty nonzero nonnegative nonpositive strictly weakly strongly canonical canonically functorial functorially explicit explicitly
+parametrize parameterize parametrization parameterization reparametrization normalize normalization renormalization factorization decomposition decompose
+infinitesimal hyperreal rational irrational complex imaginary real quaternion octonion hypercomplex arithmetic arithmetical

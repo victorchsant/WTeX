@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTeX</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="sm-ctrl" hidden>
+  <button id="sm-min" title="Minimizar" aria-label="Minimizar">&#8211;</button>
+  <button id="sm-max" title="Maximizar" aria-label="Maximizar">&#9633;</button>
+  <button id="sm-fechar" title="Fechar" aria-label="Fechar">&#10005;</button>
+</div>
+<div id="sm-alca" hidden></div>
+<div id="sm-bordas" hidden><i data-b="n"></i><i data-b="s"></i><i data-b="e"></i><i data-b="w"></i><i data-b="ne"></i><i data-b="nw"></i><i data-b="se"></i><i data-b="sw"></i></div>
+<header class="topo">
+  <img class="logo" src="logo.png" alt="WTeX">
+  <div class="menu-wrap">
+    <button class="ic" id="bt-menu" title="Menu e configurações">☰</button>
+    <button class="ic" id="bt-tema" title="Alternar tema claro/escuro" aria-label="Alternar tema"></button>
+    <div class="menu" id="menu" hidden></div>
+  </div>
+  <div class="arq"><b id="nome">WTeX</b><span id="sujo" title="alterações não salvas" hidden>●</span><span class="muted" id="caminho"></span></div>
+  <span class="grow"></span>
+  <span class="status" id="status"></span>
+  <button class="ic bt-erros ok" id="bt-erros" title="Problemas no documento">✓</button>
+  <button class="ic" id="bt-tela" title="Tela cheia (F11)">⛶</button>
+  <button class="btn" id="bt-modo" title="Modo de edição: TeX (por código LaTeX), Visual (sem código) ou Híbrido (texto direto; fórmulas pelo código)">Modo TeX</button>
+  <button class="ic" id="bt-desfaz" title="Desfazer (Ctrl+Z)">↶</button>
+  <button class="ic" id="bt-refaz" title="Refazer (Ctrl+Y)">↷</button>
+  <button class="btn" id="bt-salvar" title="Salvar (Ctrl+S)">Salvar</button>
+  <button class="btn primary" id="bt-compilar" title="Compilar o documento inteiro em PDF (F5)">Compilar</button>
+</header>
+<div class="ribbon" id="ribbon" hidden>
+  <button type="button" class="rb-seta rb-seta-e" id="rb-seta-e" title="Mover a barra para a esquerda" aria-label="Mover a barra para a esquerda">◀</button>
+  <select class="campo" id="rb-estilo" title="Tipo do bloco em edição (parágrafo, seção, enunciado…)"></select>
+  <span class="rb-sep"></span>
+  <span class="rb-grupo">
+    <button class="rb-b" data-cmd="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
+    <button class="rb-b" data-cmd="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+    <button class="rb-b" data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+  </span>
+  <button type="button" class="rb-b rb-menu-bt" data-menu="lista" title="Listas">☰ Lista ▾</button>
+  <span class="rb-sep"></span>
+  <span class="rb-grupo">
+    <button class="rb-b" id="rb-formula" title="Inserir fórmula no texto (ou digite $)">∑ Fórmula</button>
+    <button class="rb-b" id="rb-equacao" title="Inserir equação numerada em destaque">Equação</button>
+  </span>
+  <button type="button" class="rb-b rb-menu-bt" data-menu="ins" title="Inserir campo, figura, tabela ou símbolo">＋ Inserir ▾</button>
+  <button type="button" class="rb-b rb-menu-bt" data-menu="fmt" title="Destaque do texto e estilo dos enunciados">Formato ▾</button>
+  <button type="button" class="rb-b rb-menu-bt" data-menu="ref" title="Citações e referências cruzadas">Referências ▾</button>
+  <span class="grow"></span>
+  <span class="rb-grupo">
+    <button class="rb-b" id="rb-ferramentas" title="Ferramentas: revisar o documento, calcular a fórmula, conferir as contas (aba ✓ Conferir; Ctrl+Alt+K), gráfico, conversões, BibTeX por DOI/arXiv (Ctrl+Alt+F)">🛠 Ferramentas</button>
+    <button class="rb-b" id="rb-pdf" title="Mostrar no PDF o ponto em que você está (Ctrl+Alt+P)">↗ PDF</button>
+    <button class="rb-b" id="rb-doc" title="Configurações do documento: classe, idioma, título, pacotes, teoremas…">⚙ Documento</button>
+  </span>
+  <button type="button" class="rb-x chev chev-up" id="rb-esconder" title="Esconder a barra de ferramentas (Ctrl+Shift+T); a seta ▾ no canto direito da barra de arquivos traz de volta" aria-label="Esconder a barra de ferramentas"></button>
+  <input type="file" id="rb-arquivo" accept="image/*,.pdf" multiple hidden>
+  <button type="button" class="rb-seta rb-seta-d" id="rb-seta-d" title="Mover a barra para a direita" aria-label="Mover a barra para a direita">▶</button>
+  <!-- menus da barra: ficam escondidos e abrem sob o botão (ribbon_menus.js); os botões de dentro continuam sendo os mesmos (mesmos ids) -->
+  <div class="rb-menu" id="rbm-lista" hidden>
+    <button class="rb-b" data-cmd="insertUnorderedList" title="Lista com marcadores">• Lista com marcadores</button>
+    <button class="rb-b" data-cmd="insertOrderedList" title="Lista numerada">1. Lista numerada</button>
+  </div>
+  <div class="rb-menu" id="rbm-ins" hidden>
+    <button class="rb-b" id="rb-campo" title="Adicionar um campo pronto (parágrafo, enunciado, seção…)">＋ Campo…</button>
+    <button class="rb-b" id="rb-figura" title="Inserir imagem (ou arraste para o documento)">🖼 Figura…</button>
+    <button class="rb-b" id="rb-tabela" title="Inserir tabela">▦ Tabela</button>
+    <button class="rb-b" id="rb-simbolos" title="Guia de símbolos">Ω Símbolos…</button>
+  </div>
+  <div class="rb-menu" id="rbm-fmt" hidden>
+    <button class="rb-b" id="rb-destaque" title="Destacar o trecho selecionado: fundo colorido ou cor do texto (também no botão direito)">🖍 Destaque…</button>
+    <button class="rb-b" id="rb-estilo-enun" title="Estilo visual dos enunciados deste documento (caixas, barra, moldura…)">▢ Estilo dos enunciados…</button>
+  </div>
+  <div class="rb-menu" id="rbm-ref" hidden>
+    <button class="rb-b" id="rb-cit" title="Citação de uma obra da bibliografia">❝ Citação…</button>
+    <button class="rb-b" id="rb-ref" title="Referência a seção, enunciado ou equação">↪ Referência…</button>
+  </div>
+</div>
+<div class="docs-abas" id="docs-abas"></div>
+<div class="corpo" id="corpo"></div>
+
+<div id="pecas" hidden>
+  <div class="pn pn-estrutura" id="p-estrutura">
+    <div class="lat-topo">
+      <button class="fil-toggle" id="fil-toggle" title="Filtros por tipo e cores">▸ Filtros e cores</button>
+      <div class="fil-area" id="fil-area" hidden>
+        <div class="filtros" id="filtros"></div>
+      </div>
+    </div>
+    <div class="lat-lista" id="lat-lista"></div>
+  </div>
+
+  <div class="pn pn-pastas" id="p-pastas">
+    <div class="pa-topo">
+      <button type="button" class="btn sm" id="pa-escolher" title="Escolher a pasta a mostrar">📂 Pasta…</button>
+      <button type="button" class="btn sm" id="pa-doc" title="Pasta do documento aberto">⌂</button>
+      <button type="button" class="btn sm" id="pa-sobe" title="Subir para a pasta de cima">↑</button>
+      <button type="button" class="btn sm" id="pa-atualiza" title="Reler as pastas do disco">⟳</button>
+      <label class="ck" title="Mostrar também os arquivos de outros tipos"><input type="checkbox" id="pa-todos"> todos</label>
+    </div>
+    <div class="pa-raiz muted small" id="pa-raiz"></div>
+    <div class="pa-lista" id="pa-lista"></div>
+  </div>
+
+  <div class="pn pn-desenho" id="p-desenho"></div>
+
+  <div class="pn pn-animacao" id="p-animacao"></div>
+
+  <div class="pn pn-biblioteca" id="p-biblioteca"><div class="bib-barra" id="bib-barra"></div><iframe class="bib-if" id="bib-if" data-manter title="TexAnalyst — Biblioteca" allow="clipboard-write; fullscreen"></iframe></div>
+
+  <div class="pn" id="p-visual"><div class="centro" id="centro"><article class="papel" id="papel"></article></div></div>
+
+  <div class="pn pn-tex" id="p-tex">
+    <div class="row"><button class="btn sm" id="cod-aplicar" title="Aplicar o código ao documento">✓ Aplicar</button><button class="btn sm" id="cod-recarregar" title="Recarregar o código a partir do documento (descarta o que não foi aplicado)">↻ Recarregar</button><button class="btn sm" id="cod-destaque" title="Destacar o trecho selecionado só na tela: o destaque não vai para o código LaTeX (também no botão direito)">🖍 Destacar</button><button class="btn sm" id="cod-org" title="Organizar o código: indentação por ambiente e espaços extras">Organizar ▾</button><button class="btn sm" id="cod-estilo" title="Cores da sintaxe, fonte e tamanho do código">Aa ▾</button><button class="btn sm" id="cod-fundo" title="Fundo colorido por ambiente (teoremas, definições, provas…), com as cores da Estrutura">▦ Ambientes</button><button class="btn sm" id="cod-pdf" title="Mostra no PDF o ponto onde está o cursor (Ctrl+clique no código também)">↗ Ver no PDF</button><button class="btn sm" id="cod-conferir" title="Conferir as contas da seleção ou do bloco do cursor (SymPy; Ctrl+Alt+K)">∑ Conferir</button><button class="btn sm" id="cod-ferr" title="Ferramentas: revisar, calcular, gráfico, tabela, BibTeX (Ctrl+Alt+F)">🛠 Ferramentas</button><span class="muted small" id="cod-info"></span></div>
+    <div class="cod-wrap"><pre class="cod-hl" id="cod-cor" aria-hidden="true"></pre><pre class="cod-hl" id="cod-mrc" aria-hidden="true"></pre><pre class="cod-hl" id="cod-err" aria-hidden="true"></pre><pre class="cod-hl" id="cod-hl" aria-hidden="true"></pre><pre class="cod-hl" id="cod-par" aria-hidden="true"></pre><pre class="cod-hl" id="cod-orto" aria-hidden="true"></pre><pre class="cod-hl" id="cod-sx" aria-hidden="true"></pre><textarea id="cod" spellcheck="false"></textarea></div>
+    <div class="cod-dica" id="cod-dica" hidden></div>
+  </div>
+
+  <div class="pn pn-pdf" id="p-pdf">
+    <pre id="pdf-erro" hidden></pre>
+    <div id="pdf-ver" hidden>
+      <div class="pdf-barra rec" id="pdf-barra">
+        <span class="pdf-ctls">
+          <span class="pg-fits"><button type="button" class="pg-fit" data-fit="largura" title="Ajustar à largura da guia (ao abrir, o PDF vem assim)">↔ Largura</button><button type="button" class="pg-fit" data-fit="pagina" title="Ajustar para ver a página inteira">⤢ Página</button></span>
+          <button type="button" id="pdf-escuro" class="btn sm" title="Cores do PDF só na tela (o arquivo não muda): Auto segue o tema do programa; clique para alternar Auto / Escuro / Claro"></button>
+          <span hidden><input type="range" id="pg-z" min="20" max="300" step="5" value="100"><span id="pg-zv">100%</span></span>
+          <label class="pdf-ctl" title="Tamanho do círculo da lupa">Círculo <input type="range" id="lupa-t" min="120" max="460" step="10" value="260"><span id="lupa-tv">260px</span></label>
+          <label class="pdf-ctl dir" title="Aumento da lupa: clique e segure sobre a página (a roda do mouse também muda)">Lupa <input type="range" id="lupa-m" min="1.5" max="8" step="0.5" value="3"><span id="lupa-mv">×3</span></label>
+        </span>
+      </div>
+    </div>
+    <div class="pdf-visor" id="pdf-visor1">          <!-- cada visor leva o seu próprio zoom (#pdfzoom, posto aqui pelo app.js) e o seu número de página -->
+      <div class="pdfwrap" id="pdfwrap" hidden><div id="pdf-paginas"></div></div>
+      <span id="pg-n" class="pg-ind"></span>
+    </div>
+    <p class="muted small" id="pdf-dica">Clique em “Compilar” para gerar o PDF do documento inteiro. As páginas aparecem em sequência; role para baixo.</p>
+  </div>
+
+  <div class="pn pn-simbolos" id="p-simbolos">
+    <input class="campo" id="simb-busca" placeholder="Buscar símbolo (ex.: subset, arrow, \alpha)…" autocomplete="off">
+    <div class="muted small" id="simb-dica">Clique para inserir no campo que você está editando. Fora de um campo, copia o código.</div>
+    <div class="simb-lista" id="simb-lista"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script>
+  /* configurações guardadas pelo servidor (dados\config.json) valem sobre as do navegador: carregadas antes de tudo */
+  try { var xc = new XMLHttpRequest(); xc.open('GET', '/api/config', false); xc.send();
+    if (xc.status === 200) { var cc = JSON.parse(xc.responseText).chaves || {}; for (var kc in cc) localStorage.setItem(kc, cc[kc]); } } catch (e) { /* segue com o que o navegador tem */ }
+</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="modelos_usuario.js"></script>
+<script src="parser.js"></script>
+<script src="render.js"></script>
+<script src="simbolos.js"></script>
+<script src="dock.js"></script>
+<script type="module">
+  import { MathfieldElement } from './vendor/mathlive/mathlive.min.mjs';
+  try { MathfieldElement.fontsDirectory = './vendor/mathlive/fonts'; MathfieldElement.soundsDirectory = null; } catch (e) { /* segue sem sons */ }
+  window.MathfieldElement = MathfieldElement;
+  window.dispatchEvent(new Event('mathlive-pronto'));
+</script>
+<script src="rico.js"></script>
+<script src="preambulo.js"></script>
+<script src="icones_pb.js"></script>
+<script src="app.js"></script>
+<script src="ponto_clique.js"></script>
+<script src="topo_tela.js"></script>
+<script src="modo_visual.js"></script>
+<script src="busca.js"></script>
+<script src="tikz_visual.js"></script>
+<script src="pdfmenu.js"></script>
+<script src="pares.js"></script>
+<script src="ortografia.js"></script>
+<script src="organizador.js"></script>
+<script src="sintaxe.js"></script>
+<script src="verifica.js"></script>
+<script src="guia_tex.js"></script>
+<script src="barra.js"></script>
+<script src="campo_codigo.js"></script>
+<script src="chamadas.js"></script>
+<script src="autocompletar.js"></script>
+<script src="pdf_links.js"></script>
+<script src="pdf_fotos.js"></script>
+<script src="pdf_dividir.js"></script>
+<script src="i18n.js"></script>
+<script src="problemas.js"></script>
+<script src="dicas.js"></script>
+<script src="estilo_enunciados.js"></script>
+<script src="paleta.js"></script>
+<script src="atalhos.js"></script>
+<script src="ajuda.js"></script>
+<script src="pastas.js"></script>
+<script src="ocr_ui.js"></script>
+<script src="conferir_ui.js"></script>
+<script src="tabelas.js"></script>
+<script src="copia_visual.js"></script>
+<script src="area_transf.js"></script>
+<script src="gramatica_tex.js"></script>
+<script src="gramatica_explica.js"></script>
+<script src="gramatica_ui.js"></script>
+<script src="ia_ui.js"></script>
+<script src="ia_barra.js"></script>
+<script src="algebra_ui.js"></script>
+<script src="wlean_extras.js"></script>
+<script src="calc_latex.js"></script>
+<script src="ferramentas_ui.js"></script>
+<script src="campo_visual.js"></script>
+<script src="modelos_inst_ui.js"></script>
+<script src="rotas.js"></script>
+<script src="desenho.js"></script>
+<script src="wgeo_util.js"></script>
+<script src="wgeo_funcoes.js"></script>
+<script src="wgeo_3d.js"></script>
+<script src="wgeo_d3.js"></script>
+<script src="wgeo_vetores.js"></script>
+<script src="wgeo_optica.js"></script>
+<script src="wgeo_pg_pecas.js"></script>
+<script src="wgeo_scene.js"></script>
+<script src="wgeo_sim.js"></script>
+<script src="wgeo_pygame.js"></script>
+<script src="python_geral.js"></script>
+<script src="galeria.js"></script>
+<script src="modelos_grafico.js"></script>
+<script src="modelos_desenho2d.js"></script>
+<script src="modelos_animacao.js"></script>
+<script src="animacao.js"></script>
+<script src="formato.js"></script>
+<script src="topo.js"></script>
+<script src="cm_tex.js"></script>
+<script src="abas_arraste.js"></script>
+<script src="sessao_exemplos.js"></script>
+<script src="ribbon_menus.js"></script>
+<script src="modelos_novos.js"></script>
+<script src="modelos_periodicos.js"></script>
+</body>
+</html>

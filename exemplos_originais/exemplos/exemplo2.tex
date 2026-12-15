@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norma}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\sen}{sen}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicao}[teorema]{Proposição}
+\newtheorem{corolario}[teorema]{Corolário}
+\theoremstyle{definition}
+\newtheorem{definicao}[teorema]{Definição}
+\newtheorem{exemplo}[teorema]{Exemplo}
+\theoremstyle{remark}
+\newtheorem{observacao}[teorema]{Observação}
+\renewcommand{\proofname}{Demonstração}
+\numberwithin{equation}{section}
+
+\title{Introdução às Sequências de Cauchy}
+\author{Autor(a)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este é um documento de exemplo do \textbf{WTeX}. Clique em qualquer parágrafo, enunciado ou fórmula para editar o código \LaTeX{} e veja a cópia do que aparecerá no PDF. Use a aba lateral para arrastar seções e enunciados de lugar.
+\end{abstract}
+
+\tableofcontents
+
+\section{Sequências e limites}\label{sec:seq}
+
+Seja $(x_n)_{n\in\N}$ uma sequência de números reais. Dizemos que $(x_n)$ \emph{converge} para $L\in\R$ quando os termos ficam arbitrariamente próximos de $L$. A noção precisa é dada a seguir.
+
+\begin{definicao}[Convergência]\label{def:conv}
+Uma sequência $(x_n)$ \emph{converge} para $L$ se, para todo $\varepsilon>0$, existe $n_0\in\N$ tal que
+\[
+n\ge n_0 \implies |x_n-L|<\varepsilon .
+\]
+Escrevemos $\lim_{n\to\infty}x_n=L$.
+\end{definicao}
+
+\begin{exemplo}
+A sequência $x_n=\frac{1}{n}$ converge para $0$, pois, dado $\varepsilon>0$, basta tomar $n_0>1/\varepsilon$.
+\end{exemplo}
+
+\begin{teorema}[Unicidade do limite]\label{teo:unic}
+Se $(x_n)$ converge para $L$ e para $M$, então $L=M$.
+\end{teorema}
+\begin{proof}
+Seja $\varepsilon>0$. Pela Definição~\ref{def:conv}, existem $n_1,n_2$ tais que $|x_n-L|<\varepsilon/2$ para $n\ge n_1$ e $|x_n-M|<\varepsilon/2$ para $n\ge n_2$. Para $n\ge\max\{n_1,n_2\}$,
+\begin{equation}\label{eq:tri}
+|L-M|\le |L-x_n|+|x_n-M|<\varepsilon .
+\end{equation}
+Como $\varepsilon$ é arbitrário, $|L-M|=0$.
+\end{proof}
+
+\begin{observacao}
+A desigualdade \eqref{eq:tri} é a \emph{desigualdade triangular}, que será usada várias vezes.
+\end{observacao}
+
+\section{Sequências de Cauchy}
+
+\begin{definicao}
+Uma sequência $(x_n)$ é de \emph{Cauchy} se, para todo $\varepsilon>0$, existe $n_0$ tal que $m,n\ge n_0$ implica $|x_m-x_n|<\varepsilon$.
+\end{definicao}
+
+\begin{lema}\label{lem:limitada}
+Toda sequência de Cauchy é limitada.
+\end{lema}
+\begin{proof}
+Tome $\varepsilon=1$ e o $n_0$ correspondente. Então $|x_n|\le |x_{n_0}|+1$ para $n\ge n_0$, e
+\[
+|x_n|\le \max\{|x_1|,\dots,|x_{n_0}|\}+1\quad\text{para todo } n .
+\]
+\end{proof}
+
+\begin{teorema}[Completude de $\R$]\label{teo:completo}
+Toda sequência de Cauchy em $\R$ converge.
+\end{teorema}
+\begin{proof}
+Pelo Lema~\ref{lem:limitada}, $(x_n)$ é limitada; pelo teorema de Bolzano--Weierstrass tem uma subsequência $x_{n_k}\to L$. Dado $\varepsilon>0$, escolha $n_0$ com $|x_m-x_n|<\varepsilon/2$ para $m,n\ge n_0$ e $k$ com $n_k\ge n_0$ e $|x_{n_k}-L|<\varepsilon/2$. Então, para $n\ge n_0$,
+\begin{align}
+|x_n-L| &\le |x_n-x_{n_k}|+|x_{n_k}-L| \label{eq:a}\\
+        &<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon .
+\end{align}
+Logo $x_n\to L$.
+\end{proof}
+
+\begin{corolario}
+O espaço $\R^d$ com a norma $\norma{x}=\bigl(\sum_i x_i^2\bigr)^{1/2}$ é completo.
+\end{corolario}
+
+\subsection{Exemplos clássicos}
+
+Alguns limites que aparecem com frequência:
+
+\begin{itemize}
+  \item $\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^n=e$;
+  \item $\displaystyle\lim_{x\to0}\frac{\sen x}{x}=1$;
+  \item a série harmônica $\sum 1/n$ \textbf{diverge}, embora $1/n\to0$.
+\end{itemize}
+
+Resultados da Seção~\ref{sec:seq} e a equação \eqref{eq:a} mostram como as ideias se encadeiam. Veja também \cite{rudin}.\footnote{Qualquer livro de análise real traz esse material.}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\hline
+Sequência & Converge? & Limite\\
+\hline
+$1/n$ & sim & $0$\\
+$(-1)^n$ & não & ---\\
+$(1+1/n)^n$ & sim & $e$\\
+\hline
+\end{tabular}
+\caption{Três sequências e seus limites.}
+\end{table}
+
+% Este trecho não é entendido pelo WTeX e aparece como bloco bruto (cinza), sem perder nada.
+\begin{tikzpicture}
+  \draw (0,0) -- (1,1);
+\end{tikzpicture}
+
+\begin{thebibliography}{9}
+\bibitem{rudin} W.~Rudin, \emph{Principles of Mathematical Analysis}, 3rd ed., McGraw-Hill, 1976.
+\end{thebibliography}
+
+\end{document}

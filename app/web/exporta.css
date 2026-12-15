@@ -1,0 +1,64 @@
+:root{--bg:#f5f4f0;--card:#fff;--ink:#1d1f24;--muted:#5b6070;--line:#dedbd1;--chip:#eeece4;--soft:#faf9f5;--accent:#2b4c9b;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.08);--papel:#fff;--papel-ink:#111;--zoom:1;--out:#7c6f9b;--out-bg:#ece8f5;--out-ink:#4a3f6b;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+body{padding:24px 12px}
+/* ---- folha (cópia do PDF) */
+.papel{--larg:820px;width:min(var(--larg),100%);margin:0 auto;background:var(--papel);color:var(--papel-ink);box-shadow:var(--shadow);border:1px solid var(--line);padding:46px clamp(16px,6%,58px) 60px;
+  font-family:KaTeX_Main,"Latin Modern Roman","CMU Serif","Times New Roman",serif;font-size:calc(17px * var(--zoom));line-height:1.5;min-height:60vh}
+.papel[data-larg="larga"]{--larg:1100px} .papel[data-larg="total"]{--larg:100%}
+.papel .katex{font-size:1.06em}
+.bl{position:relative;border-radius:6px;margin:0 -10px;padding:2px 10px;cursor:text}
+.bl:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.bl.flash{animation:pisca 1.4s ease-out}
+@keyframes pisca{0%{background:color-mix(in srgb,var(--accent) 35%,transparent)}100%{background:transparent}}
+.bl p{margin:.35em 0;text-align:justify;hyphens:auto} .bl .pb{display:block;height:.7em}
+.bl h1,.bl h2,.bl h3,.bl h4,.bl h5,.bl h6{margin:.9em 0 .35em;font-weight:700;line-height:1.25}
+.bl h2.sec{font-size:1.45em} .bl h3.sec{font-size:1.2em} .bl h4.sec{font-size:1.05em} .bl h1.sec{font-size:1.8em;text-align:center}
+.bl .sn{display:inline-block;min-width:1.7em;margin-right:.3em}
+.bl .runin{margin:.6em 0 .2em}
+.thm{margin:.7em 0;text-align:justify} .thm .th{font-weight:700}
+.thm.st-plain{font-style:italic} .thm.st-plain .th{font-style:normal}
+.thm.st-definition{font-style:normal}
+.thm.st-remark{font-style:normal} .thm.st-remark .th{font-weight:400;font-style:italic}
+.proof{margin:.6em 0;text-align:justify} .proof .ph{font-style:italic} .proof .qed{float:right;margin-left:1em}
+.mdisp{margin:.7em -4px;padding:0 4px;text-align:center;overflow-x:auto;overflow-y:hidden;cursor:pointer} /* o KaTeX deixa ~2px de sobra (vlist-t2 com margin-right:-2px) em align/numeradas: a folga de 4px evita a barra de rolagem à toa */
+.mj{cursor:pointer;border-radius:4px} .mj:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);outline:1px dashed color-mix(in srgb,var(--accent) 60%,transparent)}
+.katex-display{margin:0}
+.mathErr{color:#c00;font-family:Consolas,monospace;font-size:.85em}
+.lst{list-style:none;margin:.4em 0;padding-left:1.8em} .lst li{display:flex;gap:.6em;margin:.15em 0} .lst .mk{flex:none;min-width:var(--mkw,1.4em);text-align:right} .lst.l-proprio .mk{text-align:left} .lst .mk.dsc{font-weight:700;min-width:0;text-align:left} .lst .it{flex:1;padding:0;display:block;border:0;min-width:0}
+.lst .it:hover{background:none}
+.al-c{text-align:center} .al-l{text-align:left} .al-r{text-align:right}
+blockquote{margin:.5em 2.5em;font-style:normal}
+.abstract{margin:1em 3em} .abs-t{text-align:center;font-weight:700;margin-bottom:.3em;font-size:.95em}
+.maketitle{text-align:center;margin:.4em 0 1.2em} .maketitle .titulo{font-size:1.7em;margin:.2em 0} .maketitle .autor{font-size:1.15em;margin:.6em 0 .2em} .maketitle .data{font-size:1em}
+.toc{margin:1em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5em 0} .toc-t{font-weight:700;font-size:1.2em;margin-bottom:.3em}
+.toc-i{margin:.1em 0} .toc-i.n1{margin-left:1.5em} .toc-i.n2{margin-left:3em} .toc-i .tn{display:inline-block;min-width:2em}
+.bib-t{font-weight:700;font-size:1.25em;margin:.8em 0 .4em} .bib-i{display:flex;gap:.7em;margin:.25em 0;text-align:left} .bib-i .bn{flex:none;min-width:2.2em;text-align:right}
+.cit{color:var(--lnk)} .ref{color:var(--lnk)} .ref.sem{color:var(--err);font-weight:700} .url{color:var(--lnk);text-decoration:underline}
+.fn{color:#1a5fb4;cursor:help} .rot{font:.7em Consolas,monospace;background:var(--chip);color:var(--muted);border-radius:4px;padding:0 4px;margin:0 2px}
+.com{font:.78em Consolas,monospace;color:var(--com)} .com-bl{font:.8em/1.35 Consolas,monospace;color:var(--com);white-space:pre-wrap;opacity:.85;margin:.2em 0}
+.cmd{font:.8em Consolas,monospace;background:var(--chip);color:var(--muted);border-radius:4px;padding:0 4px}
+.bruto{border:1px dashed var(--line);background:var(--soft);border-radius:8px;padding:6px 10px;margin:.5em 0} .bruto pre{margin:.2em 0 0;font:12px/1.4 Consolas,monospace;color:var(--muted);white-space:pre-wrap;overflow:hidden;max-height:9em}
+.chip-env{display:inline-block;font:.72em Consolas,monospace;background:var(--chip);color:var(--muted);border-radius:99px;padding:0 8px;margin-right:6px}
+.env-desc{border-left:3px solid var(--line);padding-left:10px;margin:.5em 0}
+.verb{font:13px/1.4 Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 10px;white-space:pre-wrap}
+.pgbrk{text-align:center;color:var(--muted);font:.72em "Segoe UI",sans-serif;border-top:1px dashed var(--line);margin:1em 0;line-height:0} .pgbrk span{background:var(--papel);padding:0 10px}
+.imgbox{text-align:center;margin:.3em 0} .figimg{display:block;margin:0 auto;height:auto;background:#fff}
+.flt{margin:.8em 0;text-align:center} .cap{margin:.4em 2em;text-align:center;font-size:.95em} .img{border:1px dashed var(--line);background:var(--soft);padding:18px;font:.85em "Segoe UI",sans-serif;color:var(--muted);border-radius:8px}
+.tex-tab{border-collapse:collapse;margin:.3em auto;font-size:.95em} .tex-tab td{padding:.15em .8em} .tex-tab tr.hl td{border-top:1px solid currentColor} .tex-tab tr:last-child td{border-bottom:1px solid currentColor}
+.tex-tab td.a-c{text-align:center} .tex-tab td.a-r{text-align:right} .tex-tab td.a-l{text-align:left}
+.sc{font-variant:small-caps} .tt{font-family:Consolas,monospace;font-size:.9em} .sf{font-family:"Segoe UI",sans-serif} .rm{font-style:normal;font-weight:400}
+.z1{font-size:.5em}.z2{font-size:.7em}.z3{font-size:.8em}.z4{font-size:.9em}.z6{font-size:1.2em}.z7{font-size:1.44em}.z8{font-size:1.7em}.z9{font-size:2em}.z10{font-size:2.4em}
+.bul{font-weight:700}
+
+
+/* exportação: só leitura */
+.bl{cursor:default}.bl:hover{background:none}.mj,.mdisp{cursor:default}.mj:hover{background:none;outline:0}
+.papel.colorir .bl.k-enunciado{border-left:4px solid var(--cor);background:color-mix(in srgb,var(--cor) 9%,transparent);padding-left:12px;border-radius:0 6px 6px 0}
+@media print{body{background:#fff;padding:0}.papel{box-shadow:none;border:0;width:100%;padding:0}}
+/* o KaTeX numera sozinho align/equation sem estrela: só valem os números que o WTeX escreve (\tag) a partir do documento */
+.katex .eqn-num::before{content:none!important;counter-increment:none!important}
+/* dentro de um trecho com cor do texto (--tc marca o \textcolor / \color), a referência e a citação seguem a cor aplicada, não o azul de link */
+[style*="--tc:"] .ref:not(.sem),[style*="--tc:"] .cit,[style*="--tc:"] .url,.rico [style*="--tc:"] .rc-ref,.rico [style*="--tc:"] .rc-cite{color:inherit}
+/* fórmula com erro (código em vermelho) quebra a linha em vez de vazar do campo */
+.katex-error{white-space:pre-wrap;overflow-wrap:anywhere}

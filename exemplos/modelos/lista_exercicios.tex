@@ -1,0 +1,52 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{exercicio}{Exercício}
+\newtheorem*{dica}{Dica}
+\newenvironment{solucao}{\begin{proof}[Solução]}{\end{proof}}
+
+\title{Lista 3 --- Álgebra Linear}
+\author{Monitoria}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Matrizes}
+\begin{exercicio}
+Sejam $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ e $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Calcule $AB$ e $BA$.
+\end{exercicio}
+\begin{solucao}
+$AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}$ e $BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}$.
+\end{solucao}
+
+\begin{exercicio}
+Mostre que, para matrizes quadradas, $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+\end{exercicio}
+\begin{dica}
+Escreva os traços como somas duplas e troque a ordem.
+\end{dica}
+
+\section*{Espaços vetoriais}
+\begin{exercicio}
+Decida se os conjuntos abaixo são subespaços de $\mathbb{R}^3$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\{(x,y,z): x+y+z=0\}$;
+  \item $\{(x,y,z): x\ge 0\}$;
+  \item $\{(x,y,z): xy=0\}$.
+\end{enumerate}
+\end{exercicio}
+
+\begin{exercicio}
+Seja $T:\mathbb{R}^2\to\mathbb{R}^2$ definida por
+\[
+  T(x,y)=(2x-y,\ x+3y).
+\]
+Encontre a matriz de $T$ na base canônica e seus autovalores.
+\end{exercicio}
+\end{document}

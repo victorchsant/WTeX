@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}[teorema]{Lema}
+\theoremstyle{definition}
+\newtheorem{definicao}{Definição}
+\theoremstyle{remark}
+\newtheorem*{observacao}{Observação}
+
+\title{Um Resultado sobre Séries Geométricas}
+\author{Ana Souza \and Bruno Lima}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neste trabalho revisamos a soma da série geométrica e mostramos uma aplicação simples
+à convergência de séries de potências.
+\end{abstract}
+
+\section{Introdução}\label{sec:intro}
+A série geométrica $\sum_{n=0}^{\infty} r^n$ é um dos primeiros exemplos de série
+convergente. Veja a Seção~\ref{sec:resultado} para o enunciado principal e a
+equação~\eqref{eq:soma} para a fórmula.
+
+\section{Resultado principal}\label{sec:resultado}
+\begin{definicao}[Série geométrica]
+Dado $r\in\mathbb{R}$, a \emph{série geométrica} de razão $r$ é $\sum_{n\ge 0} r^n$.
+\end{definicao}
+
+\begin{teorema}\label{thm:geo}
+Se $|r|<1$, então
+\begin{equation}\label{eq:soma}
+  \sum_{n=0}^{\infty} r^n = \frac{1}{1-r}.
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Seja $S_N=\sum_{n=0}^{N} r^n$. Multiplicando por $1-r$ obtemos $(1-r)S_N = 1-r^{N+1}$.
+Como $|r|<1$, temos $r^{N+1}\to 0$ e, portanto, $S_N\to \frac{1}{1-r}$.
+\end{proof}
+
+\begin{observacao}
+Para $|r|\ge 1$ a série diverge, pois o termo geral não tende a zero.
+\end{observacao}
+
+\begin{lema}
+Se $|r|<1$, então $\sum_{n\ge 1} n r^{n-1} = \dfrac{1}{(1-r)^2}$.
+\end{lema}
+
+\section{Conclusão}
+O Teorema~\ref{thm:geo} é a base para muitos critérios de convergência~\cite{rudin}.
+Veja também o apêndice~\cite{knuth}.
+
+\begin{thebibliography}{9}
+\bibitem{rudin} W.~Rudin, \emph{Principles of Mathematical Analysis}, 3rd ed., McGraw-Hill, 1976.
+\bibitem{knuth} D.~E.~Knuth, \emph{Concrete Mathematics}, Addison-Wesley, 1994.
+\end{thebibliography}
+\end{document}

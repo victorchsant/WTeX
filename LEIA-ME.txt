@@ -1,0 +1,421 @@
+WTeX — editor visual de documentos LaTeX
+========================================
+
+Como abrir: atalho "WTeX" na área de trabalho (ou iniciar.bat). Abre numa janela própria e já carrega
+exemplos\exemplo.tex. Fechar a janela encerra o programa. Para abrir outro .tex: menu ☰ > Abrir.
+
+Barra superior (esquerda → direita): logo · menu ☰ · nome do arquivo. À direita: Desfazer/Refazer · Salvar · Compilar.
+
+Dois modos de edição (botão "Modo TeX / Modo Visual" na barra superior; a escolha fica salva)
+- Modo TeX: o que já existia — clicar num bloco abre o código LaTeX com a prévia. A lista "Tipo do campo…" na barra do
+  editor muda o tipo do bloco mantendo o conteúdo (ex.: Definição → Exemplo, parágrafo → enunciado, enunciado → seção).
+- Modo Visual (sem código): clicar num parágrafo, enunciado, demonstração, seção, lista, resumo… edita direto no
+  próprio texto, como num editor comum. As fórmulas são campos do MathLive no meio da linha (clique nelas, ou digite $
+  ou Ctrl+M para criar uma). Clicar fora aplica; Esc cancela. O nome entre parênteses do enunciado também se edita
+  no cabeçalho. Nenhum código LaTeX aparece. Por segurança, um bloco só abre no modo visual se der a volta sem perder
+  nada (97% dos blocos de 70 documentos reais); o resto (tikz, tabelas, equações de várias linhas, listas com caixas…)
+  avisa que só pode ser editado no Modo TeX. Ao clicar numa fórmula aparece o botão do teclado do MathLive.
+- Barra superior do modo visual: tipo do bloco (parágrafo, seção, subseção, enunciados do documento, demonstração —
+  converte o bloco automaticamente), negrito/itálico/sublinhado, listas, ∑ Fórmula, Equação (numerada, em destaque),
+  Ω Símbolos (a paleta em um menu, com as categorias em botões e busca), + Campo (modelos prontos), Figura, Tabela,
+  Citação (obras da bibliografia), Referência (seções/enunciados/equações com \label) e ⚙ Documento.
+- Comentários (%) e Referências sem código: o comentário de uma linha própria aparece como uma nota verde (clique e digite);
+  um comentário no meio do texto vira o sinal ※ (clique nele: caixinha para editar ou remover). O bloco de Referências abre
+  com uma linha por obra (texto editável, chave usada nas citações, ✕ remove, "+ Adicionar referência").
+- No Modo Visual o preâmbulo aparece só como o botão "Configurações do documento" (sem o código).
+- ⚙ Documento (ou clicar no preâmbulo): configura o LaTeX sem escrever código — tipo (artigo/relatório/livro/AMS),
+  tamanho da letra, papel, idioma, margens, espaçamento, duas colunas, equações numeradas por seção, título/autor/data,
+  mostrar título e sumário, pacotes (fórmulas, imagens, links, cores, tikz…) e os tipos de enunciado (nome, título,
+  estilo e numeração). Tudo é escrito no preâmbulo automaticamente e pode ser desfeito (Ctrl+Z).
+
+Vários arquivos, cada um numa guia
+- A faixa de guias logo abaixo da barra superior mostra os arquivos abertos (● = alterações ainda não gravadas; × fecha;
+  clique do meio também fecha; arraste uma guia para reordenar; o "+" abre arquivos). Abrir (☰ ou Ctrl+O) aceita
+  escolher vários arquivos de uma vez; abrir de novo um arquivo que já está aberto só leva até a guia dele; Novo
+  documento também abre numa guia.
+- Cada arquivo tem o seu próprio desfazer/refazer, rolagem, filtros e PDF. Ao trocar de guia ou fechar uma, o arquivo
+  é salvo antes; ao fechar a janela todos os arquivos com alterações são gravados. Ao abrir o programa, as guias da
+  última sessão voltam (sem sessão anterior, abre o exemplo).
+
+Imagens: arraste um arquivo de imagem (png, jpg, pdf, gif, svg, webp, bmp) para o Visual. Ela é copiada para a pasta
+"figuras" ao lado do .tex (nome sem acentos/espaços; gif/svg/webp/bmp viram PNG), entra um bloco figure com
+\includegraphics, \caption e \label na posição onde você soltou (a legenda já vem selecionada) e, se faltar,
+\usepackage{graphicx} é acrescentado ao preâmbulo. Várias imagens soltas juntas entram de uma vez. O Visual mostra a
+imagem de verdade (e o HTML exportado a embute). O documento precisa ter arquivo (Salvar como) antes.
+
+Guias (painéis) — Estrutura, Visual, TeX, PDF e Símbolos
+- Disposição padrão: [Estrutura | Símbolos]  [Visual | TeX]  [PDF].
+- Funcionam como guias de navegador: arraste uma guia para a barra de outra para combiná-las; arraste para a
+  borda esquerda/direita de uma coluna para abrir uma coluna nova. As guias não têm ×; o menu ☰ > Painéis fecha/reabre
+  TeX, PDF e Símbolos, e ☰ > Restaurar a disposição padrão volta ao início. As larguras se ajustam arrastando a divisória (duplo clique restaura).
+- As setas ‹ › na barra de guias do Visual recolhem/mostram as laterais (Ctrl+B = lateral esquerda).
+- Visual: o documento em HTML (cópia aproximada do PDF; fórmulas pelo KaTeX; numeração, \ref, \cite, listas, tabelas).
+- TeX: o arquivo inteiro, editável (Aplicar ao documento).
+- PDF: ao abrir um arquivo, o PDF dele aparece se já existir (última compilação do WTeX ou <nome>.pdf ao lado do .tex).
+  Compilar gera o PDF do documento inteiro; todas as páginas aparecem em sequência (role para baixo).
+  O zoom das páginas fica nos botões − / % / + do painel (ou Ctrl + roda); a lupa circular está sempre ligada (clique e segure sobre a página) e
+   seu aumento se regula pela barra "Lupa" (à direita) ou pela roda do mouse. Páginas, data e origem do PDF aparecem
+  na dica ao passar o mouse sobre o nome da guia PDF.
+  Dentro da guia PDF há sub-guias: "Documento" (o PDF do arquivo aberto, Compilar) e os PDFs avulsos abertos pelo "+"
+  (qualquer PDF, vários de uma vez; × ou clique do meio fecha; lembra rolagem de cada um; a lista volta na próxima
+  sessão). Compilar leva de volta à guia "Documento". Zoom, Lupa e página valem para o PDF em exibição.
+  A barra escondida (ajuste Largura/Página, cor do PDF, "Círculo" = tamanho do círculo da lupa e "Lupa" = aumento) fica recolhida: a seta ▾ no canto direito da faixa de guias do PDF abre e fecha. O número da página
+  aparece só como "3 / 12", discreto, na parte de baixo. A lupa não tem atraso: a imagem
+  grande é preparada em segundo plano (quando a página aparece e quando o mouse passa por ela) e, enquanto não chega, a lupa
+  já mostra a imagem da própria página.
+  Arrastar: solte um PDF na guia PDF e ele abre numa sub-guia; solte um .tex (em qualquer lugar da janela, inclusive no Visual)
+  e ele abre numa nova guia de documento. Como o navegador não informa o caminho, o programa procura o arquivo original
+  (mesmo nome, tamanho e data) nas pastas dos arquivos abertos e em Desktop/Documentos/Downloads (até 4 s) e abre o de verdade;
+  se não achar, o PDF é copiado para dados\pdfs e o .tex abre como cópia sem local (use Salvar como). PDFs soltos no Visual
+  continuam virando figura.
+- Símbolos: ~650 símbolos (gregos, operadores, relações, setas, conjuntos, cálculo, modelos, delimitadores, fontes,
+  matrizes, raros). Clique para inserir no campo em edição (fora de uma fórmula, entra entre $…$); sem campo, copia.
+  Há busca por nome de comando (ex.: subset, arrow).
+
+Editar
+- Clique num parágrafo/enunciado: abre o código LaTeX do bloco com a prévia ao vivo. Dentro do editor, "∑ Visual"
+  mostra o campo MathLive da fórmula sob o cursor (edita código e visual juntos) e "Inserir no cursor" cria uma
+  fórmula nova. Ctrl+Enter aplica, Esc cancela, clicar fora aplica.
+- Clique numa fórmula do texto: janela com o código, o editor visual (∑ Visual) e a prévia.
+- "+" lateral dentro dos ambientes (demonstração, enunciado, lista, caixa): botões "+" na margem esquerda, para inserir um campo no meio do ambiente.
+  Com o campo EM EDIÇÃO (Visual e Híbrido) eles ficam fixos ao lado de cada parte — o parágrafo inicial, cada parágrafo, equação em destaque, lista e item de
+  lista — e o campo continua aberto: escolhe-se o modelo (dentro de lista o primeiro é "Novo item") e ele entra ali, com o primeiro texto já selecionado para
+  digitar por cima (equação nova no Híbrido abre a janela de código). Com o campo fechado os "+" aparecem ao passar o mouse sobre ele (e não somem ao ir até eles).
+  No Modo TeX, passando o mouse sobre o campo, o modelo entra no código do bloco. A caixinha de \ref/\eqref mostra só a equação (ou só o item da lista) onde está o \label.
+- Botão "+" (adicionar campo): aparece ao passar o mouse entre os blocos (sobre uma linha tracejada) e fixo no fim do
+  documento. Abre uma lista de modelos prontos, com busca; os últimos usados ficam no topo (grupo "Recentes") e cada
+  campo tem a sua cor (enunciados com a cor do tipo, a mesma da Estrutura): Texto (parágrafo de introdução, com fórmula, com
+  referências, listas), Enunciados (os tipos do seu documento: em branco, com nome e rótulo, com demonstração,
+  com exemplo/solução), Estrutura (seção, subseção…), Fórmulas (equação numerada, alinhadas, casos, matriz) e Outros
+  (figura, tabela, resumo, citação, comentário, quebra de página). O modelo abre no editor com o primeiro campo
+  selecionado: é só digitar. Clicar fora (ou Aplicar, ou Ctrl+Enter) insere o campo; Esc cancela.
+- A janela da fórmula se move arrastando o cabeçalho (⠿); a posição escolhida vale para as próximas.
+
+Ambientes de enunciado/caixa reconhecidos pelo preâmbulo
+- O programa lê as definições do documento e trata como enunciados os ambientes feitos com 
+ewtheorem e também os criados por
+  
+ewenvironment{nome}[1][Título]{egin{caixa}	extbf{#1.}…}{…} sobre 
+ewmdenv / 
+ewtcolorbox / mdframed: título, numeração
+  (
+ewcounter{c}[section] + 	hec), cores de borda/fundo/título, caixas com só a barra lateral, e a opção [..] que SUBSTITUI o título.
+  Eles entram na Estrutura (filtros, cores, numeração 1.2.3), na lista de tipos do bloco e no editor visual; no tema escuro o fundo
+  da caixa é escurecido. Caixas usadas direto (egin{caixa}), egin{mdframed}[..], ambientes de lista com título (resumo) idem.
+- Numeração de seções com prefixo (
+enewcommand{	hesection}{1.rabic{section}}), títulos sem número (	itleformat com rótulo vazio),
+  cor dos títulos, 	hesection nos rótulos de lista, 	exorpdfstring, notas laterais (\marginpar e macros que a usam) como notas à
+  direita, egin{minipage}[c]{0.3	extwidth} lado a lado e desenhos TikZ/pgfplots como marcador (código só no Modo TeX).
+- Um parágrafo não termina dentro de \macro{ … } ainda aberta (ex.: macro cujo argumento contém um ambiente).
+
+Documentos com macros e pacotes próprios (suportado no Visual)
+- Macros de texto do preâmbulo (
+ewcommand{\cor}[2]{…}) são expandidas no Visual, inclusive com 	extcolor, ootnote e \hyperref.
+  Cores de \definecolor (rgb, RGB, HTML, gray, cmyk) e misturas do xcolor (gray!65, blue!30!white) valem no texto e nas células de tabela.
+- Macros que numeram com 
+efstepcounter + \label (lista de referências feita à mão) dão número a 
+ef e \cite.
+- Ambientes de lista criados com 
+ewenvironment (usando list/itemize…) viram listas editáveis; \par no texto aparece como ¶.
+- longtable / tabularx com colunas p{}, X, *{n}{…}, 
+owcolor e \cellcolor aparecem como tabela; \medskip etc. viram espaço;
+  
+ewcommand/\setlength e { } soltos no corpo não aparecem no Modo Visual (no Modo TeX são uma linha discreta); em tabelas, um %
+  esconde o resto da linha, inclusive os & (comentários dentro de linhas da tabela não deslocam mais as colunas); comentários só de enfeite (=====) viram um traço fino.
+- Listas com rótulos manuais (\item[(1)], (3a), OE1.): no documento e no editor visual o rótulo aparece no lugar do marcador e os textos
+  começam todos na mesma coluna; \selectlanguage{…} não mostra nada no texto (continua no arquivo).
+- Estrutura: ↑ ↓ numa seção ou subseção trocam de lugar com a irmã vizinha levando o conteúdo inteiro (subseções e texto).
+
+Barras de guias, laterais e notas
+- O ⌕ da busca fica na barra de guias do painel em uso (Visual, TeX ou PDF; o Ctrl+F continua). As setas que escondem/mostram as laterais
+  são abas estreitas no meio da divisória entre as áreas (como a seta de cima, girada 90°); com a lateral recolhida a seta fica na borda.
+- O PDF também tem o seu − 100% + no canto inferior direito (Ctrl + roda do mouse; o % ajusta à largura).
+- Notas laterais (\marginpar): ficam todas na mesma coluna, na altura de onde foram escritas, mesmo dentro de listas e caixas, e se
+  empilham sem se sobrepor.
+
+Ir do documento para o PDF, par dos colchetes e corretor
+- "↗" nas barras de guias do Visual e do TeX, "↗ PDF" na faixa do Modo Visual ou Ctrl+Alt+P: leva o PDF ao ponto que corresponde ao que você está
+  editando (bloco em edição, linha do cursor no TeX ou o bloco no alto do Visual) e marca com um anel laranja. Usa o SyncTeX (Compilar já o
+  gera) e, sem ele, as primeiras palavras do bloco no texto do PDF.
+- Cursor junto de { } ( ) [ ]: o colchete do outro lado fica destacado em amarelo (em vermelho se não tem par). Vale no texto do Modo Visual,
+  no TeX e no editor de código de um bloco; \{ \} e comentários (%) não contam no código.
+- Corretor ortográfico próprio (não depende do Edge), português e inglês ao mesmo tempo: sublinha em onda vermelha no texto do Modo Visual e no
+  código (TeX do arquivo e editor de um bloco; comandos, fórmulas e comentários são ignorados; palavras com maiúscula inicial = nomes, não
+  contam). Botão direito numa palavra sublinhada: sugestões, "Adicionar ao dicionário" ou "Ignorar". Menu ☰ > Corretor: ligar/desligar e
+  Português / English / Os dois. Dicionários em app\webendor\dic (listas do pyspellchecker, licença MIT; gerados por desenvolvimento\gera_dicionarios.py).
+- Equações sem número (align*, gather*…) não saem mais numeradas no Visual.
+
+Largura da folha, janela de fórmula e equações no Visual
+- ⇤ ⇥ no controle do canto do Visual (ou ☰ > Largura da folha > Medida) mudam a largura da folha em pixels (360 a 2400); o zoom automático se ajusta.
+- A janela de edição de fórmula se redimensiona (canto inferior direito; o tamanho fica lembrado) e tem A− / A+ para a letra da fórmula.
+- Equações no Modo Visual: 
+onumber e 	ag são preservados; align, gather, flalign, alignat e multline (com ou sem *) agora são editáveis
+  (MathLive com linhas), com a caixa "Numerar" e os botões ＋ linha / － linha. eqnarray continua só no Modo TeX.
+- "Mostrar no PDF" (↗, Ctrl+Alt+P) lê o SyncTeX dentro do próprio programa: responde em milissegundos e leva à primeira linha do parágrafo.
+
+Condicionais e estado do TeX no Visual
+- 
+ewif\ifX (com \Xtrue/\Xfalse), \ifX … \else … i, \gdef/\def e \global são executados em vez de aparecerem como código: o texto mostra
+  só o ramo que valeria no ponto do documento (ex.: o título "Ideias-chave" só na primeira nota depois da demonstração). Comandos de
+  configuração soltos (
+ewgeometry, 	ikzset, 
+ewenvironment…) não aparecem no Modo Visual e são uma linha discreta no Modo TeX.
+- A barra de cima não mostra mais o nome e o caminho do arquivo (o nome fica na aba do documento).
+
+Zoom do Visual e guia do PDF
+- Visual: a folha tem largura fixa e o zoom escala tudo (como o PDF), então o conteúdo nunca reflui nem uma tabela larga sai da folha. Por padrão
+  o zoom é automático (↔): o maior, até 100%, em que a folha cabe na janela, e se ajusta ao redimensionar. Com − / + (ou Ctrl + roda) o zoom
+  vira manual e, quando a folha não cabe, aparece a barra de rolagem horizontal; clicar no % alterna entre ajustar à janela e 100%.
+  ("Tamanho do texto" no menu continua mudando só a letra.)
+- Os PDFs ficam na própria barra de guias do painel, no mesmo nível de Visual e TeX: a primeira guia é o PDF do documento (leva o nome do
+  arquivo, nome.pdf), depois vêm os PDFs abertos pelo +, o + e a seta ▾ que mostra a barra de zoom/lupa (não há mais uma segunda faixa).
+- Cabeçalhos feitos com minipages (logo | título | links) ficam numa linha só; documentos com notas laterais ganham uma folha mais larga
+  para o texto manter a largura normal ao lado da coluna das notas. Essa folha tem largura fixa: se a janela for estreita, só aparece a
+  barra de rolagem horizontal (como acontece com o zoom); as notas não se espremem.
+
+Janela, barras e PDF ajustado
+- A setinha no alto (centro da janela) esconde de uma vez a barra superior, as abas dos documentos, a faixa do Modo Visual e as guias dos
+  painéis, e traz tudo de volta (Ctrl+Shift+B). No menu ☰ > Exibir cada barra liga/desliga sozinha. Tela cheia: botão ⛶ na barra
+  superior, menu ☰ ou F11 (Esc sai).
+- Janela sem a barra do Windows: menu ☰ > Exibir > "Janela sem a barra do Windows" (reabre a janela). Ficam só três botões discretos no
+  canto superior direito (minimizar, maximizar, fechar). Mover = arrastar a barra superior (duplo clique maximiza); redimensionar =
+  arrastar as bordas e os cantos. Usa o WebView2 (o mesmo motor do Edge) pelas bibliotecas da pasta app\libs; desmarcar a opção
+  volta à janela normal. Se a pasta libs faltar, o programa continua abrindo na janela normal.
+- O PDF sempre abre ajustado à largura da guia e se reajusta quando a guia muda de tamanho. Na barra escondida do PDF (seta ▾) há
+  "↔ Largura" e "⤢ Página" (página inteira visível); mexer na barra de zoom passa para zoom manual.
+- Documentos com notas laterais (\marginpar, como nas apostilas estilo Cornell): o Visual reserva uma coluna à direita e cada nota fica na
+  altura de onde foi escrita, sem se sobrepor (a coluna diminui em guias estreitas).
+
+Notas de rodapé e botão direito no PDF
+- Notas de rodapé (ootnote, inclusive as criadas por macros do documento) aparecem numeradas no pé de cada bloco (largura total, com um filete curto por cima) no Visual e no HTML
+  exportado; o ponto no texto continua com o número elevado (e a dica ao passar o mouse).
+- Botão direito numa página do PDF: "Localizar no Visual" e/ou "Localizar no TeX" (os que estiverem abertos), copiar a palavra e buscar a
+  palavra no PDF. A localização usa o SyncTeX (Compilar do WTeX já o gera; PDFs com .synctex.gz ao lado também) e, sem ele, procura pelo
+  texto em volta do ponto. No Visual leva ao bloco e o destaca; no TeX seleciona a linha. Um anel laranja marca o ponto clicado.
+
+Busca (Ctrl+F) — no Visual, no TeX e nos PDFs
+(A barra de busca também se esconde ao clicar fora dela; o ⌕ ou Ctrl+F a trazem de volta.)
+- Cada painel tem um ⌕ discreto no canto superior direito (ou Ctrl+F no painel em uso, F3 / Shift+F3 próxima / anterior). A barra
+  mostra "2/14", ↑ ↓ (ou Enter / Shift+Enter), Aa (maiúsculas), ab (palavra inteira), ⇄ (substituir) e a seta ▸ que esconde (Esc também).
+- Visual: procura no texto do documento (fórmulas, cabeçalhos como "Definição 1.1", título e sumário gerados não entram) e marca as
+  ocorrências. Com ⇄: "Substituir" troca a ocorrência atual e vai para a próxima; "Todos" troca tudo, num só passo de desfazer. A troca
+  é feita pelo editor visual do bloco (nunca mexe em fórmulas ou comandos); ocorrências em tabelas/legendas e outros trechos que só o
+  Modo TeX edita são contadas, mas avisadas como não alteradas.
+- TeX: destaca no código; Substituir/Todos já aplicam ao documento (um passo de desfazer).
+- PDF: procura no texto do PDF em exibição (qualquer guia) e marca no próprio PDF; sem substituir.
+
+Estrutura (a linha "Filtros e cores" abre/fecha os filtros e as cores; começa fechada)
+- Só mostra o que existe no arquivo: Seções, cada tipo de enunciado (Definições, Exemplos, Teoremas, Lemas…),
+  Provas, Equações, Parágrafos, Outros — com contagem. Clique no tipo para mostrar/ocultar; o ● escolhe a cor.
+  Menu ☰ > "Colorir os enunciados no Visual" aplica as cores também ao documento.
+- Arraste para mudar de lugar (uma seção leva tudo o que está dentro; um enunciado leva a prova seguinte), ou use
+  ↑ ↓. ⇤ ⇥ mudam o nível da seção. A numeração é recalculada na hora.
+
+Salvamento automático
+- O .tex é salvo sozinho 1,5 s depois de cada alteração, a cada 20 s se algo ficou pendente, ao minimizar e ao fechar a
+  janela (inclusive com um editor de bloco aberto: o que estava digitado é aplicado e salvo). Não pergunta nada ao fechar.
+  Documento novo (sem arquivo) vira rascunho até você usar Salvar. Se o arquivo mudar fora do WTeX, o automático
+  pausa e avisa; "Salvar" decide. Antes de cada sequência de edições o arquivo anterior vai para dados\backups
+  (no máximo uma cópia a cada 10 min no automático; 40 cópias por arquivo).
+- As configurações (tema, disposição das guias, zoom, lupa, filtros, cores…) também são salvas sozinhas, no navegador
+  e em dados\config.json (esta cópia vale ao abrir).
+
+Exportar HTML: menu ☰ > "Exportar o Visual como HTML…" grava o que aparece no Visual num único .html (tema claro,
+fontes das fórmulas embutidas, abre em qualquer navegador e imprime bem).
+
+Tema: "Auto" = claro das 6h às 18h e escuro no resto do dia (troca sozinho, mesmo com a janela aberta); Claro e Escuro
+fixam o tema.
+
+Menu ☰: abrir/salvar, exportar HTML, Compilar, painéis, tema Auto/claro/escuro, estilo reto, tamanho do texto, largura da folha,
+comentários e rótulos. Atalhos: Ctrl+S, Ctrl+O, Ctrl+Z / Ctrl+Y, F5 (compilar), Ctrl+B (Estrutura).
+
+Garantia: o que o programa não entende (tikz, macros especiais…) aparece como "trecho bruto" e volta idêntico
+ao salvar. Abrir e salvar sem editar não altera o arquivo; editar um bloco só muda aquele bloco.
+
+Largura da folha pela borda: no Modo Visual, passe o mouse na margem esquerda ou direita da folha (o cursor vira ↔ e a borda
+fica destacada) e arraste para alargar ou estreitar; a folha continua centralizada e a largura fica guardada. A barra de
+rolagem horizontal inferior do Visual fica sempre presente.
+
+Compilar: enquanto compila aparece "Compilando…" (com um círculo girando) no texto de estado do topo, e depois "PDF pronto".
+
+PDF mais rápido: ao compilar (ou abrir um PDF) o servidor já prepara, em segundo plano, as imagens de todas as páginas
+(começando pelas perto de onde você está), o SyncTeX e o texto do PDF. "Mostrar no PDF" e "Localizar no Visual/TeX" usam o
+SyncTeX interno nos dois sentidos (milissegundos) e não esperam mais o texto do PDF ser lido. Ctrl + roda do mouse no PDF
+dá zoom mantendo à vista o trecho sob o cursor (a página não pula).
+
+Símbolos: cada grupo abre e fecha (o estado fica guardado); no topo há o grupo "Recentes" (últimos 14 usados). Ao buscar,
+os grupos com resultado aparecem abertos.
+
+Corretor mais rápido: palavras já conferidas ficam em cache, a máscara do LaTeX é feita por faixas e, em arquivos grandes
+(mais de 20 mil caracteres) só o trecho à vista no Modo TeX é verificado (o resto aparece ao rolar).
+
+Modos de edição (botão do topo, ao lado de Salvar): Modo TeX (cada bloco se edita por código), Modo Visual (texto e fórmulas
+editados direto, sem código) e Modo Híbrido: o texto se edita direto, como no Visual (com a barra de ferramentas), mas as fórmulas
+— no meio do texto, em destaque e equações — aparecem prontas e, ao clicar, abre a janela com o código LaTeX (a mesma do Modo TeX,
+com prévia, A−/A+ e "∑ Visual" opcional). Dentro de um campo em edição a janela mexe só na fórmula (Esc cancela só a janela);
+"Fórmula" e "Equação" da barra inserem e já abrem a janela de código; uma fórmula nova cancelada ou vazia some.
+
+Botão direito sobre uma chamada (no código — guia TeX, editor de bloco e janelas de edição — e no Visual): \ref, \eqref, \autoref, \cref… e as
+macros do projeto que usam \ref/\cite (como \rcite) oferecem "Ir para o local de …" (o \label); \cite… oferece "Ir para a obra …" (o \bibitem do
+documento ou, se a obra está só no .bib, abrir o arquivo .bib); \input/\include/\subfile abrem o arquivo em nova guia; \includegraphics abre a imagem
+(procura ao lado do .tex e nas pastas do \graphicspath); \bibliography/\addbibresource abrem o .bib; \usepackage abre a documentação do pacote (texdoc do
+MiKTeX; sem ele, a página do pacote no CTAN). No Visual vale no texto pronto, nas fichas do campo em edição, nos blocos \input/\bibliography e nas imagens.
+Só abrem arquivos de tipos seguros (.tex .sty .cls .bib .bbl e imagens/PDF), nunca programas. Shift+botão direito = menu do navegador.
+Preenchimento automático (código): ao digitar \cite{, \ref{, \eqref{ (e \rcite etc.) aparece uma lista com os rótulos (com o número) ou as obras
+(\bibitem e .bib, com autor · ano · título) que combinam com o que foi digitado; ↑ ↓ escolhem, Enter ou Tab aceitam (fecha o } se faltar), Esc fecha.
+Em \cite{a,b} sugere só as obras ainda não usadas. \eqref lista as equações primeiro; \ref lista o resto primeiro.
+Botão do modo no topo: TeX sem destaque, Visual escuro, Híbrido cinza.
+
+Erros bobos de digitação (guia Problemas): além de { } $ \begin/\end e \left/\right sem par, o verificador aponta \\ fora de lugar (dentro de equation, $$ ou \[ \];
+no começo de um parágrafo; antes do \begin{document}; no fim do parágrafo), \\[ ...] que o LaTeX lê como medida, parêntese ( ou ) sem par dentro de fórmula (ignora intervalos
+[a,b) e \left…\right), dois expoentes ^ ou dois índices _ na mesma base, "20% de" (o % vira comentário), e uma \ solta no fim da linha. Cada um traz sugestão de correção.
+
+Copiar no modo Híbrido/Visual: selecionar texto com fórmulas em linha, equações, \cite etc. e copiar/recortar leva o LaTeX junto ($x^2$, \[ … \]) em vez do texto desenhado.
+
+Atalhos configuráveis (menu ☰ > Atalhos de teclado…): Ctrl+T comenta e Ctrl+U descomenta; Ctrl+B negrito e Ctrl+I itálico. Valem nos campos de código (guia TeX, editor de código do
+bloco, janelas) e no texto em edição do Visual/Híbrido. No código: Ctrl+T/U põem/tiram "% " nas linhas tocadas pela seleção (ou na linha do cursor); Ctrl+B/I envolvem a seleção em
+\textbf{…}/\textit{…} (\mathbf/\mathit em janela de fórmula) e, repetidos, desfazem. No texto: negrito/itálico normais; Ctrl+T transforma a seleção num comentário ※ e Ctrl+U devolve
+o ※ para texto. Os mesmos comandos estão no botão direito (com a seleção). Na tela do menu cada tecla pode ser trocada (clique e pressione a nova combinação; Backspace desliga;
+"Padrão" restaura). Fora dos campos, Ctrl+B continua mostrando/escondendo a Estrutura.
+
+Destaque de trechos: (1) no campo em edição (Visual/Híbrido), selecione o texto e use o botão "🖍 Destaque" da barra ou o botão direito, que mostra "Destaque (fundo)" e "Cor (do texto)", cada um com uma bolinha da cor atual (clicar no texto aplica essa cor; clicar na bolinha abre as cores para trocar, e a nova vira a atual; "Outra cor…" abre o seletor de cores do sistema para qualquer cor (gravada como \colorbox[HTML]{RRGGBB}{…} / \textcolor[HTML]{RRGGBB}{…}) e as últimas cores usadas ficam como bolinhas extras): fundo colorido (\colorbox{cor}{…}) ou cor do
+texto (\textcolor{cor}{…}); funciona também com fórmulas em linha dentro da seleção; "Remover destaque" tira. O WTeX acrescenta \usepackage{xcolor} ao preâmbulo se faltar. O fundo é
+um \colorbox (não quebra de linha: para trechos longos prefira a cor do texto). (2) Na guia TeX, "🖍 Destacar" (botão ou botão direito sobre a seleção) pinta o trecho SÓ NA TELA: nada
+é escrito no .tex. Os destaques ficam guardados por arquivo (neste computador), acompanham o texto quando você edita antes dele e somem se o próprio trecho for editado.
+
+Estilo dos enunciados (barra de edição, botão "▢ Estilo"): Clássico (amsthm puro), Caixas coloridas (como a apostila de Cálculo), Barra lateral, Fundo sombreado e Moldura simples.
+Com um enunciado aberto em edição, o botão oferece "Só ‹Teorema›" (exceção por tipo, linhas "% WTeX-env nome = estilo" no bloco) ou "Todos os enunciados" (apaga as exceções). Não altera os \newtheorem: grava um bloco "% >>> WTeX: estilo dos enunciados = …" antes do \begin{document} (xcolor + mdframed + \surroundwithmdframed por enunciado, cor por tipo:
+teorema azul, definição verde, observação cinza). Trocar substitui o bloco; "Clássico" o remove; Ctrl+Z desfaz. O Visual mostra o mesmo estilo. Se faltar o mdframed, o WTeX
+oferece instalar ao compilar. Enunciados que já têm caixa própria (\newmdtheoremenv etc.) ficam como estão.
+
+Pacotes LaTeX que faltam (MiKTeX ou TeX Live): na hora de compilar, o WTeX lê o erro do próprio documento (arquivo .sty/.cls que o LaTeX não achou) e também confere os
+outros \usepackage/\documentclass/\usetheme dele; se faltar algo, aparece "Faltam pacotes LaTeX" com a lista (nome do pacote e arquivo) e a pergunta "Instalar e compilar?".
+Autorizando, o WTeX instala pelo gerenciador do próprio TeX (MiKTeX: miktex packages install; TeX Live: tlmgr install — precisa de internet) e compila de novo; se a instalação
+trouxer à tona mais um pacote que faltava por dentro de outro, pergunta de novo. A caixa "Instalar sozinho nas próximas vezes" (ou menu ☰ > Pacotes LaTeX que faltarem:
+Perguntar / Instalar sozinho / Não instalar) controla se pergunta. O nome do pacote de cada arquivo vem do banco de pacotes do próprio MiKTeX (funciona para qualquer
+documento; sem o banco, usa o nome do arquivo). O instalador interno do MiKTeX fica desligado na compilação (antes podia esperar uma janela invisível e parecer travado).
+Sem LaTeX nenhum no computador: aparece um aviso com o botão que abre a página de download do MiKTeX.
+
+Tela dividida do PDF — cada visor (o de cima e o de baixo) tem o SEU zoom (− / % / +, no canto inferior direito dele), o SEU número de página (embaixo, no centro) e a SUA lupa
+(clicar e segurar), que usa o PDF e o tamanho de círculo certos; links do PDF também funcionam nos dois. Abrir um PDF: a primeira página aparece assim que o servidor a desenha;
+o servidor limita a 2 as páginas desenhadas ao mesmo tempo e só prepara o resto (demais páginas, SyncTeX, texto do PDF) quando fica sem pedidos, com prioridade baixa.
+Guia TeX com quebra automática de linha: linhas compridas (referências, URLs, parágrafos) quebram na largura do campo, sem barra horizontal; todas as camadas (cores da sintaxe,
+pares, corretor, erros, busca e fundo por ambiente) quebram igual, e "ir para a linha" (Estrutura, PDF, busca, desfazer) usa a altura real da linha.
+Referências (thebibliography) no Visual: o texto de cada referência é um bloco só ao lado do número [n] (antes cada pedaço — texto, itálico, link — virava uma coluna), com URLs
+longas quebrando na largura.
+
+Ícones do PDF: no canto direito da faixa de guias ficam juntos, nesta ordem: ↻ atualizar, ⌕ buscar no PDF, ⬒ dividir a tela e ▾ (barra escondida). Trocar de guia de PDF
+mostra as páginas na hora (a conferência do arquivo acontece em segundo plano) e abrir vários PDFs de uma vez consulta todos ao mesmo tempo; a lupa nunca mostra o PDF anterior.
+
+Guias de PDF (reordenar e dividir): arraste a guia de um PDF avulso para antes/depois de outra para reordenar (a guia do documento fica na frente; a ordem
+fica guardada). O botão ⬒ da barra de guias divide a tela: o visor de baixo mostra outro PDF (escolhido na lista dele ou solto ali arrastando uma guia), com
+rolagem e zoom próprios (botões −/+/↔ ou Ctrl + roda); a barra entre os dois se arrasta para mudar as alturas. O visor de cima mantém SyncTeX, lupa e busca;
+o de baixo é só de leitura. Para fechar a divisão: × ou o próprio ⬒.
+Links do PDF clicáveis: os links que o hyperref cria (sumário, \ref, \eqref, \cite, \href, \url) funcionam no PDF mesmo ele sendo mostrado como imagem — o servidor
+lê as anotações do PDF (pdfminer) e a tela põe áreas transparentes sobre as páginas (passe o mouse: o link se realça). Clique curto: externo (http, https, mailto)
+abre no navegador padrão; interno rola o PDF até a página e o ponto de chegada. Clicar e SEGURAR (ou arrastar) continua sendo a lupa; Ctrl+clique continua levando ao
+código. Vale também no visor de baixo da tela dividida. Precisa de \usepackage{hyperref} no documento (sem ele o PDF não tem links) e do pdfminer.six no Python do
+programa (o do atalho já tem); sem ele os links simplesmente não aparecem.
+
+Idiomas do corretor: menu ☰ > Corretor ortográfico: caixas para Português, English, Español, Français, Deutsch e Italiano (quantos quiser ao mesmo tempo; cada
+dicionário só é carregado quando marcado). Os dicionários ficam em app/web/vendor/dic/ e novos idiomas saem de desenvolvimento/gera_dicionarios.py (ex.: python gera_dicionarios.py nl).
+Idioma da interface: menu ☰ > Idioma da interface: Português (padrão) ou English. A tradução cobre a barra, as guias, os menus, as dicas, as janelas e os nomes dos
+modelos; o DOCUMENTO e os textos dos modelos de documento não são traduzidos, e mensagens que não estão no dicionário continuam em português (web/i18n.js).
+
+Modo Híbrido, detalhes: clicar em \ref ou \eqref abre uma caixa só dele (a mesma janela de código das notas e de \cite), no texto pronto
+ou na ficha do campo em edição; clicar no número/bullet de um item de lista abre o editor de código do ambiente, com o cursor no \item clicado;
+clicar no nome inicial do campo (Definição 1.1, Demonstração…) abre o editor de código do bloco, como no Modo TeX (o nome entre parênteses continua editável direto); clicar no texto do campo fecha a janela de uma fórmula
+aberta; abrir a edição não move mais a rolagem. Botão direito no Visual: "Mostrar no TeX" e "Mostrar no PDF" no ponto clicado
+(fórmula, palavra ou começo do bloco; Shift+botão direito = menu do navegador). Guia do PDF: botão ↻ relê o arquivo e redesenha as
+páginas (sem PDF, compila); trocar de arquivo não tira da tela um PDF avulso que você está vendo. Os blocos já desenhados ficam em
+cache: refazer o papel após uma alteração (fechar a janela de uma fórmula, por exemplo) não pisca nem redesenha o que não mudou.
+Abrir PDF/arquivo: o PowerShell do diálogo fica aquecido desde o início do programa, e a página que você pede do PDF não espera o
+lote que é preparado em segundo plano.
+
+Guia TeX
+- Organizar ▾: indenta por ambiente (egin/\end, \[ \], listas, align…) e remove espaços extras (espaços duplos, no fim da linha,
+  linhas em branco sobrando). Duas opções no menu; não mexe em verbatim/lstlisting/minted/comment nem no texto dos comentários (%),
+  e continuações de argumentos com várias linhas ({ … }) mantêm o recuo do autor. O resultado vale também para o documento (desfazer: botão ↶ do topo; Ctrl+Z
+  do campo desfaz no código; Ctrl+Z do programa desfaz no documento).
+- Aparência do código (botão "Aa ▾"): coloração de sintaxe como num editor de código (comentários, egin/\end, nomes de ambientes,
+  \section e afins, definições do preâmbulo, comandos, argumentos de \label/
+ef/\cite, fórmulas, & e \, verbatim) com paletas
+  Automática (segue o tema), Dark+, Light+, Monokai, Dracula, One Dark, Solarized claro/escuro e GitHub claro; escolha da fonte
+  (só aparecem as instaladas: Bahnschrift Light — o padrão —, Bahnschrift, Consolas, Cascadia, JetBrains Mono, Fira Code, Courier New…) e do tamanho. Fica guardado.
+  Em arquivos grandes só o trecho à vista é colorido (o resto aparece ao rolar).
+  A mesma paleta e fonte valem nas janelas de edição: janela de fórmula, janela de código das fichas (\cite, notas…) e editor de código do
+  bloco — com a sintaxe colorida e o destaque do par { } ( ) [ ] junto do cursor (sem par: em vermelho). Mudar a paleta atualiza as janelas abertas.
+- Tecla Tab no código: insere o recuo (um Tab); com várias linhas selecionadas recua todas; Shift+Tab desfaz o recuo; Enter mantém o
+  recuo da linha (e recua uma vez depois de egin{…}). O Organizar usa Tab por nível (menu: Tab, 2 ou 4 espaços); a largura
+  com que o Tab aparece é escolhida em "Aa ▾".
+- Histórico (↶ ↷ do topo e Ctrl+Z / Ctrl+Y fora dos campos): vale para tudo, Visual e TeX, em quantos passos você quiser. O que
+  você digita na guia TeX entra no documento sozinho depois de uma pausa (e no salvamento automático); digitação seguida vira
+  um passo só. Ao voltar/avançar, o TeX, o Visual e a Estrutura mostram onde o documento mudou; um campo aberto é aplicado antes.
+- Fundo por ambiente: pinta as linhas de cada enunciado (teorema, definição, exemplo… e provas) com as mesmas cores da Estrutura.
+- Estrutura ⇄ TeX: clicar num item da Estrutura leva o TeX até o bloco; o item da Estrutura acompanha o cursor do TeX.
+- TeX ⇄ PDF: botão "Ver no PDF" (ou Ctrl+clique no código) mostra no PDF o ponto do cursor; Ctrl+clique no PDF localiza o ponto
+  no código (ou no Visual, o que você usou por último); o botão direito continua oferecendo as duas opções.
+- Trocar entre as guias Visual e TeX (na mesma coluna) mostra, na que abre, o lugar em que você estava na outra.
+
+PDF escuro: botão "◐ Auto / ☾ Escuro / ☀ Claro" na barra do PDF. Só muda a exibição (filtro nas imagens das páginas e na lupa);
+o arquivo PDF e o .tex não mudam. Auto segue o tema do programa.
+
+Problemas (verificador de erros): o botão ✓ / ⚠ N / ✖ N no alto mostra a contagem; clicar abre a lista com cada problema (linha, explicação)
+e botões de correção de um clique. Acha: chave { } sem fechar ou sobrando, $ e \( \[ sem fechar, \begin/\end que não casam (com
+sugestão de inserir o \end que falta ou trocar o nome), \left sem \right, _ ^ & # fora de fórmula (sugere $…$ ou \_ \& \#), linha em
+branco dentro de equação, \end{document} que falta, ambiente com erro de digitação (equaton → equation, troca o \begin e o \end juntos),
+\ref/\eqref sem \label (sugere o rótulo parecido), \cite sem \bibitem, rótulos repetidos. Cada sugestão diz onde vai o fechamento
+(depois da próxima palavra, no fim da linha ou do parágrafo, antes do \end…). No código (guia TeX) aparecem ondinhas vermelhas
+(erro) e laranja (aviso) e, ao pôr o cursor na linha, uma barrinha com a explicação e as correções; no Visual os blocos com problema
+ganham uma faixa colorida e o ✖/⚠ no canto. Se a compilação falha, o botão também lista o erro do pdflatex com a linha (Missing $,
+Undefined control sequence com o \usepackage que falta, Extra }, Runaway argument…), unindo as sugestões do texto naquela linha.
+O verificador nunca altera nada sozinho; as correções entram no histórico (↶).
+Falsos alarmes: o verificador entende macros do próprio documento (os argumentos de comandos que você define com \newcommand/\def
+podem ser chaves como Chem2011_1, e \ref{#1} dentro de uma definição não conta). Se mesmo assim ele acusar algo que o seu projeto
+aceita, use "ignorar" (só aquele aviso) ou "todos assim" (todos do mesmo tipo) na lista; fica guardado por arquivo, e no rodapé da
+lista aparece "mostrar de novo".
+
+Modelos de exemplo: pasta exemplos\modelos com 19 arquivos de formatos diferentes (artigo, relatório, livro com partes, prova, beamer,
+carta, duas colunas, lista de exercícios, macros pesadas, tabelas e figuras, matemática pesada, thmtools, BibTeX, caixas, fragmento
+sem preâmbulo, \input, comentários e comandos soltos, e um com erros de propósito para testar o verificador). Servem para testar o
+Visual e a leitura/gravação sem mudanças (roundtrip).
+Visual para mais formatos: \declaretheorem (thmtools), \newtcolorbox com argumentos, ambientes do usuário (\newenvironment de texto
+ou que viram demonstração, como solucao), slides do beamer (cada frame vira um cartão), cartas, marcadores (\listoftables, \printindex,
+\bibliography, \input…), \verb, \hrulefill, \iffalse…\fi e ambientes desconhecidos (mostram o conteúdo). No Modo Híbrido, o que não se
+edita no texto abre o editor de código do bloco; \cite, notas de rodapé, comentários e comandos soltos abrem a janela de código.
+
+Novo documento (Ctrl+N ou menu ☰ > Novo documento…): abre uma janela com 14 modelos em branco, cada um com uma miniatura desenhada pelo
+próprio Visual: Em branco (arquivo totalmente vazio: já abre no código para digitar), Mínimo, Artigo, Artigo em duas colunas, Relatório,
+Livro, Notas de aula (teorema, definição, exemplo, demonstração já configurados), Lista de exercícios, Prova, Apresentação (beamer), Carta,
+Tese ou dissertação, Currículo e Trecho para \input. Embaixo: idioma (Português ou English: muda o babel, os títulos das seções e os
+nomes dos enunciados), título e autor (opcionais; já entram no \title e \author). Setas escolhem, Enter ou duplo clique cria, Esc cancela;
+o último modelo e idioma usados ficam lembrados. Todos os modelos compilam no pdflatex (nos dois idiomas) e passam no verificador.
+
+Número das notas de rodapé: ao clicar para editar um bloco com \footnote, o número do marcador não muda mais (antes o campo em edição
+usava a contagem do último bloco desenhado).
+
+Modelos de periódicos e apresentações (janela Novo documento, com filtro por categoria): AMS (amsart), IEEE conferência e periódico, APS
+(RevTeX), Elsevier (elsarticle), Springer (LNCS), ACM (acmart), resumo de congresso, ABNT (TCC/monografia com abnTeX2), pôster
+científico (tikzposter), memorando, e beamer nos temas Berlin, Warsaw, Metropolis, Minimalista, Escuro, Seminário de pesquisa e Aula
+com sobreposições. O Visual desenha também os blocos típicos desses formatos (autores e afiliações, palavras-chave, frontmatter,
+\twocolumn[…], \IEEEPARstart, \block do pôster, capa e folha de rosto do abnTeX2).
+
+Esconder a barra de ferramentas (Modos Visual e Híbrido): botão ▴ no fim da própria barra, atalho Ctrl+Shift+T ou menu ☰ > Exibir; com a
+barra escondida aparece a alça "▾ Barra de ferramentas" no alto do Visual para trazê-la de volta.
+
+Caixinha de citações e referências: parar o mouse sobre um \cite (ou \citep, \parencite…) mostra a obra (da thebibliography ou do arquivo
+.bib ao lado do .tex, lido pelo programa) e sobre um \ref, \eqref, \autoref… mostra o que foi referenciado (equação, teorema,
+seção, figura…) desenhado como no Visual. Vale no texto pronto, nas fichas do campo em edição e no código da guia TeX (a caixinha
+mostra a chave sob o cursor do mouse).
+
+Pastas
+- app\             servidor.py (Python) + web\ (parser.js, render.js, dock.js, simbolos.js, app.js, estilo.css, vendor\)
+- texanalyst\      o TexAnalyst (modo Biblioteca)
+- exemplos\        exemplos (cópias originais em exemplos_originais\)
+- testes\          testes        - desenvolvimento\  ferramentas        - empacotamento\  instalador
+- docs\            requisitos
+- dados\           do usuário (fora do Git). NÃO é descartável: tem projetos de vídeo, programas e modelos baixados.
+                   Na versão instalada fica em %LOCALAPPDATA%\WTeX\dados.
+
+Python: usa o ambiente do TexAnalyst (..\Leitor de Enunciados\ambiente); o MiKTeX é necessário para compilar.
+MathLive 0.111.1 (MIT) e KaTeX 0.16.22 (MIT), embutidos para funcionar offline.

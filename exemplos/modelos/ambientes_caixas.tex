@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{mdframed}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\newtcolorbox{destaque}[1][]{colback=yellow!10,colframe=orange!70!black,title=Atenção,#1}
+\newtcolorbox{definicaobox}[2][]{colback=blue!5,colframe=blue!60!black,title={#2},#1}
+\newmdenv[linecolor=gray,backgroundcolor=gray!8]{quadro}
+\lstset{basicstyle=\ttfamily\small,frame=single,numbers=left,language=Python}
+
+\newenvironment{resumo}[1][Resumo]{\par\medskip\noindent\textbf{#1.}\itshape\ }{\par\medskip}
+
+\begin{document}
+\begin{destaque}
+Este é um aviso importante com fórmula $E=mc^2$.
+\end{destaque}
+
+\begin{definicaobox}{Função contínua}
+Uma função $f$ é contínua em $a$ se $\lim_{x\to a}f(x)=f(a)$.
+\end{definicaobox}
+
+\begin{quadro}
+Texto dentro de um quadro do \texttt{mdframed}, com uma equação:
+\[ \int_{-\infty}^{\infty} e^{-x^2}\,dx=\sqrt{\pi}. \]
+\end{quadro}
+
+\begin{resumo}[Sumário executivo]
+Ambiente definido pelo usuário com argumento opcional.
+\end{resumo}
+
+\begin{lstlisting}[caption={Fatorial recursivo}]
+def fat(n):
+    return 1 if n <= 1 else n * fat(n - 1)
+\end{lstlisting}
+\end{document}

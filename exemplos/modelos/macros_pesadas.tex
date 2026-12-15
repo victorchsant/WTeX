@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+
+% --- atalhos de notação -------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norma}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\dd}[2][]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\destaque}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\nota}[1]{\marginpar{\footnotesize #1}}
+\def\eps{\varepsilon}
+\let\oldphi\phi
+\renewcommand{\phi}{\varphi}
+
+% --- contadores e testes ----------------------------------------------------
+\newcounter{passo}
+\newcommand{\passo}{\stepcounter{passo}\textbf{Passo \thepasso.}\ }
+\newif\ifresumo
+\resumofalse
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicao}[teorema]{Proposição}
+
+\makeatletter
+\newcommand{\versao}{\@ifundefined{versaodoc}{1.0}{\versaodoc}}
+\makeatother
+
+\begin{document}
+\section{Preliminares}
+Sejam $x,y\in\R^n$. A desigualdade de Cauchy--Schwarz diz que $\abs{\inner{x}{y}}\le\norma{x}\,\norma{y}$.
+
+\begin{teorema}\label{thm:cs}
+Para todo $x,y\in\R^n$ vale $\abs{\inner{x}{y}}\le\norma{x}\norma{y}$, com igualdade se e somente se $x,y$ são linearmente dependentes.
+\end{teorema}
+
+\passo Fixe $y\ne 0$ e considere $f(t)=\norma{x-ty}^2$.
+\passo Observe que $f(t)\ge 0$ e que $\dd{t}f(t)=-2\inner{x}{y}+2t\norma{y}^2$.
+
+\ifresumo
+  Este trecho só aparece na versão resumida.
+\else
+  Versão completa do documento (\versao).
+\fi
+
+Definimos $m \defeq \argmin_{t} f(t)$ e $\eps\to 0$. Além disso, $\pd{u}{x}$ e $\tr(AB)=\tr(BA)$ são usados adiante.
+\destaque{Importante:} o mínimo é atingido em $t=\inner{x}{y}/\norma{y}^2$.
+\end{document}

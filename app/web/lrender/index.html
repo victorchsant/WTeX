@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/lr/app/">
+<title>Editor de Vídeo — WTeX</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="wtex.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header id="topo">
+  <div class="logo"><b>Editor</b> de Vídeo</div>
+  <div class="menu-wrap">
+    <button class="ic" id="bt-menu" title="Menu">☰</button>
+    <div class="menu" id="menu" hidden></div>
+  </div>
+  <div class="arq"><select id="sel-proj" title="Projeto"></select><button id="btn-novo" title="Criar projeto">+ Projeto</button><span id="estado-salvo">—</span></div>
+  <span class="esp"></span>
+  <span id="status-topo" class="dica"></span>
+  <button id="btn-undo" class="ic" title="Desfazer (Ctrl+Z)">↶</button>
+  <button id="btn-redo" class="ic" title="Refazer (Ctrl+Y)">↷</button>
+  <button id="btn-gravar-tela" title="Gravar a tela, a câmera e a voz, direto para a linha do tempo">⏺ Gravar</button>
+  <button id="btn-render" class="primario">Renderizar…</button>
+</header>
+<nav id="abas" class="docs-abas">
+  <button data-aba="editor" class="ativa">Editor</button>
+  <button data-aba="codigo">Código</button>
+</nav>
+
+<main>
+  <!-- ======================== EDITOR ======================== -->
+  <section id="aba-editor" class="aba ativa">
+    <aside id="esq">
+      <div class="subabas"><button data-sub="elementos" class="ativa">Elementos</button><button data-sub="camadas">Camadas</button><button data-sub="narracao">Narração</button></div>
+      <div id="sub-elementos" class="sub ativa"><div class="fila"><button id="el-importar" title="Importar imagens, vídeos ou músicas e já colocar na linha do tempo (também dá para arrastar do Windows ou da guia Pastas)">⬆ Importar mídia…</button></div><div id="lista-elementos"></div></div>
+      <div id="sub-pastas" class="sub">
+        <div class="fila"><button id="p-importar" title="Importar arquivos para o projeto">⬆ Importar…</button><button id="p-abrir" title="Abrir a pasta do projeto no Windows">📂</button><button id="p-atualizar" title="Reler a pasta">⟳</button></div>
+        <input type="file" id="p-arquivo" multiple hidden>
+        <div class="dica">Arraste um arquivo para o palco ou para a linha do tempo, ou dê dois cliques. Também dá para soltar arquivos do Windows aqui.</div>
+        <div id="p-arvore"></div>
+        <div id="p-previa"></div>
+        <div class="fila"><button id="p-add" class="primario" hidden>Adicionar à linha do tempo</button><button id="p-ext" hidden>Abrir no Windows</button></div>
+      </div>
+      <div id="sub-camadas" class="sub"><div class="dica">De cima (na frente) para baixo (atrás). Use ▲ ▼ para mudar a ordem; clique para selecionar.</div><div id="cam-lista"></div></div>
+      <div id="sub-narracao" class="sub">
+        <label>Texto da narração
+          <textarea id="nar-texto" rows="7" placeholder="Escreva a fala. Ela vira áudio  e entra na linha do tempo, na posição do cursor."></textarea>
+        </label>
+        <div class="linha"><label>Voz <select id="nar-voz"></select></label><label>Velocidade <input id="nar-vel" type="number" step="0.05" min="0.6" max="1.6" value="1.1"></label></div>
+        <button id="nar-gerar" class="primario">Gerar e inserir na trilha de narração</button>
+        <button id="nar-gravar" title="Grava a sua voz pelo microfone e coloca na trilha de narração, no cursor">🎙 Gravar voz</button>
+        <div id="nar-status" class="dica"></div>
+        <div id="nar-roteiro" hidden>
+          <h4>Roteiro da aula</h4>
+          <div class="dica">Clique numa fala para ir até ela e copiar o texto para a caixa acima. Nenhum áudio é criado sem você pedir.</div>
+          <div id="rot-lista"></div>
+          <button id="rot-gerar" title="Cria o áudio das falas que ainda não têm, com a voz e a velocidade escolhidas acima, e coloca na trilha de narração">🗣 Gerar a narração do roteiro</button>
+        </div>
+        <h4>Narrações do projeto</h4>
+        <div id="nar-lista"></div>
+      </div>
+    </aside>
+
+    <div id="centro">
+      <div id="grava-aviso" hidden></div>
+      <div id="previa-wrap"><div id="moldura"><div id="palco"></div><div id="alcas"></div></div></div>
+      <div id="transporte">
+        <button id="b-ini" title="Início (Home)">⏮</button>
+        <button id="b-play" class="primario" title="Tocar / pausar (Espaço)">▶</button>
+        <span id="tempo">0:00.00 / 0:00.00</span>
+        <span class="esp"></span>
+        <button id="b-gravar" title="Gravar movimento (G): com isto ligado, mover, girar ou ampliar o objeto em um ponto da linha do tempo grava a animação">●<span class="rot"> Gravar</span></button>
+        <button id="b-quadro" title="Ver só este instante como ele sai no render em HTML ou com Manim (não gera vídeo)">🖼<span class="rot"> Quadro</span></button>
+        <button id="b-chave" title="Marcar um quadro-chave aqui, com o estado atual (K)">◆<span class="rot"> Chave</span></button>
+        <span class="sep"></span>
+        <button id="b-dividir" title="Dividir no cursor (S)">✂<span class="rot"> Dividir</span></button>
+        <button id="b-dup" title="Duplicar (Ctrl+D)">⧉<span class="rot"> Duplicar</span></button>
+        <button id="b-del" title="Apagar (Del)">🗑<span class="rot"> Apagar</span></button>
+        <span class="sep"></span>
+        <button id="z-menos" title="Menos zoom">−</button>
+        <button id="z-ajustar" title="Ajustar à janela">↔</button>
+        <button id="z-mais" title="Mais zoom">+</button>
+      </div>
+      <div id="tl"><div id="tl-rotulos"></div><div id="tl-rolagem"><div id="tl-interno"></div></div></div>
+    </div>
+
+    <aside id="dir"><div id="inspetor"></div></aside>
+  </section>
+
+  <!-- ======================== CÓDIGO ======================== -->
+  <section id="aba-codigo" class="aba">
+    <aside class="lateral"><div id="cod-lista"></div></aside>
+    <div class="conteudo">
+      <div class="barra"><b id="cod-titulo"></b><span class="esp"></span><span id="cod-dica" class="dica"></span>
+        <button id="cod-aplicar" class="primario">Aplicar ao projeto</button><button id="cod-copiar">Copiar</button></div>
+      <textarea id="cod-texto" spellcheck="false"></textarea>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================== RENDER ======================== -->
+<dialog id="dlg-render">
+  <h3>Renderizar vídeo</h3>
+  <div class="grade">
+    <label class="radio"><input type="radio" name="modo" value="html" checked> <b>HTML</b> — Chromium quadro a quadro (igual à prévia, rápido)</label>
+    <label class="radio"><input type="radio" name="modo" value="manim"> <b>Manim</b> — a parte matemática renderizada pelo Manim; o resto o ffmpeg compõe</label>
+    <label>Resolução <select id="r-fator"><option value="1">Completa</option><option value="0.5">Rascunho (50%)</option></select></label>
+    <label>Quadros por segundo <input id="r-fps" type="number" min="10" max="60" step="1" value="30"></label>
+    <label id="r-w-l">Processos (HTML) <input id="r-workers" type="number" min="1" max="8" value="3"></label>
+  </div>
+  <label id="r-vol-l">Volume do áudio
+    <select id="r-volume">
+      <option value="-14">YouTube e redes sociais (−14 LUFS)</option>
+      <option value="-16">Aulas e podcast (−16 LUFS), um pouco mais suave</option>
+      <option value="-23">Televisão (−23 LUFS)</option>
+      <option value="0">Não ajustar (como está no projeto)</option>
+    </select>
+  </label>
+  <div id="r-audio" aria-live="polite"></div>
+  <div id="r-analise" aria-live="polite"></div>
+  <div id="r-barra"><div id="r-prog"></div></div>
+  <pre id="r-log"></pre>
+  <div id="r-resultado"></div>
+  <div class="botoes"><button id="r-fechar">Fechar</button><button id="r-quadro" title="Conferir o instante do cursor antes de renderizar">🖼 Ver o quadro do cursor</button><button id="r-cancelar" hidden>Cancelar</button><button id="r-iniciar" class="primario">Iniciar render</button></div>
+</dialog>
+
+<!-- ======================== UM QUADRO ======================== -->
+<dialog id="dlg-quadro" aria-labelledby="q-titulo">
+  <div class="q-topo"><h3 id="q-titulo">Quadro</h3><span class="dica">Um instante só, como sai no render. Nenhum vídeo é criado.</span><button id="q-x" class="ic" title="Fechar (Esc)" aria-label="Fechar">×</button></div>
+  <div class="q-controles">
+    <div class="q-instante"><button type="button" class="q-passo" data-passo="-0.5" title="0,5 s antes">‹</button><input type="range" id="q-barra" min="0" step="0.05" aria-label="Instante do quadro"><button type="button" class="q-passo" data-passo="0.5" title="0,5 s depois">›</button><span id="q-tempo"></span></div>
+    <div class="q-motores" role="group" aria-label="Como desenhar o quadro"><button type="button" data-quadro="html">HTML</button><button type="button" data-quadro="manim">Manim</button><button type="button" data-quadro="html,manim">Comparar os dois</button></div>
+  </div>
+  <div id="q-aviso" hidden></div>
+  <div id="q-imagens"></div>
+  <div class="q-pe"><span id="q-estado" class="dica" aria-live="polite"></span><span class="esp"></span><button id="q-cancelar" hidden>Cancelar</button><button id="q-fechar">Fechar</button></div>
+</dialog>
+
+<!-- ======================== GRAVAR ======================== -->
+<dialog id="dlg-gravar">
+  <h3>Gravar tela e câmera</h3>
+  <div class="fila gv-modos" role="radiogroup" aria-label="O que gravar">
+    <label class="radio"><input type="radio" name="gvmodo" value="ambos" checked> <b>Tela e câmera</b></label>
+    <label class="radio"><input type="radio" name="gvmodo" value="tela"> <b>Só a tela</b></label>
+    <label class="radio"><input type="radio" name="gvmodo" value="camera"> <b>Só a câmera</b></label>
+  </div>
+  <label class="gv-ck"><input type="checkbox" id="gv-mic" checked> Gravar o microfone (vai para a trilha de narração)</label>
+  <label class="gv-ck" data-gv="tela"><input type="checkbox" id="gv-som"> Gravar o som do computador ou da aba, se o navegador oferecer</label>
+  <label class="gv-ck" data-gv="tela"><input type="checkbox" id="gv-cliques"> <span>Marcar os meus cliques com um anel (só quando eu compartilhar <b>a própria janela do WTeX</b>)</span></label>
+  <div class="grade2">
+    <label data-gv="camera">Câmera<select id="gv-cam"><option value="">padrão do sistema</option></select></label>
+    <label id="gv-mic-l">Microfone<select id="gv-micro"><option value="">padrão do sistema</option></select></label>
+  </div>
+  <div data-gv="camera" class="gv-previa"><button id="gv-ver">Ver a câmera</button><video id="gv-video" muted autoplay playsinline hidden></video></div>
+  <div class="gv-aviso">Antes de começar, feche notificações, conversas e o que tiver dados pessoais. A gravação só começa com o seu clique, fica neste computador e não é enviada a lugar nenhum. Ao compartilhar a tela, quem escolhe o que será gravado é você, na janela do navegador.</div>
+  <div id="gv-estado" class="dica" aria-live="polite"></div>
+  <div id="gv-teste" aria-live="polite"></div>
+  <div class="botoes"><button id="gv-fechar">Fechar</button><button id="gv-testar" title="Grava 8 segundos, mede o resultado e não coloca nada na linha do tempo">Testar este computador (8 s)</button><button id="gv-comecar" class="primario">Começar a gravar</button></div>
+</dialog>
+
+<div id="aviso"></div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="elementos.js"></script>
+<script src="elementos2.js"></script>
+<script src="anim.js"></script>
+<script src="cena.js"></script>
+<script src="app.js"></script>
+<script src="/modelos_usuario.js"></script>
+<script src="modelos.js"></script>
+<script src="aulas.js"></script>
+<script src="layouts_video.js"></script>
+<script src="gravacao.js"></script>
+<script src="layout.js"></script>
+<script src="dentro_wtex.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+\captionsetup{font=small,labelfont=bf}
+
+\begin{document}
+\section{Tabelas}
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados por grupo.}\label{tab:grupos}
+  \begin{tabular}{lrr}
+    \toprule
+    Grupo & Média & Desvio \\
+    \midrule
+    Controle & 4,2 & 0,8 \\
+    Tratamento & 5,6 & 1,1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:grupos} resume os resultados. A tabela longa abaixo continua na próxima página.
+
+\begin{longtable}{|p{3cm}|p{5cm}|}
+\hline
+\textbf{Item} & \textbf{Descrição} \\ \hline
+\endhead
+A & Primeiro item da tabela longa. \\ \hline
+B & Segundo item, com $x^2$ em fórmula. \\ \hline
+\end{longtable}
+
+\section{Figuras}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.2]
+    \draw[->] (-0.2,0) -- (3,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.2) node[above] {$y$};
+    \draw[blue,thick] (0,0) .. controls (1,2) and (2,2) .. (3,0.5);
+    \fill (1.5,1.5) circle (1.5pt) node[above] {$P$};
+  \end{tikzpicture}
+  \caption{Curva desenhada com TikZ.}\label{fig:tikz}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \fbox{\rule{0pt}{2cm}\rule{3cm}{0pt}}
+    \caption{Primeira imagem}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \fbox{\rule{0pt}{2cm}\rule{3cm}{0pt}}
+    \caption{Segunda imagem}
+  \end{subfigure}
+  \caption{Duas imagens lado a lado.}\label{fig:duas}
+\end{figure}
+
+Veja a Figura~\ref{fig:tikz} e a Figura~\ref{fig:duas}.
+\end{document}

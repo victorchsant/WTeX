@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>LRender — página de render</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  .katex-display { margin: 0 !important; }
+  .katex { font-size: 1em !important; }
+  #palco { transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="elementos.js"></script>
+<script src="elementos2.js"></script>
+<script src="anim.js"></script>
+<script src="cena.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), nome = q.get('nome');
+  const proj = await (await fetch('/api/lr/projeto?nome=' + encodeURIComponent(nome))).json();
+  if (q.get('w')) proj.largura = +q.get('w');
+  if (q.get('h')) proj.altura = +q.get('h');
+  const cena = new LR.Cena(document.getElementById('palco'), proj, '/lr/p/' + encodeURIComponent(nome) + '/');
+  if (q.get('transparente')) { cena.transparente = true; document.body.style.background = 'transparent'; document.documentElement.style.background = 'transparent'; }
+  if (q.get('clip')) cena.somente = q.get('clip');
+  if (q.get('so_fundo')) cena.somente = '__nenhum__';
+  cena.montar();
+  await document.fonts.ready;
+  window.__total = LR.duracaoTotal(proj);
+  window.__setTime = async (t) => { await cena.setTempo(t, false); };
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+# Dicionário de termos de Matemática (inglês <TAB> português <TAB> área). Mais de uma opção: separe com " / " (a primeira é a preferida).
+# Usado quando você traduz uma palavra ou expressão isolada (a resposta sai daqui, pronta) e na busca da aba Tradução.
+# O que você acrescentar em dados/dicionario_usuario.tsv (mesmo formato) vale por cima deste arquivo.
+set	conjunto	conjuntos
+subset	subconjunto	conjuntos
+empty set	conjunto vazio	conjuntos
+power set	conjunto das partes	conjuntos
+union	união	conjuntos
+intersection	interseção	conjuntos
+complement	complementar	conjuntos
+map	aplicação / função	geral
+mapping	aplicação	geral
+function	função	geral
+range	imagem / contradomínio	geral
+image	imagem	geral
+preimage	imagem inversa / pré-imagem	geral
+domain	domínio	geral
+codomain	contradomínio	geral
+injective	injetiva / injetora	geral
+surjective	sobrejetiva / sobrejetora	geral
+bijective	bijetiva / bijetora	geral
+one-to-one	injetiva	geral
+onto	sobrejetiva	geral
+identity	identidade	geral
+inverse	inversa / inverso	geral
+composition	composição	geral
+countable	enumerável / contável	conjuntos
+uncountable	não enumerável	conjuntos
+equivalence relation	relação de equivalência	conjuntos
+equivalence class	classe de equivalência	conjuntos
+partial order	ordem parcial	conjuntos
+upper bound	cota superior	análise
+lower bound	cota inferior	análise
+supremum	supremo	análise
+infimum	ínfimo	análise
+bound	cota / limitante	análise
+bounded	limitado	análise
+unbounded	ilimitado	análise
+sequence	sequência	análise
+subsequence	subsequência	análise
+series	série	análise
+limit	limite	análise
+limit superior	limite superior	análise
+limit inferior	limite inferior	análise
+convergence	convergência	análise
+uniform convergence	convergência uniforme	análise
+pointwise convergence	convergência pontual	análise
+weak convergence	convergência fraca	análise
+dominated convergence theorem	teorema da convergência dominada	análise
+monotone convergence theorem	teorema da convergência monótona	análise
+continuity	continuidade	análise
+uniformly continuous	uniformemente contínua	análise
+Lipschitz continuous	Lipschitz contínua	análise
+derivative	derivada	análise
+partial derivative	derivada parcial	análise
+weak derivative	derivada fraca	análise
+differentiable	diferenciável / derivável	análise
+smooth	suave / lisa	análise
+analytic	analítica	análise
+holomorphic	holomorfa	análise
+meromorphic	meromorfa	análise
+integral	integral	análise
+integrable	integrável	análise
+measure	medida	medida
+measurable	mensurável	medida
+measure space	espaço de medida	medida
+sigma-algebra	sigma-álgebra	medida
+almost everywhere	em quase todo ponto	medida
+almost surely	quase certamente	probabilidade
+compact support	suporte compacto	análise
+support	suporte	análise
+neighborhood	vizinhança	topologia
+open set	conjunto aberto	topologia
+closed set	conjunto fechado	topologia
+open ball	bola aberta	topologia
+closed ball	bola fechada	topologia
+ball	bola	topologia
+sphere	esfera	geometria
+closure	fecho	topologia
+interior	interior	topologia
+boundary	fronteira / bordo	topologia
+dense	denso	topologia
+connected	conexo	topologia
+simply connected	simplesmente conexo	topologia
+compact	compacto	topologia
+precompact	relativamente compacto / pré-compacto	topologia
+Hausdorff space	espaço de Hausdorff	topologia
+metric space	espaço métrico	topologia
+topological space	espaço topológico	topologia
+homeomorphism	homeomorfismo	topologia
+manifold	variedade	geometria
+closed manifold	variedade fechada	geometria
+Riemannian manifold	variedade riemanniana	geometria
+tangent space	espaço tangente	geometria
+curvature	curvatura	geometria
+geodesic	geodésica	geometria
+embedding	imersão / mergulho	geometria
+immersion	imersão	geometria
+fiber	fibra	geometria
+bundle	fibrado	geometria
+vector bundle	fibrado vetorial	geometria
+vector space	espaço vetorial	álgebra linear
+subspace	subespaço	álgebra linear
+basis	base	álgebra linear
+dimension	dimensão	álgebra linear
+linear map	aplicação linear / transformação linear	álgebra linear
+kernel	núcleo	álgebra linear
+cokernel	conúcleo	álgebra
+rank	posto	álgebra linear
+trace	traço	álgebra linear
+determinant	determinante	álgebra linear
+eigenvalue	autovalor	álgebra linear
+eigenvector	autovetor	álgebra linear
+eigenfunction	autofunção	análise
+spectrum	espectro	álgebra linear
+inner product	produto interno	álgebra linear
+norm	norma	análise
+self-adjoint	autoadjunto	análise funcional
+adjoint	adjunto	análise funcional
+orthogonal	ortogonal	álgebra linear
+orthonormal basis	base ortonormal	álgebra linear
+Banach space	espaço de Banach	análise funcional
+Hilbert space	espaço de Hilbert	análise funcional
+Sobolev space	espaço de Sobolev	análise funcional
+dual space	espaço dual	análise funcional
+reflexive	reflexivo	análise funcional
+bounded operator	operador limitado	análise funcional
+compact operator	operador compacto	análise funcional
+semigroup	semigrupo	análise funcional
+weak topology	topologia fraca	análise funcional
+group	grupo	álgebra
+subgroup	subgrupo	álgebra
+normal subgroup	subgrupo normal	álgebra
+abelian group	grupo abeliano	álgebra
+cyclic group	grupo cíclico	álgebra
+quotient group	grupo quociente	álgebra
+coset	classe lateral	álgebra
+group homomorphism	homomorfismo de grupos	álgebra
+ring	anel	álgebra
+commutative ring	anel comutativo	álgebra
+ring with identity	anel com unidade	álgebra
+unit	unidade / elemento invertível	álgebra
+ideal	ideal	álgebra
+prime ideal	ideal primo	álgebra
+maximal ideal	ideal maximal	álgebra
+integral domain	domínio de integridade	álgebra
+principal ideal domain	domínio de ideais principais	álgebra
+unique factorization domain	domínio de fatoração única	álgebra
+field	corpo	álgebra
+finite field	corpo finito	álgebra
+field extension	extensão de corpos	álgebra
+splitting field	corpo de decomposição	álgebra
+characteristic	característica	álgebra
+module	módulo	álgebra
+polynomial	polinômio	álgebra
+root	raiz	álgebra
+irreducible	irredutível	álgebra
+prime number	número primo	teoria dos números
+greatest common divisor	máximo divisor comum	teoria dos números
+least common multiple	mínimo múltiplo comum	teoria dos números
+coprime	primos entre si / coprimos	teoria dos números
+remainder	resto	teoria dos números
+random variable	variável aleatória	probabilidade
+expected value	valor esperado / esperança	probabilidade
+expectation	esperança	probabilidade
+variance	variância	probabilidade
+standard deviation	desvio padrão	probabilidade
+independent and identically distributed	independentes e identicamente distribuídas	probabilidade
+law of large numbers	lei dos grandes números	probabilidade
+central limit theorem	teorema central do limite	probabilidade
+distribution	distribuição	probabilidade
+stochastic process	processo estocástico	probabilidade
+martingale	martingale	probabilidade
+partial differential equation	equação diferencial parcial	EDP
+ordinary differential equation	equação diferencial ordinária	EDO
+weak solution	solução fraca	EDP
+strong solution	solução forte	EDP
+mild solution	solução branda	EDP
+classical solution	solução clássica	EDP
+well-posedness	boa colocação	EDP
+well-posed	bem-posto	EDP
+initial data	dado inicial	EDP
+initial value problem	problema de valor inicial	EDP
+boundary condition	condição de fronteira / condição de contorno	EDP
+blow-up	explosão (em tempo finito)	EDP
+decay	decaimento	EDP
+energy estimate	estimativa de energia	EDP
+a priori estimate	estimativa a priori	EDP
+fixed point	ponto fixo	análise
+contraction	contração	análise
+minimizer	minimizante	cálculo variacional
+minimizing sequence	sequência minimizante	cálculo variacional
+critical point	ponto crítico	análise
+saddle point	ponto de sela	análise
+gradient	gradiente	cálculo
+divergence	divergente	cálculo
+curl	rotacional	cálculo
+laplacian	laplaciano	análise
+integration by parts	integração por partes	cálculo
+chain rule	regra da cadeia	cálculo
+mean value theorem	teorema do valor médio	cálculo
+intermediate value theorem	teorema do valor intermediário	cálculo
+improper integral	integral imprópria	cálculo
+power series	série de potências	cálculo
+Taylor series	série de Taylor	cálculo
+proof	demonstração / prova	lógica
+theorem	teorema	lógica
+lemma	lema	lógica
+proposition	proposição	lógica
+corollary	corolário	lógica
+definition	definição	lógica
+remark	observação	lógica
+example	exemplo	lógica
+counterexample	contraexemplo	lógica
+conjecture	conjectura	lógica
+assumption	hipótese / suposição	lógica
+hypothesis	hipótese	lógica
+claim	afirmação	lógica
+converse	recíproca	lógica
+contrapositive	contrapositiva	lógica
+contradiction	contradição / absurdo	lógica
+necessary and sufficient	necessária e suficiente	lógica
+if and only if	se, e somente se,	lógica
+without loss of generality	sem perda de generalidade	lógica
+such that	tal que	lógica
+there exists	existe	lógica
+for all	para todo	lógica
+sharp	ótima (estimativa, desigualdade, constante)	geral
+tight	justa / ótima	geral
+trivial	trivial	geral
+straightforward	direta / imediata	geral
+well-defined	bem definido	geral
+nonnegative	não negativo	geral
+nonempty	não vazio	geral
+right-hand side	lado direito	geral
+left-hand side	lado esquerdo	geral
+paper	artigo	geral
+outline	esboço / roteiro	geral
+sketch of the proof	esboço da demonstração	lógica

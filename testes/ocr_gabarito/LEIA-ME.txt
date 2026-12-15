@@ -1,0 +1,29 @@
+GABARITO DO OCR (WTeX) — mede o OCR de fórmulas e de páginas com enunciados contra o LaTeX de origem.
+Rodar com o Python do TexAnalyst:  "..\..\..\Leitor de Enunciados\ambiente\Scripts\python.exe"
+
+FÓRMULAS ISOLADAS (135 fórmulas × 2 fontes: cm e times)
+  gera_gabarito.py cm|times   compila formulas.txt (1 por página), recorta a tinta -> C:\wtex_t\ocr_gab\<fonte>\
+  mede_ocr.py cm|times        roda o pipeline de imagem (MFR + hipóteses + correções) -> resultado.json
+  analisa.py cm,times saida|bruto|corrigido   reanalisa o resultado.json: acerto + erros mais frequentes
+  mede_geom.py cm|times [-v]  mede a reconstrução pela GEOMETRIA do PDF (app/ocr_geom.py): cobertura e acerto (-v lista os erros)
+
+AMBIENTES (15 enunciados misturando texto, matemática em linha e equações em destaque)
+  gera_ambientes.py           compila ambientes.txt -> NN.pdf (digital) e NN_scan.pdf (página rasterizada, sem camada de texto)
+  mede_ambientes.py [digital|scan|ambos]   palavras (erro e % achadas) e matemática (erro de tokens, segmentos exatos)
+
+COMPARATIVO DE MODELOS E PRÉ-PROCESSAMENTO
+  compara_modelos.py [variante…]   pix2tex (margens, escalas, Otsu, nitidez) e pix2text-mfr (ONNX, squash/pad) -> C:\wtex_t\ocr_gab\comparativo\
+  compara_modelos.py --relatorio   tabela final (bruto e com ocr_corrige), exatas, distância de edição, segundos/fórmula
+  mfr_onnx.py                      o MFR para o comparativo (a versão de produção é app/ocr_mfr.py)
+
+metrica.py                    normalização: ignora chaves, \left/\right, \mathrm=\operatorname, \hat=\widehat, "d x"=dx, \leq=\le…
+Código medido:                app/ocr_geom.py (geometria), app/ocr_mfr.py (MFR), app/ocr_corrige.py (regras), app/ocr_pdf.py (pipeline)
+
+RESULTADOS (07–12/11/2026)
+ Fórmulas isoladas (270 = 135 × cm/times), acerto exato:
+   pix2tex bruto 53% | pix2tex + regras 56% | MFR bruto 75% | MFR + regras 92% | pipeline completo (MFR + hipóteses + regras) 93–94%
+   pré-processamento do pix2tex: nada ganha do recorte original com margem 14 (x0,75 ligeiramente melhor: 62%); Otsu e nitidez PIORAM (49%, 44%).
+ Geometria (PDF digital, fontes Computer Modern): aceita 94% das fórmulas, 97% de acerto nas aceitas, 91% exatas no total — e sem OCR (0,3 s por página).
+ Ambientes digitais: erro de matemática 21% -> 12%, palavras achadas 98%; escaneados: texto ótimo, matemática em linha ainda vira texto.
+26/11/2026: ambientes digitais, com o leitor unificado: erro de matemática 8,6%, fórmulas exatas 64%, palavras achadas 99% (a leitura antiga do TexAnalyst dava 20,7% / 50% / 96%).
+26/11/2026 (2): com matrizes na frase e integrais altas: erro de matemática 5,2%, fórmulas exatas 66%, palavras achadas 99%.

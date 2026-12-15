@@ -1,0 +1,47 @@
+LEITOR DE ENUNCIADOS (versão 0.1, MVP)
+======================================
+
+Lê PDFs de artigos de matemática, acha definições, teoremas, lemas etc., guarda o recorte original de cada
+um e deixa tudo editável. Roda só no seu computador, na CPU, com ferramentas abertas (nada vai para a internet).
+
+COMO ABRIR
+----------
+Dê duplo clique em  iniciar.bat  (abre http://localhost:8780). Feche a janela preta para encerrar.
+Usa o ambiente Python que está em ..\spike\venv (não apague essa pasta).
+
+COMO USAR
+---------
+1. Biblioteca: digite a pasta com os PDFs (subpastas entram) e clique em "Escanear pasta".
+   "Analisar" lê a camada de texto do PDF (cerca de 0,5 s por página) e acha os enunciados.
+2. Abra um artigo: à esquerda a página do PDF com os enunciados achados em caixas coloridas; à direita a
+   lista e o editor. Clique numa caixa ou num item da lista para editar.
+3. No editor: tipo, número, título, texto (com prévia KaTeX ao vivo) e o RECORTE ORIGINAL do PDF.
+   - "∑ Ler equações (OCR)": lê as equações destacadas do enunciado como LaTeX (2 a 4 s por equação).
+     Fórmulas dentro da frase (inline) ainda NÃO são lidas: o texto vem da camada do PDF e pode ter símbolos
+     trocados ou faltando; confira com o recorte e corrija.
+   - "Marcar como verificado", "Reverter ao automático", "Excluir".
+4. Botões acima da página: "＋ Marcar enunciado" (arraste um retângulo para criar um enunciado à mão, com o tipo
+   escolhido) e "∑ Ler fórmula" (arraste sobre uma fórmula e copie/insira o LaTeX).
+5. Aba Enunciados: todos os enunciados de todos os artigos, com filtro por tipo, artigo e busca no texto.
+   Reanalisar um artigo preserva os enunciados que você editou, verificou ou criou à mão.
+
+CORES: definição = laranja, exemplo = amarelado, teorema = azul, corolário = azul claro, lema/proposição =
+verde-azulado, outros = roxo.
+
+ONDE FICAM OS DADOS
+-------------------
+dados\biblioteca.db   banco SQLite (artigos e enunciados)   |   dados\recortes\  imagens dos recortes
+dados\paginas\        páginas renderizadas (cache, pode apagar)  |  dados\config.json  última pasta usada
+Faça cópia da pasta dados\ de vez em quando.
+
+LIMITES CONHECIDOS (próximas etapas)
+------------------------------------
+- Enunciados com fórmulas inline: precisam de conferência; falta ler as fórmulas inline por OCR.
+- Equações de várias linhas e sistemas grandes podem sair com erro (aparecem em vermelho na prévia).
+- PDFs escaneados (sem camada de texto) ainda não têm OCR de texto.
+- Em breve: relações entre conceitos, diagramas, gerador de TeX (artigo), tradução PT/EN, importação do arXiv.
+
+ARQUIVOS
+--------
+servidor.py (API e tarefas)  extrator.py (PDF, enunciados, equações)  ocr.py / ocr_config.yaml (OCR de fórmulas)
+db.py (banco)  web\ (interface: index.html, app.js, estilo.css, vendor\katex)

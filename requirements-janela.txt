@@ -1,0 +1,2 @@
+# janela própria sem barra do navegador (instalada em app/libs)
+pywebview>=6.0

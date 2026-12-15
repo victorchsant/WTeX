@@ -1,0 +1,52 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\usetheme{Madrid}
+
+% macros e estilos do preâmbulo (usados dentro dos desenhos)
+\newcommand{\eixos}[2]{\draw[->] (-#1,0) -- (#1,0) node[right] {$x$}; \draw[->] (0,-#2) -- (0,#2) node[above] {$y$};}
+\tikzset{ponto/.style={circle,fill=red,inner sep=1.5pt}, caixa/.style={draw,rounded corners,fill=blue!10,minimum width=2cm}}
+\definecolor{laranjaum}{RGB}{230,120,20}
+
+\title{Desenhos TikZ no Visual}
+\author{Teste}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Parábola passo a passo (sobreposições dentro do TikZ)}
+  \begin{tikzpicture}[scale=0.9]
+    \eixos{3}{2}
+    \draw<2->[thick,blue,domain=-1.5:1.5,smooth] plot (\x,{\x*\x});
+    \node<3->[ponto,label={above:$(1,1)$}] at (1,1) {};
+    \only<4>{\node[caixa] at (-2,1.5) {vértice na origem};}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Fluxo com \texttt{\textbackslash pause} e \texttt{\textbackslash alert}}
+  \begin{tikzpicture}[node distance=2.2cm]
+    \node[caixa] (a) {Dados};
+    \node[caixa,right=of a] (b) {Modelo};
+    \node[caixa,right=of b,fill=laranjaum!30] (c) {\alert{Resultado}};
+    \draw[-{Stealth}] (a) -- (b);
+    \uncover<2->{\draw[-{Stealth}] (b) -- (c);}
+    \visible<3>{\node[below=0.6cm of b] {$\displaystyle\int_0^1 x^2\,dx=\frac13$};}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Um desenho sem nada especial}
+  \centering
+  \begin{tikzpicture}
+    \draw[fill=laranjaum!40] (0,0) circle (1);
+    \draw[->] (0,0) -- (1,0) node[midway,below] {$r$};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

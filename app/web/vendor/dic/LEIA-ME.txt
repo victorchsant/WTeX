@@ -1,0 +1,3 @@
+Listas de palavras do corretor ortográfico do WTeX (alemão, inglês, espanhol, francês, italiano, português).
+Origem: projeto pyspellchecker (licença MIT), https://github.com/barrust/pyspellchecker — listas derivadas de legendas (OpenSubtitles) filtradas por dicionários.
+Geradas por testes/gera_dicionarios.py (cada idioma só é carregado quando está marcado no menu do corretor).

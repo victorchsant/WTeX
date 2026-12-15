@@ -1,0 +1,10 @@
+\begin{tikzpicture}[every node/.style={circle, draw, minimum size=8mm}]
+  \node (1) at (0,2) {1};
+  \node (2) at (2,3) {2};
+  \node (3) at (4,2) {3};
+  \node (4) at (1,0) {4};
+  \node (5) at (3,0) {5};
+  \draw (1) -- (2) -- (3) -- (5) -- (4) -- (1);
+  \draw (2) -- (4);
+  \draw[->, thick, red] (3) to[bend left] (1);
+\end{tikzpicture}

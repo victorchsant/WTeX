@@ -1,0 +1,19 @@
+name: testes
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: scripts de Linux conferem o sistema (sem instalar nada)
+        run: sh instalar.sh --so-conferir
+      - name: sintaxe dos scripts
+        run: for f in instalar.sh iniciar.sh empacotamento/linux/*.sh; do sh -n "$f"; done
+      - name: o que muda fora do Windows (simulado)
+        run: python testes/teste_outros_sistemas.py
+      - name: bibliotecas instalam e o servidor sobe
+        run: |
+          python -m pip install -r requirements.txt
+          python -c "import sys; sys.path.insert(0, \"app\"); import caminhos, outros_sistemas; print(caminhos.dados())"

@@ -1,0 +1,21 @@
+WTeX - antes de instalar
+
+LICENÇA
+O WTeX é software livre: GNU AGPL, versão 3 ou posterior, com uma exceção que libera o que você produz com ele
+(veja LICENSE e LICENSE-EXCEPTION.md). Os componentes de terceiros têm licenças próprias (THIRD_PARTY.md).
+É oferecido sem garantia.
+
+O QUE ESTE INSTALADOR FAZ
+- Instala só para o seu usuário, sem pedir senha de administrador, na pasta que você escolher (vazia).
+- Copia o programa. Não traz programas de terceiros dentro dele.
+- Cria um ambiente próprio do Python e baixa, pelo pip, só as bibliotecas dos recursos que você marcar
+  (é preciso internet). O que o seu Python já tem não é baixado de novo.
+- Não instala o Python, o LaTeX nem o ffmpeg: ele procura e avisa o que falta.
+- Modelos de OCR e de tradução, vozes, dicionários, Lean e outros itens grandes são baixados depois,
+  de dentro do programa, só quando você pedir.
+- A associação de arquivos é opcional. O Windows não deixa um instalador trocar sozinho o programa padrão:
+  quando houver outro, você escolhe em "Abrir com > Sempre".
+
+DESINSTALAR
+Remove o programa e o que o instalador criou. Os seus dados (em %LOCALAPPDATA%\WTeX) e os exemplos
+que você editou ficam.

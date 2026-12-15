@@ -1,0 +1,2 @@
+Cópias originais dos exemplos da SESSÃO DE EXEMPLOS do WTeX (menu ☰ > "Restaurar exemplos" copia estes arquivos de volta para exemplos\ e biblioteca\).
+Não edite aqui: edite os de exemplos\ e restaure quando quiser voltar ao original.

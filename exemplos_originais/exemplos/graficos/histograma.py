@@ -1,0 +1,7 @@
+rng = np.random.default_rng(1)
+dados = rng.normal(0, 1, 1000)
+fig, ax = plt.subplots(figsize=(5, 3.2))
+ax.hist(dados, bins=30, density=True, alpha=.6, color='tab:blue', edgecolor='white')
+x = np.linspace(-4, 4, 200)
+ax.plot(x, np.exp(-x**2/2)/np.sqrt(2*np.pi), 'r', lw=2, label='normal padrão')
+ax.set_xlabel('valor'); ax.set_ylabel('densidade'); ax.legend()

@@ -1,0 +1,135 @@
+{
+  "_nota": "Catálogo de modelos de teses/dissertações/trabalhos de instituições (pesquisado em 19/11/2026). 'situacao': oficial = publicado ou indicado pela própria instituição; adotado = padrão nacional/institucional mantido por terceiros; comunitario = feito pela comunidade (confira com o regulamento da pós-graduação). Os arquivos NÃO vêm com o WTeX: são baixados da fonte quando você pede (licença na ficha). 'copiar' = pastas do zip que viram a raiz do projeto.",
+  "modelos": [
+    {
+      "id": "abntex2-trabalho", "nome": "abnTeX2 — trabalho acadêmico (modelo canônico)", "instituicao": "abnTeX2 (padrão ABNT)", "pais": "BR", "categoria": "tese", "situacao": "adotado",
+      "idioma": "pt", "descricao": "Modelo canônico de tese, dissertação ou TCC pelas normas ABNT; base de quase todos os modelos de universidades brasileiras (USP, UFRGS, UFMG, UFSC…). Vários arquivos via \\include.",
+      "fonte": {"tipo": "ctan", "pacote": "abntex2", "zip": "https://mirrors.ctan.org/macros/latex/contrib/abntex2.zip"},
+      "copiar": [{"de": "abntex2/doc/examples/", "para": ""}, {"de": "abntex2/tex/", "para": ""}], "principal": "abntex2-modelo-trabalho-academico.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/abntex2", "avisos": ["Há outros modelos na mesma pasta (artigo, relatório técnico, livro, slides, projeto de pesquisa)."], "multiarquivo": true
+    },
+    {
+      "id": "abntex2-artigo", "nome": "abnTeX2 — artigo científico", "instituicao": "abnTeX2 (padrão ABNT)", "pais": "BR", "categoria": "artigo", "situacao": "adotado",
+      "idioma": "pt", "descricao": "Artigo científico pelas normas ABNT (NBR 6022).",
+      "fonte": {"tipo": "ctan", "pacote": "abntex2", "zip": "https://mirrors.ctan.org/macros/latex/contrib/abntex2.zip"},
+      "copiar": [{"de": "abntex2/doc/examples/", "para": ""}, {"de": "abntex2/tex/", "para": ""}], "principal": "abntex2-modelo-artigo.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/abntex2", "multiarquivo": false
+    },
+    {
+      "id": "ime-usp", "nome": "IME-USP — tese e dissertação", "instituicao": "Instituto de Matemática e Estatística, USP", "pais": "BR", "categoria": "tese", "situacao": "oficial",
+      "idioma": "pt", "descricao": "Modelo do IME-USP (Nelson Lago, Jesús P. Mena-Chalco): segue as diretrizes do instituto; inclui artigo, apresentação e pôster com o mesmo estilo.",
+      "fonte": {"tipo": "gitlab", "url": "https://gitlab.com/ccsl-usp/modelo-latex", "zip": "https://gitlab.com/ccsl-usp/modelo-latex/-/archive/main/modelo-latex-main.zip"},
+      "copiar": [{"de": "modelo-latex-main/", "para": ""}], "principal": "tese.tex", "motor": "pdflatex", "bibliografia": "biber",
+      "licenca": "MIT (código) / CC-BY 4.0 (texto)", "pagina": "https://gitlab.com/ccsl-usp/modelo-latex", "avisos": ["Usa biblatex/biber."], "multiarquivo": true
+    },
+    {
+      "id": "unicamp-ic", "nome": "Unicamp — Instituto de Computação (ic-tese-v3)", "instituicao": "Universidade Estadual de Campinas (IC)", "pais": "BR", "categoria": "tese", "situacao": "oficial",
+      "idioma": "pt", "descricao": "Estilo LaTeX publicado pelo IC/Unicamp para teses e dissertações, conforme a Instrução Normativa CCPG nº 06/2025 (versão de 2026-07-29).",
+      "fonte": {"tipo": "url", "url": "https://ic.unicamp.br/en/pos-graduacao/informacao-para-docentes-e-pos-graduandos/vida-academica-da-pos-graduacao/estilo-de-monografias/", "zip": "https://ic.unicamp.br/wp-content/uploads/2026/07/ic-tese-v3-2026.07.29.zip"},
+      "copiar": [{"de": "", "para": ""}], "principal": "ic-tese-v3.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "não informada pela fonte (uso institucional)", "pagina": "https://ic.unicamp.br/en/pos-graduacao/informacao-para-docentes-e-pos-graduandos/vida-academica-da-pos-graduacao/estilo-de-monografias/",
+      "norma": "https://prpg.unicamp.br/arquivo/uploads/in-ccpg-6-2025-completa-assinada-dez-2025/", "avisos": ["Outras unidades da Unicamp (FT, FEEC, IMECC…) têm modelos próprios; confira a Instrução Normativa CCPG vigente."], "multiarquivo": false
+    },
+    {
+      "id": "unbtex", "nome": "UnBTeX — Universidade de Brasília", "instituicao": "Universidade de Brasília", "pais": "BR", "categoria": "tese", "situacao": "adotado",
+      "idioma": "pt", "descricao": "Extensão do abnTeX2 para trabalhos da UnB (TCC, dissertação e tese), com capítulos, apêndices e anexos em arquivos separados.",
+      "fonte": {"tipo": "ctan", "pacote": "unbtex", "zip": "https://mirrors.ctan.org/macros/latex/contrib/unbtex.zip"},
+      "copiar": [{"de": "unbtex/doc/", "para": ""}, {"de": "unbtex/tex/", "para": ""}], "principal": "unbtex-example.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/unbtex", "multiarquivo": true
+    },
+    {
+      "id": "mit-thesis", "nome": "MIT — thesis (mitthesis)", "instituicao": "Massachusetts Institute of Technology", "pais": "US", "categoria": "tese", "situacao": "oficial",
+      "idioma": "en", "descricao": "Classe indicada pelas bibliotecas do MIT (MIT Libraries) para qualquer tese do MIT; pdfLaTeX ou LuaLaTeX, biblatex ou natbib.",
+      "fonte": {"tipo": "ctan", "pacote": "mitthesis", "zip": "https://mirrors.ctan.org/macros/latex/contrib/mitthesis.zip"},
+      "copiar": [{"de": "mitthesis/MIT-thesis-template/", "para": ""}, {"de": "mitthesis/mitthesis.cls", "para": "mitthesis.cls"}], "principal": "MIT-Thesis.tex", "motor": "pdflatex", "bibliografia": "biber",
+      "licenca": "MIT", "pagina": "https://web.mit.edu/thesis/tex", "avisos": ["Exige TeX Live 2022 ou mais novo (ou MiKTeX recente atualizado)."], "multiarquivo": true
+    },
+    {
+      "id": "uc-thesis", "nome": "University of California — ucthesis", "instituicao": "University of California (Berkeley e outros campi)", "pais": "US", "categoria": "tese", "situacao": "adotado",
+      "idioma": "en", "descricao": "Formato de tese da Universidade da Califórnia (classe ucthesis).",
+      "fonte": {"tipo": "ctan", "pacote": "ucthesis", "zip": "https://mirrors.ctan.org/macros/latex/contrib/ucthesis.zip"},
+      "copiar": [{"de": "ucthesis/", "para": ""}], "principal": "uctest.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/ucthesis", "avisos": ["Confira as regras do Graduate Division do seu campus."], "multiarquivo": false
+    },
+    {
+      "id": "stanford-comunitario", "nome": "Stanford — modelo de tese (comunitário)", "instituicao": "Stanford University", "pais": "US", "categoria": "tese", "situacao": "comunitario",
+      "idioma": "en", "descricao": "Modelo de tese de doutorado de Stanford mantido por um aluno; não é oficial: confira com o escritório de registro.",
+      "fonte": {"tipo": "github", "url": "https://github.com/dcroote/stanford-thesis-example", "zip": "https://github.com/dcroote/stanford-thesis-example/archive/refs/heads/master.zip"},
+      "copiar": [{"de": "stanford-thesis-example-master/", "para": ""}], "principal": "main.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "MIT", "pagina": "https://github.com/dcroote/stanford-thesis-example", "multiarquivo": true
+    },
+    {
+      "id": "caltech-overleaf", "nome": "Caltech — modelo de tese (Overleaf)", "instituicao": "California Institute of Technology", "pais": "US", "categoria": "tese", "situacao": "oficial",
+      "idioma": "en", "descricao": "Modelo que segue as regras do Office of Graduate Studies, distribuído apenas pelo Overleaf (baixe o .zip de lá e abra o .tex aqui).",
+      "fonte": {"tipo": "link", "url": "https://library.caltech.edu/latex/latex4thesis"}, "pagina": "https://library.caltech.edu/latex/latex4thesis", "licenca": "não informada", "multiarquivo": true
+    },
+    {
+      "id": "cambridge-cued", "nome": "Cambridge — PhD (CUED)", "instituicao": "University of Cambridge (Engineering)", "pais": "UK", "categoria": "tese", "situacao": "comunitario",
+      "idioma": "en", "descricao": "Modelo de PhD do departamento de Engenharia de Cambridge (Krishna Kumar). O Computer Laboratory informa que não há modelo oficial da universidade.",
+      "fonte": {"tipo": "github", "url": "https://github.com/kks32/phd-thesis-template", "zip": "https://github.com/kks32/phd-thesis-template/archive/refs/heads/master.zip"},
+      "copiar": [{"de": "phd-thesis-template-master/", "para": ""}], "principal": "thesis.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "MIT", "pagina": "https://github.com/kks32/phd-thesis-template", "multiarquivo": true
+    },
+    {
+      "id": "imperial", "nome": "Imperial College London — PhD (ReCoDE)", "instituicao": "Imperial College London", "pais": "UK", "categoria": "tese", "situacao": "oficial",
+      "idioma": "en", "descricao": "Modelo do projeto ReCoDE (Imperial) que declara seguir as normas de formatação da instituição; modular, com capítulos em arquivos separados.",
+      "fonte": {"tipo": "github", "url": "https://github.com/ImperialCollegeLondon/ReCoDE-LaTeX-PhD-Template", "zip": "https://github.com/ImperialCollegeLondon/ReCoDE-LaTeX-PhD-Template/archive/refs/heads/main.zip"},
+      "copiar": [{"de": "ReCoDE-LaTeX-PhD-Template-main/phd-thesis/", "para": ""}], "principal": "main.tex", "motor": "xelatex", "bibliografia": "biber",
+      "licenca": "BSD-3-Clause", "pagina": "https://imperialcollegelondon.github.io/ReCoDE-home/exemplars/latex", "avisos": ["Compile com XeLaTeX ou LuaLaTeX e Biber."], "multiarquivo": true
+    },
+    {
+      "id": "ucl", "nome": "UCL — thesis templates", "instituicao": "University College London", "pais": "UK", "categoria": "tese", "situacao": "adotado",
+      "idioma": "en", "descricao": "Modelos de tese (PhD, MPhil, etc.) publicados no GitHub da UCL, com classe ucl_thesis.",
+      "fonte": {"tipo": "github", "url": "https://github.com/UCL/ucl-latex-thesis-templates", "zip": "https://github.com/UCL/ucl-latex-thesis-templates/archive/refs/heads/master.zip"},
+      "copiar": [{"de": "ucl-latex-thesis-templates-master/", "para": ""}], "principal": "Main.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "arquivo COPYING no repositório", "pagina": "https://github.com/UCL/ucl-latex-thesis-templates", "multiarquivo": true
+    },
+    {
+      "id": "oxford-comunitario", "nome": "Oxford — OxThesis (comunitário)", "instituicao": "University of Oxford", "pais": "UK", "categoria": "tese", "situacao": "comunitario",
+      "idioma": "en", "descricao": "Modelo de tese em LaTeX para Oxford (classe ociamthesis) mantido por um aluno; não é oficial.",
+      "fonte": {"tipo": "github", "url": "https://github.com/mcmanigle/OxThesis", "zip": "https://github.com/mcmanigle/OxThesis/archive/refs/heads/master.zip"},
+      "copiar": [{"de": "OxThesis-master/", "para": ""}], "principal": "Oxford_Thesis.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "ver LICENSE no repositório", "pagina": "https://github.com/mcmanigle/OxThesis", "multiarquivo": true
+    },
+    {
+      "id": "paris-saclay-overleaf", "nome": "Université Paris-Saclay — modèle de thèse (Overleaf)", "instituicao": "Université Paris-Saclay", "pais": "FR", "categoria": "tese", "situacao": "oficial",
+      "idioma": "fr", "descricao": "Modelo oficial validado pelo colégio doutoral (em vigor desde janeiro de 2021, licença LPPL 1.3c), distribuído no Overleaf. Baixe o .zip de lá e abra o .tex aqui.",
+      "fonte": {"tipo": "link", "url": "https://www.overleaf.com/latex/templates/template-phd-thesis-paris-saclay-university/ywxthgcxmfcr"}, "pagina": "https://www.universite-paris-saclay.fr/recherche/doctorat-et-hdr/la-soutenance-de-doctorat", "licenca": "LPPL 1.3c", "multiarquivo": true
+    },
+    {
+      "id": "paris-saclay-comunitario", "nome": "Paris-Saclay (ED STIC) — exemplo comunitário", "instituicao": "Université Paris-Saclay (ED STIC)", "pais": "FR", "categoria": "tese", "situacao": "comunitario",
+      "idioma": "fr", "descricao": "Exemplo de tese que inclui a capa do modelo Paris-Saclay (2020) e capítulos em arquivos separados; baseado no modelo do Overleaf.",
+      "fonte": {"tipo": "github", "url": "https://github.com/BoltMaud/ED-STIC-Example-of-Thesis-Template", "zip": "https://github.com/BoltMaud/ED-STIC-Example-of-Thesis-Template/archive/refs/heads/main.zip"},
+      "copiar": [{"de": "ED-STIC-Example-of-Thesis-Template-main/", "para": ""}], "principal": "main.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "GPL-3.0", "pagina": "https://github.com/BoltMaud/ED-STIC-Example-of-Thesis-Template", "multiarquivo": true
+    },
+    {
+      "id": "disser-candidato", "nome": "disser — dissertação de candidato (ГОСТ/ВАК)", "instituicao": "Rússia (exigências do ВАК e ГОСТ)", "pais": "RU", "categoria": "tese", "situacao": "adotado",
+      "idioma": "ru", "descricao": "Classe e modelos para dissertações em russo conforme as exigências do ВАК e a ГОСТ Р 7.0.11-2011 (candidato a doutor, кандидатская).",
+      "fonte": {"tipo": "ctan", "pacote": "disser", "zip": "https://mirrors.ctan.org/macros/latex/contrib/disser.zip"},
+      "copiar": [{"de": "disser/templates-utf8/candidate/", "para": ""}], "principal": "thesis.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/disser", "avisos": ["Existem também os tipos doctor, master, bachelor e specialist na mesma distribuição."], "multiarquivo": true
+    },
+    {
+      "id": "disser-doutor", "nome": "disser — dissertação de doutor (докторская)", "instituicao": "Rússia (exigências do ВАК e ГОСТ)", "pais": "RU", "categoria": "tese", "situacao": "adotado",
+      "idioma": "ru", "descricao": "Mesma classe disser, tipo doctor.",
+      "fonte": {"tipo": "ctan", "pacote": "disser", "zip": "https://mirrors.ctan.org/macros/latex/contrib/disser.zip"},
+      "copiar": [{"de": "disser/templates-utf8/doctor/", "para": ""}], "principal": "thesis.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/disser", "multiarquivo": true
+    },
+    {
+      "id": "disser-mestre", "nome": "disser — magistratura (магистерская)", "instituicao": "Rússia (exigências do ВАК e ГОСТ)", "pais": "RU", "categoria": "dissertacao", "situacao": "adotado",
+      "idioma": "ru", "descricao": "Mesma classe disser, tipo master.",
+      "fonte": {"tipo": "ctan", "pacote": "disser", "zip": "https://mirrors.ctan.org/macros/latex/contrib/disser.zip"},
+      "copiar": [{"de": "disser/templates-utf8/master/", "para": ""}], "principal": "thesis.tex", "motor": "pdflatex", "bibliografia": "bibtex",
+      "licenca": "LPPL 1.3", "pagina": "https://www.ctan.org/pkg/disser", "multiarquivo": true
+    },
+    {
+      "id": "russo-phd-akinshin", "nome": "Dissertação russa + autoreferat + apresentação (Akinshin)", "instituicao": "Rússia (modelo popular da comunidade)", "pais": "RU", "categoria": "tese", "situacao": "comunitario",
+      "idioma": "ru", "descricao": "Modelo de tese de candidato, do autoreferat e da apresentação (beamer) conforme as normas russas; projeto muito usado. Compile com XeLaTeX ou LuaLaTeX.",
+      "fonte": {"tipo": "github", "url": "https://github.com/AndreyAkinshin/Russian-Phd-LaTeX-Dissertation-Template", "zip": "https://github.com/AndreyAkinshin/Russian-Phd-LaTeX-Dissertation-Template/archive/refs/heads/master.zip"},
+      "copiar": [{"de": "Russian-Phd-LaTeX-Dissertation-Template-master/", "para": ""}], "principal": "dissertation.tex", "motor": "xelatex", "bibliografia": "biber",
+      "licenca": "CC-BY-4.0", "pagina": "https://github.com/AndreyAkinshin/Russian-Phd-LaTeX-Dissertation-Template", "avisos": ["Também tem synopsis.tex (autoreferat) e presentation.tex (slides)."], "multiarquivo": true
+    }
+  ]
+}

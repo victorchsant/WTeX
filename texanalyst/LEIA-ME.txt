@@ -1,0 +1,101 @@
+TEXANALYST (versão 0.2)  — antes chamado "Leitor de Enunciados"
+=================================================================
+
+Lê PDFs de artigos de matemática, acha definições, teoremas, lemas etc., guarda o recorte original de cada
+um, deixa tudo editável, relaciona os enunciados, monta diagramas e gera um artigo em TeX (com tradução PT/EN).
+Roda só no seu computador, na CPU, com ferramentas abertas. Nada é enviado para a internet.
+
+COMO ABRIR
+----------
+Duplo clique em  iniciar.bat. O programa abre numa JANELA PRÓPRIA (modo aplicativo do Edge/Chrome: sem abas nem barra
+de endereço) e fecha o servidor sozinho quando você fecha a janela (se houver tarefa rodando, espera terminar).
+Se já estiver aberto, o iniciar.bat só abre outra janela. Para ver o console com as mensagens (diagnóstico) use
+iniciar_com_console.bat; para abrir no navegador comum, acrescente --navegador nessa linha.
+
+PASTAS
+------
+app\              o programa (servidor.py, extrator.py, texto.py, tex.py, traducao.py, web\ = interface)
+app\dados\        SEUS DADOS: biblioteca.db (artigos, enunciados, relações, diagramas, documentos, traduções),
+                  recortes\ (imagens), tex\ (arquivos .tex/.pdf gerados), glossario.json (opcional)
+ambiente\         Python com as bibliotecas (não apague)
+modelos_traducao\ modelos de tradução offline PT<->EN (≈130 MB)
+ferramentas\      instaladores (Rust, Node) guardados para um futuro app Tauri; pode apagar se quiser espaço
+testes\           scripts de teste e de desenvolvimento
+Faça cópia da pasta app\dados\ de vez em quando.
+
+ABAS
+----
+Biblioteca   Pasta com os PDFs > "Escanear pasta" > "Analisar". Mostra estatísticas e a lista de artigos.
+  Artigo     PDF à esquerda, em ROLAGEM CONTÍNUA para baixo (as páginas só carregam perto da tela; ‹ › e o número vão a uma página), com os enunciados em caixas coloridas; lista e editor à direita; barra lateral
+             com os artigos (botão ☰). Editor: tipo, número, título, texto (prévia KaTeX), prova, tradução,
+             recorte original, relações. "Dados do artigo" (autor, ano, revista, chave) alimenta a bibliografia.
+             "∑ Ler equações (OCR)" lê as equações destacadas e os trechos ilegíveis do enunciado.
+             "＋ Marcar enunciado": desenhe um retângulo para criar um enunciado à mão. "∑ Ler fórmula": OCR de uma região.
+             "🔗 Detectar relações": acha citações como "Lemma 2.3" no enunciado e na prova.
+             "∑ OCR dos [?]": lê em lote (fila em segundo plano) todos os enunciados do artigo que ainda têm
+             símbolos ilegíveis [?]; a lista mostra a marca [?] nesses enunciados.
+Enunciados   Todos os enunciados, com filtro por tipo, artigo e busca no texto.
+Diagramas    Mapas com enunciados como nós e relações como setas (usa, implica, generaliza...). "A partir de um
+             artigo" já traz tudo. Arraste nós, ↗ Conectar, 🔗 Importar relações, Organizar (camadas/grade),
+             duplo clique mostra o texto todo, Copiar Mermaid.
+Construtor   (antes "TeX") Documento = configurações (modelo article/amsart/report/2 colunas, idioma, fonte, título, autor,
+             resumo, palavras-chave) + blocos em ordem (seção, texto livre em LaTeX, enunciado, prova). Gera o
+             .tex ao vivo (com ambientes de teorema e bibliografia), baixa/copia e compila o PDF com o MiKTeX.
+             Cada enunciado pode ter outro ambiente/título, citar o artigo de origem e incluir a prova.
+             TRADUÇÃO: "Idioma do documento" = como está / tudo em português / tudo em inglês. O botão
+             "Traduzir agora" traduz os trechos que faltam (offline, alguns segundos cada). Cada tradução
+             pode ser corrigida no editor do enunciado (Tradução); a sua versão editada nunca é sobrescrita.
+
+             TAMANHO DAS CAIXAS: o controle "Tamanho" (70% a 140%) no topo aumenta/diminui todas as caixas do
+             Construtor; as divisórias verticais entre as colunas são arrastáveis (duplo clique restaura a largura).
+             PDF E LUPA: o PDF compilado aparece como imagens das páginas (‹ › para navegar, ajustar/125%/150%/200%).
+             LUPA: clique e SEGURE sobre a página para abrir uma lente circular com aumento (×2 a ×5; a roda do mouse
+             muda o aumento com a lente aberta); soltar fecha. O botão 🔍 Lupa liga/desliga. "⬇ Baixar PDF" salva o arquivo.
+
+ORGANIZAR AS ABAS: o botão ⇅ no topo liga o modo organizar. Nele, ARRASTE uma aba para mudar a ordem, ou CLIQUE numa aba
+para levá-la ao meio da barra (clicar não navega). Clique em ⇅ de novo para terminar. A ordem fica guardada.
+As abas ficam centralizadas na barra superior.
+ESTILO DAS CAIXAS: o botão ▢/◼ no topo alterna entre caixas arredondadas e caixas retas (todas com pontas, sem
+arredondamento: cartões, botões, selos, campos, diagramas). A escolha fica guardada. O botão 🌓 troca o tema.
+
+CORES: definição = laranja · exemplo = amarelado · teorema = azul · corolário = azul claro · lema/proposição =
+verde-azulado · outros = roxo. Tema claro/escuro/automático no botão 🌓.
+
+COMO O TEXTO É LIDO (e seus limites)
+------------------------------------
+O texto vem da camada de texto do PDF. O programa reconstrói índices/expoentes pela posição e tamanho dos
+caracteres e junta a matemática em $...$. Ainda erra em: frações dentro de expoentes, matrizes e símbolos sem
+mapa de caracteres (aparecem como [?]). O botão "Ler equações (OCR)" resolve as equações destacadas e os trechos
+com [?]. Sempre confira com o recorte original; o status do enunciado (automático, lido por OCR, editado,
+verificado) mostra o que já foi revisado. Reanalisar um artigo preserva o que você editou.
+A tradução é automática e de qualidade razoável (modelo pequeno): revise antes de publicar.
+
+LIMITES CONHECIDOS
+------------------
+- PDFs escaneados (sem camada de texto) ainda não têm OCR de texto.
+- Importação do arXiv (fonte LaTeX): ainda não implementada.
+- O gerador usa o texto dos enunciados como estão: enunciados com [?] ou texto embaralhado precisam de revisão.
+
+JANELA E OCR (13/11/2026)
+-------------------------
+Janela sem a barra do Windows, igual à do WTeX (app\janela_sem_moldura.py + app\libs). Para voltar ao modo aplicativo do Edge, acrescente --moldura.
+MOTORES DE OCR DE FÓRMULAS (botão ∑ no topo): escolha Automático (o melhor instalado) ou um motor; os modelos grandes podem ser baixados
+(ou removidos) ali mesmo, com barra de progresso. Motores: TexTeller (1,25 GB, ~3 s/fórmula), pix2text-mfr (120 MB, ~0,8 s), rapid_latex_ocr (incluído).
+Todo resultado passa por app\ocr_pos.py (correções por código: tira oxed/\phantom inventados, \stackrel{{…}}, \| , operadores, matrizes…).
+No gabarito de 270 fórmulas, com as correções: TexTeller 96,7% exatas (bruto 91%), pix2text-mfr 92,6% (bruto 75%), rapid_latex_ocr 66% (bruto 62%).
+Medir de novo: testes\ocr_gabarito\mede_pos.py (usa as saídas salvas por WTeX	estes\ocr_gabarito\compara_modelos.py).
+App "seco": sem modelos, o programa roda só com o rapid_latex_ocr e oferece o download dos outros nessa tela.
+
+A janela preta do prompt não aparece mais ao renderizar páginas (pdftoppm) nem ao compilar (MiKTeX): os programas externos rodam sem janela.
+
+NOVIDADES (16/11/2026)
+- BIBLIOTECA > "🗂 Organizar…": (1) Renomear pelo título: lê o título (e o ano) da 1ª página de cada PDF (ignora cabeçalhos de revista), mostra uma
+  PRÉVIA com os nomes novos editáveis e só renomeia depois de confirmar; formatos: Título | Autor (ano) - Título | Ano - Título. O título lido fica em
+  "Dados do artigo" (o que você já escreveu lá é respeitado). (2) Organizar em pastas: por ano, por autor, para uma pasta que você escolher, ou tirar de
+  todas as subpastas; os arquivos são MOVIDOS dentro da pasta da biblioteca, com prévia. "↶ Desfazer a última operação" volta tudo. Há um filtro por pasta
+  na lista de artigos. (O ano lido do PDF é uma estimativa: confira na prévia.)
+- ARTIGO, edição dos blocos do PDF: clique num enunciado; a caixa selecionada se MOVE ao arrastar e tem alças (cantos e lados) para redimensionar;
+  "＋ Bloco no selecionado" desenha mais um bloco para o mesmo enunciado (ex.: continua em outra coluna/página) e o ✕ no rótulo remove um bloco;
+  "↻ Reler o texto das caixas" (no editor) lê de novo o texto de dentro das caixas depois de ajustá-las.
+- ARTIGO, "🕸 Diagrama": abre/edita o diagrama na lateral direita, ao lado do PDF (largura ajustável arrastando a borda). Escolha o diagrama no topo (cria
+  um com os enunciados do artigo na primeira vez), "＋ Enunciado selecionado" põe no diagrama o enunciado escolhido no PDF e "Ir ao PDF" (no nó) pula para ele.

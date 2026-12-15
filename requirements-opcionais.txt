@@ -1,0 +1,15 @@
+# recursos opcionais: instale só o que for usar
+openpyxl>=3.1            # tabelas do Excel
+pdfplumber>=0.11         # TexAnalyst
+beautifulsoup4>=4.12     # converter HTML
+ctranslate2>=4.4         # tradução
+sentencepiece>=0.2       # tradução
+onnxruntime>=1.20        # OCR de fórmulas e vozes
+tokenizers>=0.20         # OCR de fórmulas
+huggingface_hub>=0.26    # baixar modelos de OCR
+opencv-python-headless>=4.10   # OCR
+rapid_latex_ocr>=0.0.9   # OCR
+rapidocr_onnxruntime>=1.4      # OCR
+pygame>=2.5              # Simulação (Wgeometry)
+playwright>=1.45         # Editor de Vídeo (render HTML); depois: playwright install chromium
+manim>=0.19              # Editor de Vídeo (render Manim)

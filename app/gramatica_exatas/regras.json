@@ -1,0 +1,245 @@
+{
+  "desabilitadas": [],
+  "regras": [
+    {
+      "id": "WTEX_PT_OBVIAMENTE",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(obviamente|trivialmente|claramente|evidentemente)(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "Em provas, evite “{0}”: justifique o passo ou cite o resultado em que ele se apoia.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_PT_FACIL_VER",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])[ée] (?:f[áa]cil|[óo]bvio|evidente|imediato|claro) (?:ver|notar|verificar|perceber|observar) que(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "“{0}” esconde um passo: escreva a verificação (ou diga qual resultado a garante).",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_PT_BEM_CONHECIDO",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(?:como [ée] )?(?:bem )?(?:sabido|conhecido)(?![\\p{L}])(?= que|,)",
+      "flags": "iu",
+      "mensagem": "Afirmação “bem conhecida” precisa de referência: cite o resultado (livro, artigo, teorema).",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_OBVIOUSLY",
+      "idiomas": [
+        "en"
+      ],
+      "padrao": "(?<![\\p{L}])(obviously|trivially|clearly|evidently)(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "In proofs, avoid “{0}”: justify the step or cite the result it relies on.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_EASY_TO_SEE",
+      "idiomas": [
+        "en"
+      ],
+      "padrao": "(?<![\\p{L}])it is (?:easy|obvious|clear|straightforward|immediate) to (?:see|check|verify|show|prove)(?: that)?(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "“{0}” hides a step: write the verification (or name the result that gives it).",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_WELL_KNOWN",
+      "idiomas": [
+        "en"
+      ],
+      "padrao": "(?<![\\p{L}])(?:as is |it is )?well[- ]known(?: that)?(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "A “well known” claim needs a reference: cite the book, paper or theorem.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_WE_HAVE_THAT",
+      "idiomas": [
+        "en"
+      ],
+      "padrao": "(?<![\\p{L}])we have that(?![\\p{L}])",
+      "flags": "iu",
+      "sugestoes": [
+        "we have"
+      ],
+      "mensagem": "“we have that” can be just “we have”.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_IFF",
+      "idiomas": [
+        "en",
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(iff|sse)(?![\\p{L}])",
+      "flags": "u",
+      "mensagem": "Em texto corrido, escreva por extenso (“if and only if” / “se, e somente se,”); deixe “{0}” para fórmulas.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_EN_WLOG",
+      "idiomas": [
+        "en"
+      ],
+      "padrao": "(?<![\\p{L}])wlog(?![\\p{L}])",
+      "flags": "iu",
+      "sugestoes": [
+        "without loss of generality"
+      ],
+      "mensagem": "Escreva “without loss of generality” por extenso em texto corrido.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_PT_SPDG",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])spdg(?![\\p{L}])",
+      "flags": "iu",
+      "sugestoes": [
+        "sem perda de generalidade"
+      ],
+      "mensagem": "Escreva “sem perda de generalidade” por extenso em texto corrido.",
+      "categoria": "Estilo matemático (WTeX)"
+    },
+    {
+      "id": "WTEX_G_ELA_MESMO",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(ela) mesmo(?![\\p{L}])(?!\\s+(?:assim|que|se|sem|com|quando|depois|antes|não|sabendo|tendo)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "Concordância: em “$0”, “mesmo” deveria concordar com “ela”.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "$1 mesma"
+      ]
+    },
+    {
+      "id": "WTEX_G_ELA_MESMO_PL",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(elas) mesmos?(?![\\p{L}])(?!\\s+(?:assim|que|se|sem|com|quando|depois|antes|não|sabendo|tendo)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "Concordância: em “$0”, “mesmo” deveria concordar com “elas”.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "$1 mesmas"
+      ]
+    },
+    {
+      "id": "WTEX_G_MAIS_MAS",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<=(?:^|[.!?;]\\s+|,\\s+))mais(?=\\s+(?:ele|ela|eles|elas|eu|nós|não)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "Provavelmente é “mas” (= porém), e não “mais”.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "mas"
+      ]
+    },
+    {
+      "id": "WTEX_G_PORQUE",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<=(?<![\\p{L}])(?:sei|sabe|sabemos|sabem|saber|entendo|entende|entender|explicar|explique|pergunto|perguntou)\\s+)porque(?=\\s)",
+      "flags": "iu",
+      "mensagem": "No sentido de “por qual motivo”, escreva “por que” (separado).",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "por que"
+      ]
+    },
+    {
+      "id": "WTEX_G_HAVER_HAVIAM",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])haviam(?=\\s+(?:\\d+|dois|duas|três|quatro|cinco|vários|várias|muitos|muitas|poucos|poucas|alguns|algumas)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "No sentido de “existir”, “haver” fica no singular.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "havia"
+      ]
+    },
+    {
+      "id": "WTEX_G_HAVER_HOUVERAM",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])houveram(?=\\s+(?:\\d+|dois|duas|três|quatro|cinco|vários|várias|muitos|muitas|poucos|poucas|alguns|algumas)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "No sentido de “existir”, “haver” fica no singular.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "houve"
+      ]
+    },
+    {
+      "id": "WTEX_G_HAVER_HAVERAO",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])haverão(?=\\s+(?:\\d+|dois|duas|três|quatro|cinco|vários|várias|muitos|muitas|poucos|poucas|alguns|algumas)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "No sentido de “existir”, “haver” fica no singular.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "haverá"
+      ]
+    },
+    {
+      "id": "WTEX_G_CRASE_IR",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<=(?<![\\p{L}])(?:fui|foi|fomos|foram|vou|vai|vamos|vão|ir|cheguei|chegou|chegamos|chegar)\\s+)a(?=\\s+(?:escola|praia|faculdade|universidade|biblioteca|reunião|aula|festa|igreja|cidade|conferência|banca|defesa|secretaria)(?![\\p{L}]))",
+      "flags": "iu",
+      "mensagem": "Falta a crase: quem vai, vai “à” (a + a).",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "à"
+      ]
+    },
+    {
+      "id": "WTEX_G_IMPLICA_EM",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(implica|implicam|implicará|implicou) em que(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "No sentido de “ter como consequência”, “implicar” não pede “em”.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "$1 que"
+      ]
+    },
+    {
+      "id": "WTEX_G_GERUNDISMO",
+      "idiomas": [
+        "pt"
+      ],
+      "padrao": "(?<![\\p{L}])(vou|vai|vamos|vão) estar (\\p{L}{2,}?)ndo(?![\\p{L}])",
+      "flags": "iu",
+      "mensagem": "Gerundismo: se a ação acontece uma vez só, use o futuro simples.",
+      "categoria": "Gramática (regras do WTeX)",
+      "sugestoes": [
+        "$1 $2r"
+      ]
+    }
+  ]
+}

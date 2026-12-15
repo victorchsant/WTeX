@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{verbatim}
+\usepackage{ifthen}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Configurações gerais do documento
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\newcommand{\rascunho}{\ifthenelse{\boolean{emrascunho}}{[RASCUNHO]}{}}
+\newboolean{emrascunho}
+\setboolean{emrascunho}{false}
+
+\begin{document}
+\section{Trechos comentados}
+Texto normal. % comentário no fim da linha com $ e { sem fechar
+% linha inteira comentada: \begin{equation} sem end
+
+\begin{comment}
+Este bloco inteiro está comentado e pode ter qualquer coisa: $ { \begin{foo}
+\end{comment}
+
+\iffalse
+Outro jeito de comentar: este texto nunca aparece, nem os erros $ aqui.
+\fi
+
+\section{Comandos soltos}
+\vspace{2mm}
+\noindent\rule{\textwidth}{0.4pt}
+\newpage
+\clearpage
+Linha com \hspace{1cm} espaço e \phantom{oculto} e \rascunho.
+
+\begin{verbatim}
+\begin{isso} não é interpretado $ & % # _ ^
+\end{verbatim}
+
+\texttt{\textbackslash verb} e \verb+a_b$+ no texto.
+\end{document}

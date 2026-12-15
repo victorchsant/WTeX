@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A small test article for the statement reader}
+\author{Example Author}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This short article exists only to test the library: it has definitions, lemmas, theorems, corollaries and proofs
+that refer to one another, with a few displayed equations that are good for the formula OCR.
+\end{abstract}
+
+\section{Sequences and limits}
+
+\begin{definition}\label{def:conv}
+A sequence $(x_n)_{n\in\mathbb N}$ of real numbers \emph{converges} to $L\in\mathbb R$ if for every $\varepsilon>0$
+there is $N\in\mathbb N$ such that $|x_n-L|<\varepsilon$ for all $n\ge N$. We write $\lim_{n\to\infty}x_n=L$.
+\end{definition}
+
+\begin{lemma}\label{lem:unique}
+A convergent sequence has exactly one limit.
+\end{lemma}
+\begin{proof}
+Suppose $x_n\to L$ and $x_n\to M$ with $L\neq M$. Take $\varepsilon=|L-M|/2$. By Definition~1.1 there are $N_1,N_2$
+with $|x_n-L|<\varepsilon$ for $n\ge N_1$ and $|x_n-M|<\varepsilon$ for $n\ge N_2$. For $n\ge\max\{N_1,N_2\}$,
+\[
+|L-M|\le |L-x_n|+|x_n-M|<2\varepsilon=|L-M|,
+\]
+a contradiction.
+\end{proof}
+
+\begin{theorem}[Boundedness]\label{thm:bdd}
+Every convergent sequence is bounded.
+\end{theorem}
+\begin{proof}
+Let $x_n\to L$. By Definition~1.1 with $\varepsilon=1$ there is $N$ such that $|x_n|<|L|+1$ for $n\ge N$. Then
+$|x_n|\le \max\{|x_1|,\dots,|x_{N-1}|,|L|+1\}$ for every $n$.
+\end{proof}
+
+\begin{corollary}
+If $(x_n)$ is unbounded, then it does not converge.
+\end{corollary}
+
+\begin{remark}
+The converse of Theorem~1.3 is false: the sequence $x_n=(-1)^n$ is bounded and does not converge.
+\end{remark}
+
+\section{Series}
+
+\begin{proposition}\label{prop:geo}
+For $|r|<1$ the geometric series converges and
+\[
+\sum_{k=0}^{\infty} r^k=\frac{1}{1-r}.
+\]
+\end{proposition}
+\begin{proof}
+The partial sums are $S_n=\frac{1-r^{n+1}}{1-r}$ and $r^{n+1}\to 0$ because $|r|<1$.
+\end{proof}
+
+\begin{theorem}[Comparison]\label{thm:comp}
+Let $0\le a_k\le b_k$ for all $k$. If $\sum b_k$ converges, then $\sum a_k$ converges and
+$\sum a_k\le\sum b_k$.
+\end{theorem}
+\begin{proof}
+The partial sums of $\sum a_k$ are nondecreasing and bounded above by $\sum b_k$. Apply Theorem~1.3 together with
+the monotone convergence theorem.
+\end{proof}
+
+\begin{example}
+Since $\frac1{k^2}\le \frac{2}{k(k+1)}$ and $\sum \frac{2}{k(k+1)}=2$, Theorem~2.2 shows that
+$\sum k^{-2}$ converges.
+\end{example}
+
+\begin{corollary}
+If $|a_k|\le C r^k$ with $|r|<1$, then $\sum a_k$ converges absolutely, by Proposition~2.1 and Theorem~2.2.
+\end{corollary}
+
+\end{document}

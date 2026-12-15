@@ -1,0 +1,61 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage[margin=1.8cm]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Note on Concentration Inequalities}
+\author{
+  Alice Martin\thanks{Department of Mathematics, Example University.}
+  \and
+  Bob Nguyen\thanks{Institute of Statistics, Sample College.}
+}
+\date{}
+
+\begin{document}
+\twocolumn[
+  \maketitle
+  \begin{abstract}
+    We give a short proof of a Hoeffding-type inequality for bounded random variables
+    and discuss two applications.
+  \end{abstract}
+]
+
+\section{Introduction}
+Let $X_1,\dots,X_n$ be independent random variables with $a_i\le X_i\le b_i$ almost surely.
+Hoeffding~\cite{hoeffding} showed that the sum $S_n=\sum_{i=1}^n X_i$ satisfies
+\begin{equation}\label{eq:hoeffding}
+  \Pr\bigl(S_n-\mathbb{E}S_n\ge t\bigr)\le \exp\!\Bigl(-\frac{2t^2}{\sum_i (b_i-a_i)^2}\Bigr).
+\end{equation}
+
+\section{Main result}
+\begin{theorem}\label{thm:main}
+Under the assumptions above, inequality~\eqref{eq:hoeffding} holds for every $t>0$.
+\end{theorem}
+\begin{proof}
+Apply the exponential Markov inequality together with Hoeffding's lemma on the moment generating function.
+\end{proof}
+
+\begin{corollary}
+For i.i.d.\ variables in $[0,1]$, $\Pr(|\bar X_n-\mu|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$.
+\end{corollary}
+
+\begin{figure}[t]
+  \centering
+  \fbox{\rule{0pt}{2cm}\rule{5cm}{0pt}}
+  \caption{Placeholder for a plot of the bound.}\label{fig:bound}
+\end{figure}
+
+Figure~\ref{fig:bound} illustrates the exponential decay.
+
+\begin{thebibliography}{1}
+\bibitem{hoeffding} W.~Hoeffding, ``Probability inequalities for sums of bounded random variables,'' \emph{J. Amer. Statist. Assoc.}, vol.~58, pp.~13--30, 1963.
+\end{thebibliography}
+\end{document}

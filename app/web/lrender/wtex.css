@@ -1,0 +1,28 @@
+/* LRender no estilo do WTeX: mesma fonte, cantos, botões e abas; as cores vêm de tema.js (claro/escuro do WTeX). */
+html, body { font: 13.5px system-ui, 'Segoe UI', Arial, sans-serif; }
+button, select, input, textarea { border-radius: 7px; background: var(--painel2); }
+button.primario { color: #fff; }
+:root[data-tema="claro"] button.primario, :root:not([data-tema="escuro"]) button.primario { color: #fff; }
+#topo { background: var(--painel); height: 42px; }
+.logo { font-weight: 700; } .logo b { color: var(--azul); }
+#abas button { border-radius: 7px 7px 0 0; }
+#abas button.ativa { color: var(--azul); border-bottom-color: var(--azul); }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--borda); border-radius: 6px; }
+button#nar-gravar { width: 100%; margin-top: 6px; } button#nar-gravar.gravando { background: var(--vermelho); border-color: var(--vermelho); color: #fff; animation: pisca 1s infinite; }
+@keyframes pisca { 50% { opacity: .65; } }
+dialog { background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 10px; }
+/* divisórias redimensionáveis */
+.lr-div{flex:none;background:transparent;position:relative;z-index:5}.lr-dv{width:6px;cursor:col-resize;margin:0 -3px}.lr-dh{height:6px;cursor:row-resize;margin:-3px 0}.lr-div:hover,.lr-div.on{background:rgba(74,163,255,.55)}
+.lr-dv-rot{margin:0 -3px 0 -3px;align-self:stretch}
+
+/* dentro do WTeX: linha das guias de modo do LRender, logo abaixo da barra de cima */
+#lr-linha { display: flex; align-items: stretch; justify-content: space-between; gap: 12px; background: var(--painel2); border-bottom: 1px solid var(--borda); height: 34px; flex: none; padding: 0 12px; }
+#lr-modos { display: flex; gap: 2px; }
+#lr-modos button { border: none; background: transparent; color: var(--suave); border-bottom: 3px solid transparent; border-radius: 7px 7px 0 0; padding: 0 18px; font-weight: 600; font-size: 13px; }
+#lr-modos button.on { background: var(--painel); color: var(--azul); border-bottom-color: var(--azul); }
+#lr-linha .docs-abas { border: 0; background: transparent; height: auto; padding: 0; align-items: center; gap: 0; }
+#lr-linha .docs-abas button { height: 24px; font-size: 12px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 0; }
+#lr-linha .docs-abas button:first-child { border-radius: 6px 0 0 6px; }
+#lr-linha .docs-abas button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+#lr-linha .docs-abas button.ativa { background: var(--painel); color: var(--azul); border-color: var(--borda); }
+#topo button { white-space: nowrap; }

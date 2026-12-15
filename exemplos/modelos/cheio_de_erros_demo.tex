@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\newtheorem{teorema}{Teorema}
+
+\begin{document}
+\section{Erros de propósito}
+Este arquivo tem erros típicos para testar o verificador.
+
+Chave sem fechar: \textbf{negrito que nunca termina e segue o texto.
+
+Chave sobrando} aqui.
+
+Cifrão sem fechar: seja $x + 1 maior que zero.
+
+Índice no texto: a sequência x_1 converge e n^2 cresce.
+
+Símbolos soltos: Tom & Jerry e item #3.
+
+\begin{teorema}
+Enunciado sem fechar o ambiente.
+
+\begin{equaton}
+a = b
+\end{equaton}
+
+\begin{equation}
+a = b
+
+c = d
+\end{equation}
+
+\begin{itemize}
+\item um
+\end{teorema}
+
+Referência quebrada: \ref{eq:inexistente} e \ref{teo:1}.
+\label{teo:um}
+
+Fórmula com $\left( a + b $ sem fechar o parêntese.
+\end{document}

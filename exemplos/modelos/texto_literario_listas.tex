@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{hyperref}
+\usepackage{lipsum}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{Notas sobre Leitura e Escrita}
+\author{Clube do Livro}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Citações e versos}
+\begin{quote}
+A matemática é a rainha das ciências e a aritmética é a rainha da matemática.
+\end{quote}
+
+\begin{verse}
+Havia uma pedra no meio do caminho\\
+no meio do caminho havia uma pedra\\
+\end{verse}
+
+\begin{center}
+\textit{Texto centralizado em itálico}
+\end{center}
+
+\begin{flushright}
+--- Autor desconhecido
+\end{flushright}
+
+\section{Listas}
+\begin{description}
+  \item[Prosa] texto corrido sem versos.
+  \item[Poesia] texto em versos, com ritmo.
+\end{description}
+
+\begin{enumerate}
+  \item Primeiro nível
+  \begin{enumerate}
+    \item Segundo nível A
+    \item Segundo nível B
+    \begin{itemize}
+      \item Terceiro nível com \textbf{negrito}
+    \end{itemize}
+  \end{enumerate}
+  \item Volta ao primeiro nível\footnote{Uma nota de rodapé simples.}
+\end{enumerate}
+
+\subsection{Texto corrido}
+\paragraph{Parágrafo nomeado.} Texto que continua na mesma linha do título do parágrafo.
+\subparagraph{Subparágrafo.} Mais um nível. Visite \url{https://exemplo.org/pagina_um} ou \href{https://exemplo.org}{o site}.
+
+\lipsum[1]
+
+\noindent Texto sem recuo.\\
+Quebra de linha forçada e \textsc{Versalete}, \texttt{monoespaçado}, \underline{sublinhado}, ``aspas inglesas'' e ``aspas''.
+Hífen-curto, en-dash 1--2, em-dash---assim.
+\end{document}
