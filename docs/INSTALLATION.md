@@ -20,7 +20,7 @@ When installing Python, tick **Add Python to PATH**.
 2. Choose **Essential** (the editor only), **Complete** or **Custom**.
 3. The installer looks for Python, LaTeX and ffmpeg and shows what it found. Without Python it does not continue.
 4. The libraries you ticked are downloaded with `pip`, so you need an internet connection.
-5. Open WTeX from the Start menu or the desktop shortcut. No `.bat` file is involved.
+5. Open WTeX from the Start menu or the desktop shortcut.
 
 The installer is not digitally signed: Windows will probably warn that the publisher is unknown. An installation on a computer with
 nothing installed beforehand **has not been tested yet**. How the installer is built: [empacotamento/windows](../empacotamento/windows/LEIA-ME.md).

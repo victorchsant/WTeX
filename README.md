@@ -115,7 +115,7 @@ WTeX does not bundle most of these: they are installed by the installer or downl
 
 ## Installation (Windows)
 
-**With the installer** (`WTeX-Eco-Setup-x.y.exe`, no `.bat` files involved): install [Python](https://www.python.org/downloads/)
+**With the installer** (`WTeX-Eco-Setup-x.y.exe`): install [Python](https://www.python.org/downloads/)
 (3.12 recommended) and a LaTeX distribution first. The installer looks for both, lets you choose the folder and the optional
 features and, if you want, associates the file types. Then open WTeX from the Start menu or the desktop shortcut.
 How the installer is built: `empacotamento/windows/LEIA-ME.md`.

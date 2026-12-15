@@ -114,7 +114,7 @@ O WTeX não inclui a maior parte destes: eles são instalados pelo instalador ou
 
 ## Instalação (Windows)
 
-**Pelo instalador** (`WTeX-Eco-Setup-x.y.exe`, sem nenhum `.bat`): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
+**Pelo instalador** (`WTeX-Eco-Setup-x.y.exe`): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
 dois, deixa escolher a pasta e os recursos e, se você quiser, associa os arquivos. Depois, abra o WTeX pelo menu Iniciar ou pelo atalho da área de trabalho. Como gerá-lo: `empacotamento/windows/LEIA-ME.md`.
 
 **Pela pasta do projeto** (para quem baixa o código):
