@@ -1,55 +1,55 @@
-# Instalador do Windows
+# Windows installer
 
-## Gerar
+## Build
 
-Precisa de Python, git e [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Needs Python, git and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ```powershell
 python empacotamento\windows\gera_instalador.py
 ```
 
-O resultado fica em `empacotamento\windows\saida\` (fora do Git). A **versão** vem de `app/sobre.json`.
+The result goes to `empacotamento\windows\saida\` (outside Git). The **version** comes from `app/sobre.json`.
 
-O pacote leva **somente o que iria para o Git** (respeita o `.gitignore`), menos `testes/`, `desenvolvimento/` e `instalar.bat`.
-Arquivo novo que não deva ser distribuído precisa estar no `.gitignore` ou numa dessas pastas.
+The package contains **only what would go to Git** (it respects `.gitignore`), minus `testes/`, `desenvolvimento/` and `instalar.bat`.
+A new file that must not be distributed has to be in `.gitignore` or in one of those folders.
 
-## Quando gerar de novo
+## When to build again
 
-Só ao **publicar uma versão**, não a cada commit: suba o número em `app/sobre.json` e gere. A Ajuda são os arquivos de
-`app/web/ajuda/` e vai junto. Mexa em `wtex.iss` apenas se mudar a forma de instalar.
+Only when **publishing a version**, not on every commit: raise the number in `app/sobre.json` and build. The Help is the files in
+`app/web/ajuda/` and goes along. Touch `wtex.iss` only if you change the way it installs.
 
-| Para mudar… | Edite |
+| To change… | Edit |
 |---|---|
-| recursos oferecidos e bibliotecas de cada um | `componentes.json` (mantenha de acordo com `requirements*.txt`) |
-| extensões associadas | `componentes.json` (extensão nova que o programa deva abrir: também em `app/abrir_pedido.py`) |
-| texto mostrado antes de instalar | `antes.txt` |
-| telas e regras do instalador | `wtex.iss` |
+| offered features and the libraries of each | `componentes.json` (keep it in line with `requirements*.txt`) |
+| associated extensions | `componentes.json` (a new extension the program should open: also in `app/abrir_pedido.py`) |
+| text shown before installing | `antes.txt` |
+| installer screens and rules | `wtex.iss` |
 
-`gerado.iss` e `instalado.json` são recriados a cada vez.
+`gerado.iss` and `instalado.json` are recreated every time.
 
-## Como funciona a instalação
+## How the installation works
 
-- Só para o usuário atual, sem administrador, em pasta **vazia** (ou de uma instalação anterior).
-- Procura Python 3.10 ou mais novo (prefere 3.12), LaTeX e ffmpeg e mostra o que achou. Sem Python, não continua.
-- `prepara_ambiente.py` cria `ambiente\` (enxergando o que o Python do computador já tem) e baixa pelo pip só o que foi marcado.
-- `instalado.json` marca a versão instalada: os dados vão para `%LOCALAPPDATA%\WTeX\dados` (`app/caminhos.py`).
-- Atualizar por cima não sobrescreve os exemplos. Desinstalar mantém os dados e os exemplos.
-- Duplo clique num arquivo com o WTeX aberto: abre numa guia da janela que já existe (`app/abrir_pedido.py`).
+- For the current user only, no administrator, into an **empty** folder (or one from a previous installation).
+- Looks for Python 3.10 or newer (prefers 3.12), LaTeX and ffmpeg and shows what it found. Without Python it does not continue.
+- `prepara_ambiente.py` creates `ambiente\` (seeing what the computer's Python already has) and downloads with pip only what was ticked.
+- `instalado.json` marks the installed version: data goes to `%LOCALAPPDATA%\WTeX\dados` (`app/caminhos.py`).
+- Updating over an existing installation does not overwrite the examples. Uninstalling keeps the data and the examples.
+- Double-clicking a file while WTeX is open: it opens in a tab of the window that already exists (`app/abrir_pedido.py`).
 
-## Ensaiar sem mexer no que é de verdade
+## Rehearse without touching the real thing
 
 ```powershell
 python empacotamento\windows\gera_instalador.py --teste
 ```
 
-Gera o **WTeX Teste**: outra identidade e extensões inventadas (`.tex-wtt`, `.wgeo-wtt`…). Para instalar sem baixar bibliotecas:
-`/VERYSILENT /DIR="C:\pasta\vazia" /SEMDEPENDENCIAS=1`. `/PYTHON="caminho\python.exe"` indica um Python.
-`prepara_ambiente.py --simular` mostra o que seria baixado.
+Builds **WTeX Teste**: another identity and invented extensions (`.tex-wtt`, `.wgeo-wtt`…). To install without downloading libraries:
+`/VERYSILENT /DIR="C:\empty\folder" /SEMDEPENDENCIAS=1`. `/PYTHON="path\python.exe"` selects a Python.
+`prepara_ambiente.py --simular` shows what would be downloaded.
 
-## Ainda não testado
+## Not tested yet
 
-- Computador sem Python, LaTeX ou as bibliotecas (instalação do zero).
-- O download das bibliotecas pelo instalador (o ensaio usou `--simular` e `--sem-pip`).
-- As telas do assistente clicadas por uma pessoa (o ensaio foi silencioso).
-- Windows 11; a escolha do programa padrão pelo usuário.
-- O instalador não tem assinatura digital: o Windows (SmartScreen) deve avisar que o editor é desconhecido.
+- A computer without Python, LaTeX or the libraries (installation from scratch).
+- The download of the libraries by the installer (the rehearsal used `--simular` and `--sem-pip`).
+- The wizard screens clicked by a person (the rehearsal was silent).
+- Windows 11; the user choosing the default program.
+- The installer is not digitally signed: Windows (SmartScreen) will probably warn that the publisher is unknown.

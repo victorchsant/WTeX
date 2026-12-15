@@ -3,9 +3,9 @@
 Biblioteca de artigos em PDF: acha enunciados, guarda recortes, monta diagramas de relações e gera um `.tex`. É **opcional**:
 o editor funciona sem ele.
 
-![Um enunciado marcado num artigo inventado.](../../app/web/ajuda/img/biblioteca-artigo.png)
+![Um enunciado marcado num artigo inventado.](../../../app/web/ajuda/img/biblioteca-artigo.png)
 
-![Diagrama com setas que desviam dos cartões.](../../app/web/ajuda/img/diagrama-setas.png)
+![Diagrama com setas que desviam dos cartões.](../../../app/web/ajuda/img/diagrama-setas.png)
 
 ## Como se liga ao WTeX
 

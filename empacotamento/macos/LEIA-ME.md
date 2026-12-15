@@ -1,25 +1,25 @@
 # macOS (experimental)
 
-**Ainda não foi testado em um Mac.** O que é diferente do Windows está em `app/outros_sistemas.py`;
-só foi conferido por simulação (`testes/teste_outros_sistemas.py`).
+**Not yet tested on a Mac.** What differs from Windows is in `app/outros_sistemas.py`;
+it was only checked by simulation (`testes/teste_outros_sistemas.py`).
 
-## Instalar e abrir
+## Install and start
 
-Antes: Python 3.10 ou mais novo com `tkinter` e `venv` (o instalador de python.org já traz os dois),
-o MacTeX e, de preferência, Chrome, Chromium ou Edge.
+Before: Python 3.10 or newer with `tkinter` and `venv` (the installer from python.org brings both),
+MacTeX and, preferably, Chrome, Chromium or Edge.
 
-Na pasta do projeto:
+In the project folder:
 
 ```sh
-sh empacotamento/macos/instalar.sh --so-conferir   # mostra o que falta, sem instalar nada
-sh empacotamento/macos/instalar.sh                 # cria ambiente/ e instala requirements.txt
-sh empacotamento/macos/iniciar.sh                  # abre o WTeX
+sh empacotamento/macos/instalar.sh --so-conferir   # shows what is missing, installs nothing
+sh empacotamento/macos/instalar.sh                 # creates ambiente/ and installs requirements.txt
+sh empacotamento/macos/iniciar.sh                  # starts WTeX
 ```
 
-## O que não funciona ou pode falhar
+## What does not work or may fail
 
-- Janela sem a barra do sistema: só existe no Windows.
-- Vozes do Windows e o leitor de OCR do próprio Windows: não existem (outras vozes e motores de OCR são opcionais).
-- Lean, Maxima, Giac e PARI/GP baixados de dentro do programa: os pacotes oferecidos são os do Windows.
-- Instalação automática de pacotes LaTeX: testada só com o MiKTeX; o caminho do TeX Live não foi testado.
-- Programas opcionais (gramática, Harper, tradução, pandoc): não conferidos neste sistema.
+- A window without the system title bar: only exists on Windows.
+- Windows voices and Windows' own OCR reader: do not exist (other voices and OCR engines are optional).
+- Lean, Maxima, Giac and PARI/GP downloaded from inside the program: the packages offered are the Windows ones.
+- Automatic installation of LaTeX packages: tested only with MiKTeX; the TeX Live path was not tested.
+- Optional programs (grammar, Harper, translation, pandoc): not checked on this system.

@@ -1,110 +1,118 @@
 # WTeX Ecosystem
 
-Editor de LaTeX e ferramentas para matemática e ciências exatas, rodando no seu computador.
+A LaTeX editor and a set of tools for mathematics and the exact sciences, running on your own computer.
+**English** · [Português](README.pt-BR.md)
 
-| Parte | Área | O que faz |
+| Part | Area | What it does |
 |---|---|---|
-| **WTeX Editor** | Documento | modos Visual, Híbrido e TeX, PDF, ferramentas de cálculo, conferência, gramática, tradução, IA e Lean |
-| **TexAnalyst** | Biblioteca | artigos em PDF, enunciados, diagramas e OCR (`texanalyst/`; **opcional**) |
-| **Wgeometry** | Gráfico | desenho 2D/3D, funções e simulações |
-| **LRender** | Animação | Apresentação (Beamer) e Editor de Vídeo |
+| **WTeX Editor** | Document | Visual, Hybrid and TeX modes, PDF, calculation tools, checking, grammar, translation, AI and Lean |
+| **TexAnalyst** | Library | PDF articles, statements, diagrams and OCR (`texanalyst/`; **optional**) |
+| **Wgeometry** | Graphics | 2D/3D drawing, functions and simulations |
+| **LRender** | Animation | Presentations (Beamer) and a Video Editor |
 
 | | |
 |---|---|
-| **WTeX Editor** (Documento)<br>![WTeX Editor](docs/gifs/capa_editor.gif) | **TexAnalyst** (Biblioteca)<br>![TexAnalyst](docs/gifs/capa_biblioteca.gif) |
-| **Wgeometry** (Gráfico)<br>![Wgeometry](docs/gifs/capa_wgeometry.gif) | **LRender** (Animação)<br>![LRender](docs/gifs/capa_lrender.gif) |
+| **WTeX Editor** (Document)<br>![WTeX Editor](docs/gifs/capa_editor.gif) | **TexAnalyst** (Library)<br>![TexAnalyst](docs/gifs/capa_biblioteca.gif) |
+| **Wgeometry** (Graphics)<br>![Wgeometry](docs/gifs/capa_wgeometry.gif) | **LRender** (Animation)<br>![LRender](docs/gifs/capa_lrender.gif) |
 
-> Versão em desenvolvimento. Testado apenas no Windows 10. Linux e macOS: scripts prontos, mas **ainda não testados** nesses sistemas (o repositório roda um teste automático no Linux a cada envio).
+> Work in progress. Tested on Windows 10 only. Linux and macOS: scripts are ready but **not yet tested** on those systems
+> (the repository runs an automatic Linux test on every push).
 
-Guia completo: [instalação](docs/INSTALACAO.md). Sobre cada parte: [WTeX Editor](docs/partes/wtex-editor.md) ·
-[TexAnalyst](docs/partes/texanalyst.md) · [Wgeometry](docs/partes/wgeometry.md) · [LRender](docs/partes/lrender.md).
+Full guide: [installation](docs/INSTALLATION.md) · [machine requirements](docs/REQUIREMENTS.md). About each part:
+[WTeX Editor](docs/parts/wtex-editor.md) · [TexAnalyst](docs/parts/texanalyst.md) · [Wgeometry](docs/parts/wgeometry.md) ·
+[LRender](docs/parts/lrender.md).
 
-## Em ação
+## Installation (Windows)
 
-(Documento de exemplo inventado, gravado no próprio WTeX.)
+**With the installer** (`WTeX-Eco-Setup-x.y.exe`, no `.bat` files involved): install [Python](https://www.python.org/downloads/)
+(3.12 recommended) and a LaTeX distribution first. The installer looks for both, lets you choose the folder and the optional
+features and, if you want, associates the file types. Then open WTeX from the Start menu or the desktop shortcut.
+How the installer is built: `empacotamento/windows/LEIA-ME.md`.
 
-**Três modos no mesmo documento.** Visual (texto e fórmulas sem código), Híbrido (texto direto; a fórmula abre uma janela com o código) e TeX.
+**From the project folder** (for those who download the source):
 
-![Os três modos](docs/gifs/modos.gif)
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer and a LaTeX distribution (MiKTeX or TeX Live).
+2. Run `instalar.bat` (installs the libraries listed in `requirements.txt`).
+3. Start the program with `iniciar.bat`.
+4. Anything optional (dictionaries, OCR and translation models, voices, grammar checking, Lean…) is downloaded from inside the
+   program, only when you ask, from each project's own source. Extra Python features: `requirements-opcionais.txt`.
 
-**PDF ligado ao texto.** Compile e clique com o botão direito em qualquer ponto do PDF: o editor leva você ao trecho correspondente.
+## Installation (Linux and macOS, experimental)
 
-![Do PDF para o texto](docs/gifs/pdf_localizar.gif)
-
-**Conferir contas.** O SymPy confere as igualdades do documento e, quando uma conta está errada, mostra o valor certo e a pista.
-
-![Conferir contas](docs/gifs/conferir_contas.gif)
-
-**Calcular com passo a passo.** Simplifica, deriva, integra e devolve LaTeX pronto para colar, com as regras usadas em cada passo.
-
-![Calcular](docs/gifs/calcular.gif)
-
-**Revisar o documento.** Referências sem uso, enunciados sem demonstração, notação, estilo e números do texto, sem alterar o arquivo.
-
-![Revisar](docs/gifs/revisar.gif)
-
-**Gráficos.** Funções com parâmetros animados, desenho 2D, 3D, simulações, TikZ e Matplotlib.
-
-![Gráfico de função](docs/gifs/grafico_funcao.gif)
-
-## Instalação (Windows)
-
-**Pelo instalador** (`WTeX-Setup-x.y.exe`): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
-dois, deixa escolher a pasta e os recursos e, se você quiser, associa os arquivos. Como gerá-lo: `empacotamento/windows/LEIA-ME.md`.
-
-**Pela pasta do projeto:**
-
-1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo e uma distribuição LaTeX (MiKTeX ou TeX Live).
-2. Rode `instalar.bat` (instala as bibliotecas de `requirements.txt`).
-3. Abra com `iniciar.bat`.
-4. O que for opcional (dicionários, modelos de OCR e tradução, vozes, gramática, Lean…) é baixado de dentro do programa,
-   só quando você pedir, das fontes de cada projeto. Para os recursos extras em Python: `requirements-opcionais.txt`.
-
-## Instalação (Linux e macOS, experimental)
-
-Na pasta do projeto, em um terminal:
+In a terminal, inside the project folder:
 
 ```sh
-sh instalar.sh --so-conferir    # mostra o que falta, sem instalar nada
-sh instalar.sh --dependencias   # mostra o comando do seu sistema (apt, dnf, pacman, zypper, brew) e pergunta se pode rodá-lo
-sh instalar.sh                  # cria o ambiente Python na pasta e instala as bibliotecas
-sh instalar.sh --atalho         # (Linux) coloca o WTeX no menu de aplicativos
-sh iniciar.sh                   # abre o WTeX
+sh instalar.sh --so-conferir    # shows what is missing, installs nothing
+sh instalar.sh --dependencias   # shows the command for your system (apt, dnf, pacman, zypper, brew) and asks before running it
+sh instalar.sh                  # creates the Python environment in the folder and installs the libraries
+sh instalar.sh --atalho         # (Linux) adds WTeX to the application menu
+sh iniciar.sh                   # starts WTeX
 ```
 
-Precisa de Python 3.10+, TeX Live e poppler-utils; o Chrome, Chromium ou Edge dão a janela própria (sem eles abre no navegador
-padrão). Detalhes e limites: [Linux](empacotamento/linux/LEIA-ME.md) · [macOS](empacotamento/macos/LEIA-ME.md).
+Needs Python 3.10+, TeX Live and poppler-utils; Chrome, Chromium or Edge give the dedicated window (without them it opens in the
+default browser). Details and limits: [Linux](empacotamento/linux/LEIA-ME.md) · [macOS](empacotamento/macos/LEIA-ME.md).
 
-## Pastas
+## In action
 
-| Pasta | Conteúdo |
+(An invented example document, recorded in WTeX itself. The program interface is available in Portuguese and English: menu ☰ >
+Interface language. Parts of the Library and of the video editor are still shown in Portuguese in the English mode.)
+
+**Three modes in the same document.** Visual (text and formulas without code), Hybrid (plain text; a formula opens a window with
+its code) and TeX.
+
+![The three modes](docs/gifs/modos.gif)
+
+**PDF linked to the text.** Compile, then right-click any point of the PDF: the editor takes you to the matching passage.
+
+![From the PDF to the text](docs/gifs/pdf_localizar.gif)
+
+**Check calculations.** SymPy checks the equalities in the document and, when one is wrong, shows the correct value and a hint.
+
+![Check calculations](docs/gifs/conferir_contas.gif)
+
+**Calculate, step by step.** Simplifies, differentiates and integrates, and returns LaTeX ready to paste, with the rules used at
+each step.
+
+![Calculate](docs/gifs/calcular.gif)
+
+**Review the document.** Unused references, statements without proofs, notation, style and the numbers in the text, without
+changing the file.
+
+
+**Graphics.** Functions with animated parameters, 2D drawing, 3D, simulations, TikZ and Matplotlib.
+
+![Function graph](docs/gifs/grafico_funcao.gif)
+
+## Folders
+
+| Folder | Contents |
 |---|---|
-| `app/` | o programa: servidor local em Python e a interface em `app/web/` (a Ajuda está em `app/web/ajuda/`; o Editor de Vídeo, em `app/lrender/` e `app/web/lrender/`) |
-| `texanalyst/` | o TexAnalyst (modo Biblioteca) |
-| `exemplos/`, `exemplos_originais/`, `biblioteca/` | exemplos (as cópias originais servem para "Restaurar exemplos") |
-| `testes/` | testes (`python testesodar.py`; ver `testes/LEIA-ME.md`) |
-| `desenvolvimento/` | ferramentas para quem desenvolve (dicionários, CSS de exportação) |
-| `empacotamento/` | instalador do Windows; scripts experimentais de Linux e macOS |
-| `docs/` | instalação, requisitos de máquina e uma página para cada parte |
+| `app/` | the program: a local Python server and the interface in `app/web/` (Help is in `app/web/ajuda/`; the Video Editor is in `app/lrender/` and `app/web/lrender/`) |
+| `texanalyst/` | TexAnalyst (Library mode) |
+| `exemplos/`, `exemplos_originais/`, `biblioteca/` | examples (the originals are used by "Restore examples") |
+| `testes/` | tests (`python testes\rodar.py`; see `testes/LEIA-ME.md`) |
+| `desenvolvimento/` | tools for developers (dictionaries, export CSS, the scripts that record the README GIFs) |
+| `empacotamento/` | Windows installer; experimental Linux and macOS scripts |
+| `docs/` | installation, machine requirements and one page for each part (`docs/pt-BR/` keeps the Portuguese versions) |
 
-Ficam **fora do Git** (veja `.gitignore`): `dados/` (tudo o que é do usuário), `modelos_ocr/`, `app/libs/` e `particular/`.
-Onde o programa procura cada coisa está em `app/caminhos.py`.
+Kept **out of Git** (see `.gitignore`): `dados/` (everything that belongs to the user), `modelos_ocr/`, `app/libs/` and `particular/`.
+Where the program looks for each thing is defined in `app/caminhos.py`.
 
-## Licença
+## License
 
 Copyright (C) 2026 Víctor Chaves Santos
 
 `SPDX-License-Identifier: AGPL-3.0-or-later`
 
-Software livre sob a **GNU Affero General Public License, versão 3 ou posterior** (`LICENSE`), com a
-[permissão adicional para o que o usuário gera](LICENSE-EXCEPTION.md). Sem nenhuma garantia.
+Free software under the **GNU Affero General Public License, version 3 or later** (`LICENSE`), with an
+[additional permission for what the user generates](LICENSE-EXCEPTION.md). No warranty of any kind.
 
-- **Documentos, figuras, programas e vídeos que você criar com o WTeX são seus**, inclusive para uso comercial (ver a permissão).
-- Quem distribuir o WTeX, modificado ou não, ou oferecer uma versão modificada pela rede, precisa oferecer o código-fonte sob a mesma licença.
-- A licença do código **não autoriza usar o nome ou o logotipo do WTeX para se passar pelo projeto original**.
-- Componentes, modelos, vozes e dados de terceiros têm **as próprias licenças** (`THIRD_PARTY.md`). Algumas vozes não permitem uso comercial.
+- **Documents, figures, programs and videos you create with WTeX are yours**, commercial use included (see the permission).
+- Anyone who distributes WTeX, modified or not, or offers a modified version over a network, must offer the source code under the same license.
+- The code license **does not allow using the WTeX name or logo to pass as the original project**.
+- Third-party components, models, voices and data have **their own licenses** (`THIRD_PARTY.md`). Some voices do not allow commercial use.
 
-## Segurança
+## Security
 
-O WTeX é um programa com um servidor local (só `127.0.0.1`) que aceita pedidos apenas da própria página. Ele executa
-LaTeX, Python (Gráfico e Animação) e Lean com os arquivos que você abrir: abra apenas arquivos de que você confia.
+WTeX runs a local server (`127.0.0.1` only) that accepts requests from its own page only. It runs LaTeX, Python (Graphics and
+Animation) and Lean on the files you open: open only files you trust.

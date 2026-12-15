@@ -16,13 +16,13 @@ Ao instalar o Python, marque **Add Python to PATH**.
 
 ## Windows, pelo instalador
 
-1. Rode o `WTeX-Setup-x.y.exe`. Ele instala só para o seu usuário, sem pedir administrador, e exige uma pasta vazia.
+1. Rode o `WTeX-Eco-Setup-x.y.exe`. Ele instala só para o seu usuário, sem pedir administrador, e exige uma pasta vazia.
 2. Escolha **Essencial** (só o editor), **Completa** ou **Personalizada**.
 3. O instalador procura o Python, o LaTeX e o ffmpeg e mostra o que achou. Sem Python, ele não continua.
 4. As bibliotecas marcadas são baixadas pelo `pip`; é preciso ter internet.
 
 O instalador não tem assinatura digital: o Windows deve avisar que o editor é desconhecido. A instalação num computador
-sem nada instalado antes **ainda não foi testada**. Como gerar o instalador: [empacotamento/windows](../empacotamento/windows/LEIA-ME.md).
+sem nada instalado antes **ainda não foi testada**. Como gerar o instalador: [empacotamento/windows](../../empacotamento/windows/LEIA-ME.md).
 
 ## Windows, pela pasta do projeto
 
@@ -33,8 +33,8 @@ sem nada instalado antes **ainda não foi testada**. Como gerar o instalador: [e
 
 Baixe os arquivos (ou clone o repositório) e, na pasta, rode `sh instalar.sh --dependencias` (mostra o comando do seu sistema para
 instalar Python, TeX Live e poppler, e pergunta antes de rodá-lo), depois `sh instalar.sh` e `sh iniciar.sh`.
-`sh instalar.sh --atalho` põe o WTeX no menu de aplicativos do Linux. Mais detalhes: [Linux](../empacotamento/linux/LEIA-ME.md) ·
-[macOS](../empacotamento/macos/LEIA-ME.md).
+`sh instalar.sh --atalho` põe o WTeX no menu de aplicativos do Linux. Mais detalhes: [Linux](../../empacotamento/linux/LEIA-ME.md) ·
+[macOS](../../empacotamento/macos/LEIA-ME.md).
 
 ## Recursos opcionais
 
@@ -52,7 +52,7 @@ Nada disto vem junto. Cada item é baixado de dentro do programa, **só quando v
 | Vozes | Animação > Gerenciar vozes e idiomas |
 
 Os recursos que dependem de bibliotecas Python estão em `requirements-opcionais.txt`; dá para instalar só as linhas desejadas.
-As licenças de cada componente estão em [THIRD_PARTY.md](../THIRD_PARTY.md); algumas vozes não permitem uso comercial.
+As licenças de cada componente estão em [THIRD_PARTY.md](../../THIRD_PARTY.md); algumas vozes não permitem uso comercial.
 
 ## Onde ficam os seus dados
 

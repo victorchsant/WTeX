@@ -92,7 +92,21 @@
     'Para compilar, este documento precisa de pacotes que ainda não estão instalados neste computador:': 'To compile, this document needs packages that are not installed on this computer yet:',
     'Instalar sozinho nas próximas vezes (sem perguntar)': 'Install automatically next time (do not ask)', 'Agora não': 'Not now', 'Instalar e compilar': 'Install and compile', 'Instalando pacotes…': 'Installing packages…',
     'O LaTeX não está instalado': 'LaTeX is not installed', 'Fechar': 'Close', 'Abrir a página de download do MiKTeX': 'Open the MiKTeX download page',
-    'Imagem copiada': 'Image copied', 'Nenhum modelo encontrado.': 'No template found.'
+    'Imagem copiada': 'Image copied', 'Nenhum modelo encontrado.': 'No template found.',
+    // áreas, barra de formatação e painel Ferramentas (acrescentado em 15/12/2026 para a documentação em inglês)
+    'Biblioteca': 'Library', 'Documento': 'Document', 'Gráfico': 'Graphics', 'Animação': 'Animation', 'Pastas': 'Folders',
+    '☰ Lista ▾': '☰ List ▾', '＋ Inserir ▾': '＋ Insert ▾', 'Formato ▾': 'Format ▾', 'Referências ▾': 'References ▾', '🛠 Ferramentas': '🛠 Tools',
+    '🔎 Revisar': '🔎 Review', '∑ Calcular': '∑ Calculate', '🧮 Álgebra': '🧮 Algebra', '✓ Conferir': '✓ Check', '📈 Gráfico': '📈 Graph', '📁 Projeto': '📁 Project',
+    '⇄ Converter': '⇄ Convert', '📚 Tabelas': '📚 Tables', '✎ Gramática': '✎ Grammar', '📎 Transferência': '📎 Transfer', '🌐 Tradução': '🌐 Translation', '🤖 IA': '🤖 AI',
+    '✓ Conferir contas': '✓ Check calculations', 'Bloco / seleção': 'Block / selection', 'Documento todo': 'Whole document', 'fórmulas no meio do texto': 'formulas inside the text',
+    'reais quaisquer': 'any real', 'Só erros': 'Errors only', 'Conferir de novo': 'Check again',
+    'Escolha “Bloco / seleção” ou “Documento todo” para conferir as contas.': 'Choose “Block / selection” or “Whole document” to check the calculations.',
+    'SymPy: álgebra, potências, frações, funções, somas e integrais simples': 'SymPy: algebra, powers, fractions, functions, sums and simple integrals',
+    'Operação': 'Operation', 'Variável': 'Variable', 'passo a passo': 'step by step', 'Calcular': 'Calculate',
+    'Sem título · ainda sem arquivo': 'Untitled · no file yet', '💾 Salvar': '💾 Save', '＋ Novo': '＋ New', '📂 Abrir': '📂 Open', 'Salvar automaticamente': 'Autosave',
+    '✏ Desenho': '✏ Drawing', 'ƒ Função': 'ƒ Function', '🧪 Simulação': '🧪 Simulation', '🐍 Python': '🐍 Python', '🧩 TikZ Editor': '🧩 TikZ Editor',
+    'Novo': 'New', 'Controle deslizante': 'Slider', 'passo': 'step', 'Função y = f(x)': 'Function y = f(x)', 'x de': 'x from', 'Curvas': 'Curves', 'Pontos': 'Points', 'Retas': 'Lines',
+    'Formas': 'Shapes', 'grade': 'grid', 'eixos iguais': 'equal axes', '⤓ Inserir TikZ': '⤓ Insert TikZ', 'Adicionar': 'Add', 'Localizar no Visual': 'Locate in Visual', 'Localizar no TeX': 'Locate in TeX', '⚙ Configurações do documento': '⚙ Document settings'
   };
   const REGRAS = [
     [/^PDF: (\d+) página(s?) · (última compilação|arquivo da pasta) em (.+)$/, (m) => `PDF: ${m[1]} page${m[2]} · ${m[3] === 'arquivo da pasta' ? 'file in the folder' : 'last compilation'} on ${m[4]}`],

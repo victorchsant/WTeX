@@ -1,15 +1,16 @@
-# Testes
+# Tests
 
 ```
-python testes\rodar.py                  tudo o que roda sem baixar nada
-python testes\rodar.py teste_ajuda.js   só um
+python testes\rodar.py                  everything that runs without downloading anything
+python testes\rodar.py teste_ajuda.js   just one
 ```
 
-`rodar.py` usa sempre pastas e portas de teste: nunca a pasta `dados` nem a biblioteca de quem desenvolve. Precisa do `node`
-e do Python com as bibliotecas do WTeX. Os testes de tradução copiam os modelos de `dados/traducao`; sem eles, são pulados.
+`rodar.py` always uses test folders and ports: never the `dados` folder or the library of whoever is developing. It needs `node`
+and the Python with WTeX's libraries. The translation tests copy the models from `dados/traducao`; without them, they are skipped.
 
-Ficam de fora: `wlean/` (precisa do Lean instalado), `browser_rolagem_desfazer.js` (roteiro para colar no navegador),
-`diagnosticos_e_desempenho/` (medições, com servidor próprio), `ocr_gabarito/` (medições de OCR, com os motores instalados)
-e `ajuda_imagens/gerar.py` (refaz as capturas e GIFs da Ajuda com dados inventados; rode quando a tela mudar).
+Left out: `wlean/` (needs Lean installed), `browser_rolagem_desfazer.js` (a script to paste into the browser),
+`diagnosticos_e_desempenho/` (measurements, with their own server), `ocr_gabarito/` (OCR measurements, with the engines installed)
+and `ajuda_imagens/gerar.py` (rebuilds the Help screenshots and GIFs with invented data; run it when the interface changes).
+The GIFs of the README are rebuilt by `desenvolvimento/readme_gifs/gerar.py`.
 
-**Ao testar na tela, abra sempre uma cópia de um documento:** o salvamento automático grava no arquivo aberto.
+**When testing on screen, always open a copy of a document:** autosave writes to the open file.

@@ -3,9 +3,9 @@
 Duas partes: **Apresentação** (vídeo a partir de slides Beamer, com voz) e **Editor de Vídeo** (linha do tempo com
 elementos de matemática).
 
-![O Editor de Vídeo.](../../app/web/ajuda/img/editor-de-video.png)
+![O Editor de Vídeo.](../../../app/web/ajuda/img/editor-de-video.png)
 
-![O mesmo instante nos dois motores.](../../app/web/ajuda/img/ver-quadro.png)
+![O mesmo instante nos dois motores.](../../../app/web/ajuda/img/ver-quadro.png)
 
 ## Dois motores de render
 

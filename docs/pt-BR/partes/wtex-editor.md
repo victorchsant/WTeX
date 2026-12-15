@@ -2,7 +2,7 @@
 
 Editor de LaTeX com modos Visual, Híbrido e TeX, PDF ao lado e ferramentas para matemática.
 
-![A área Documento.](../../app/web/ajuda/img/visao-geral.png)
+![A área Documento.](../../../app/web/ajuda/img/visao-geral.png)
 
 ## O que faz
 

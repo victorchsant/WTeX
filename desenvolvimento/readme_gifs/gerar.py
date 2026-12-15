@@ -1,0 +1,244 @@
+"""Records the GIFs of the README (docs/gifs) from the real program, in English, with invented content.
+
+    python desenvolvimento/readme_gifs/gerar.py                 all GIFs
+    python desenvolvimento/readme_gifs/gerar.py modos calcular  only some (modos pdf conferir calcular grafico editor biblioteca wgeometry lrender)
+    python desenvolvimento/readme_gifs/gerar.py --saida PASTA   write somewhere else (to look at them before replacing docs/gifs)
+
+Needs playwright (with Edge or Chromium), Pillow, the WTeX libraries and a LaTeX distribution. Close any WTeX/TexAnalyst test
+running on ports 8855/8856 first.  The scenes follow the product video: light theme, Visual mode first, statements coloured,
+the TeX tab with coloured environments, and a slow zoom into the part that matters."""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import comum as C  # noqa: E402
+from gravador import Gravador  # noqa: E402
+
+sys.stdout.reconfigure(encoding='utf-8')
+ARGS = sys.argv[1:]
+SAI = C.SAIDA
+if '--saida' in ARGS:
+    i = ARGS.index('--saida')
+    SAI = Path(ARGS[i + 1])
+    del ARGS[i:i + 2]
+SAI.mkdir(parents=True, exist_ok=True)
+CENAS = ARGS or ['modos', 'pdf', 'conferir', 'calcular', 'grafico', 'editor', 'biblioteca', 'wgeometry', 'lrender']
+
+ARTIGO = r'''\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\title{Cauchy sequences: a short sample}\author{Sample}\date{}
+\begin{document}\maketitle
+\begin{definition}[Convergence] A sequence $(x_n)$ converges to $L$ if the terms get close to $L$.\end{definition}
+\begin{definition}[Cauchy] A sequence is Cauchy if its terms get close to each other.\end{definition}
+\begin{lemma}[Boundedness] By Definition 2, every Cauchy sequence is bounded.\end{lemma}
+\begin{proposition}[Subsequence] By Lemma 3, a Cauchy sequence has a convergent subsequence.\end{proposition}
+\begin{theorem}[Completeness] By Proposition 4 and Definition 1, every Cauchy sequence of real numbers converges.\end{theorem}
+\begin{corollary}[Series] By Theorem 5, an absolutely convergent series converges.\end{corollary}
+\end{document}
+'''
+
+
+def salva(g, nome, cores=96):
+    g.salva(SAI / (nome + '.gif'), cores=cores)
+
+
+def compila(pg, g=None, limite=60):
+    for _ in range(limite):
+        if g:
+            g.espera(700, 1)
+        else:
+            pg.wait_for_timeout(700)
+        if not pg.evaluate("document.querySelector('#bt-compilar').disabled"):
+            break
+    pg.wait_for_timeout(2500)
+
+
+def api_ta(rota, dados=None, metodo=None):
+    base = 'http://127.0.0.1:%d/' % C.PORTA_TA
+    h = {'Origin': base.rstrip('/'), 'Sec-Fetch-Site': 'same-origin', 'Content-Type': 'application/json'}
+    r = urllib.request.urlopen(urllib.request.Request(base + 'api/' + rota, headers=h, method=metodo, data=json.dumps(dados).encode() if dados is not None else None), timeout=300)
+    return json.loads(r.read())
+
+
+def semeia_biblioteca():
+    """an invented article in the Library (compiled here), analysed by TexAnalyst"""
+    pasta = C.TRABALHO / 'artigos'
+    pasta.mkdir(exist_ok=True)
+    (pasta / 'sample.tex').write_text(ARTIGO, encoding='utf-8')
+    subprocess.run(['pdflatex', '-interaction=nonstopmode', '--disable-installer', 'sample.tex'], cwd=pasta, capture_output=True, timeout=180)
+    pdfs = C.TRABALHO / 'biblioteca'
+    pdfs.mkdir(exist_ok=True)
+    shutil.copy(pasta / 'sample.pdf', pdfs / 'Cauchy sequences - sample.pdf')
+    api_ta('adicionar-pasta', {'pasta': str(pdfs)})
+    api_ta('analisar-todos', {})
+    t0 = time.time()
+    while time.time() - t0 < 90:
+        ps = api_ta('papers')
+        if ps and ps[0].get('n_enunciados'):
+            break
+        time.sleep(1)
+    api_ta('papers/%d/relacoes-auto' % ps[0]['id'], {})
+
+
+with C.servidor() as b:
+    doc = C.doc_demo()
+    docerr = C.doc_demo('demo_erro.tex', erro=True)
+
+    if 'modos' in CENAS:
+        pg = C.abre(b, doc)
+        C.visual(pg)
+        pg.evaluate("document.activeElement && document.activeElement.blur()")
+        g = Gravador(pg)
+        g.legenda('Visual mode: edit text and formulas directly, no code'); g.espera(1500, 1)
+        g.clicar('#bt-modo'); g.zoom('.modo-menu', 2.3); g.espera(1100, 1)
+        g.legenda('Hybrid: plain text; formulas open a window with the code')
+        g.clicar('.modo-menu [data-m="hibrido"]', apos=1200); g.zoom(None); g.espera(1400, 1)
+        g.clicar('#bt-modo'); g.zoom('.modo-menu', 2.3); g.legenda('TeX: edit the LaTeX code directly')
+        g.clicar('.modo-menu [data-m="codigo"]', apos=1200); g.zoom(None); g.espera(1500, 1)
+        g.clicar('#bt-modo'); g.legenda('All three modes edit the same document')
+        g.clicar('.modo-menu [data-m="visual"]', apos=1200); g.espera(1200, 1)
+        salva(g, 'modos'); print('modos', pg.erros)
+        pg.context.close()
+
+    if 'pdf' in CENAS:
+        pg = C.abre(b, doc)
+        C.visual(pg)
+        g = Gravador(pg)
+        g.legenda('Compile and the PDF appears beside the text'); g.espera(900, 1)
+        g.clicar('#bt-compilar', apos=300)
+        compila(pg, g)
+        g.espera(1200, 1)
+        q = pg.evaluate(C.PDFJS, ['sum', 'By'])
+        g.legenda('Right-click the PDF: Locate in Visual'); g.espera(600, 1)
+        g.clicar((q['x'], q['y']), direito=True, apos=900)
+        g.zoom((q['x'] + 40, q['y'] + 20), 2.4); g.espera(900, 1)
+        print('item', pg.get_by_text('Locate in Visual', exact=True).count(), pg.get_by_text('Localizar no Visual', exact=True).count())
+        alvo = 'text="Locate in Visual"' if pg.get_by_text('Locate in Visual', exact=True).count() else 'text="Localizar no Visual"'
+        g.clicar(alvo, apos=300); g.zoom(None); g.espera(1200, 1)
+        g.legenda('The Visual scrolls to the matching passage'); g.espera(2400, 4)
+        salva(g, 'pdf_localizar'); print('pdf', pg.erros)
+        pg.context.close()
+
+    if 'conferir' in CENAS or 'calcular' in CENAS:
+        pg = C.abre(b, docerr)
+        C.visual(pg)
+        g = Gravador(pg)
+        if 'conferir' in CENAS:
+            g.legenda('Tools: one panel with everything you use while writing'); g.espera(900, 1)
+            g.clicar('button:has-text("Tools")', apos=900); g.espera(1400, 1)
+            g.legenda('Check calculations: SymPy verifies the equalities in the document')
+            g.clicar('.ferr-pop [data-aba="conferir"]', apos=900)
+            g.clicar('.ferr-pop button:has-text("Whole document")', apos=300)
+            for _ in range(20):
+                g.espera(700, 1)
+                if pg.locator('.ferr-pop .cf-erro, .ferr-pop .erro').count():
+                    break
+            g.legenda('It found the wrong step: (x+1)² is not x²+x+1'); g.zoom((750, 545), 2.3); g.espera(2600, 2); g.zoom(None)
+            salva(g, 'conferir_contas')
+        if 'calcular' in CENAS:
+            g.quadros = []
+            g.clicar('.ferr-pop [data-aba="calcular"]', apos=800)
+            g.legenda('Calculate: simplify, differentiate, integrate… and see the steps'); g.espera(900, 1)
+            pg.evaluate("document.querySelector('.ferr-pop').style.height='640px'")
+            g.digitar('#fc-f', r'\frac{x^2-1}{x-1}')
+            g.clicar('#fc-go', apos=1500); g.zoom((750, 450), 1.9); g.espera(2400, 2); g.zoom(None)
+            salva(g, 'calcular')
+        print('ferr', pg.erros)
+        pg.context.close()
+
+    if 'grafico' in CENAS:
+        pg = C.abre(b, doc)
+        g = Gravador(pg)
+        pg.locator('button', has_text='Graphics').first.click(); pg.wait_for_timeout(2500)
+        C.esconde_arvore(pg)
+        g.legenda('Function with a parameter: f(x) = sin(a·x)'); g.espera(1000, 1)
+        g.clicar('button:visible:has-text("Function")', apos=900)
+        g.legenda('The slider animates the graph'); g.zoom((170, 190), 2.4)
+        g.clicar('button:visible:has-text("▶")', apos=100); g.zoom((600, 330), 1.6)
+        for _ in range(14):
+            pg.wait_for_timeout(260); g.foto(200)
+        g.zoom(None)
+        salva(g, 'grafico_funcao', cores=64); print('grafico', pg.erros)
+        pg.context.close()
+
+    if 'editor' in CENAS:
+        pg = C.abre(b, doc)
+        g = Gravador(pg)
+        C.visual(pg)
+        g.legenda('WTeX Editor: write in Visual, Hybrid or TeX'); g.espera(1200, 1)
+        g.clicar(pg.get_by_text('Development'), apos=900); g.espera(800, 1)
+        g.legenda('The outline takes you to any section')
+        g.clicar('#bt-compilar', apos=300)
+        compila(pg, g)
+        g.legenda('The PDF beside the editor'); g.zoom((1260, 400), 1.8); g.espera(1400, 1); g.zoom(None)
+        g.clicar(pg.locator('.aba', has_text='TeX').first, apos=900)
+        g.legenda('The LaTeX code, in sync with the Visual'); g.espera(1600, 1)
+        g.clicar(pg.locator('.aba', has_text='Visual').first, apos=700)
+        salva(g, 'capa_editor'); print('editor', pg.erros)
+        pg.context.close()
+
+    if 'biblioteca' in CENAS:
+        pg = C.abre(b, doc)
+        pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(9000)
+        semeia_biblioteca()
+        pg.context.close()
+        pg = C.abre(b, doc)
+        g = Gravador(pg)
+        g.legenda('TexAnalyst: a library of articles, statements and diagrams'); g.espera(800, 1)
+        g.clicar(pg.locator('button', has_text='Library').first, apos=300)
+        pg.wait_for_timeout(5000); g.espera(500, 1)
+        f = [x for x in pg.frames if str(C.PORTA_TA) in x.url][0]
+        g.zoom((750, 130), 1.9); g.legenda('Articles are analysed: theorems, lemmas and definitions are found for you'); g.espera(1800, 1); g.zoom(None)
+        g.clicar(f.locator('button, a, [role=tab]', has_text='Enunciados').first, apos=900)
+        g.legenda('Every statement, filtered by type and by article'); g.zoom((700, 250), 1.7); g.espera(1500, 1)
+        g.zoom(None)
+        g.clicar(f.locator('a', has_text='Abrir no artigo').first, apos=1500); g.legenda('And each one opens in its source PDF'); g.espera(1800, 1)
+        salva(g, 'capa_biblioteca'); print('biblioteca', pg.erros)
+        pg.context.close()
+
+    if 'wgeometry' in CENAS:
+        pg = C.abre(b, doc)
+        g = Gravador(pg)
+        g.clicar(pg.locator('button', has_text='Graphics').first, apos=1500); C.esconde_arvore(pg)
+        g.legenda('Wgeometry: 2D and 3D drawing, functions and simulations'); g.espera(900, 1)
+        g.clicar(pg.locator('button:visible', has_text=re.compile(r'^\W*3D$')).first, apos=2200); g.espera(700, 1)
+        g.legenda('Rotate the 3D scene with the mouse'); g.arrastar((260, 300), (460, 250)); g.arrastar((460, 250), (330, 380))
+        g.clicar(pg.locator('button:visible', has_text='Simulation').first, apos=2000)
+        g.clicar(pg.locator('button:visible', has_text=re.compile(r'^\W*Cena 2D$')).first, apos=1200)
+        pg.get_by_text('MONTAGENS PRONTAS', exact=False).first.click(); pg.wait_for_timeout(700)
+        g.legenda('Physics simulations from ready-made set-ups'); g.espera(800, 1)
+        g.clicar(pg.locator('button:visible', has_text='Pêndulo duplo').first, apos=700)
+        g.clicar((700, 330), apos=1500)
+        g.clicar(pg.locator('button:visible', has_text='Executar').first, apos=800); g.zoom((1250, 310), 2.0)
+        for _ in range(14):
+            pg.wait_for_timeout(240); g.foto(220)
+        g.zoom(None)
+        salva(g, 'capa_wgeometry'); print('wgeometry', pg.erros)
+        pg.context.close()
+
+    if 'lrender' in CENAS:
+        pg = C.abre(b, doc)
+        g = Gravador(pg)
+        g.clicar(pg.locator('button', has_text='Animation').first, apos=1500); C.esconde_arvore(pg)
+        g.legenda('LRender: presentations and mathematics videos'); g.espera(900, 1)
+        g.clicar(pg.locator('button:visible', has_text='Editor de Vídeo').first, apos=2500)
+        g.legenda('Formulas, animated graphs and narration on a timeline'); g.espera(1000, 1)
+        fl = [x for x in pg.frames if '/lr/' in x.url][0]
+        g.clicar(fl.get_by_text('Traçar uma função', exact=False), apos=1500); g.espera(900, 1)
+        g.zoom((560, 430), 1.8); g.clicar(fl.locator('button:has-text("▶")').first, apos=300)
+        for _ in range(12):
+            pg.wait_for_timeout(260); g.foto(220)
+        g.zoom(None)
+        salva(g, 'capa_lrender'); print('lrender', pg.erros)
+        pg.context.close()
