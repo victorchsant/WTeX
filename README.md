@@ -3,6 +3,10 @@
 A LaTeX editor and a set of tools for mathematics and the exact sciences, running on your own computer.
 **English** · [Português](README.pt-BR.md)
 
+### [⬇ Download for Windows](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)
+
+`WTeX-Eco-Setup.exe`, about 5.6 MB · [all downloads](https://github.com/victorchsant/WTeX/releases) · first run: Windows may warn about an unknown publisher (the installer is not signed yet): choose **More info > Run anyway**.
+
 | Part | Area | What it does |
 |---|---|---|
 | **WTeX Editor** | Document | Visual, Hybrid and TeX modes, PDF, calculation tools, checking, grammar, translation, AI and Lean |
@@ -115,7 +119,7 @@ WTeX does not bundle most of these: they are installed by the installer or downl
 
 ## Installation (Windows)
 
-**With the installer** (`WTeX-Eco-Setup-x.y.exe`): install [Python](https://www.python.org/downloads/)
+**With the installer** ([`WTeX-Eco-Setup.exe`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)): install [Python](https://www.python.org/downloads/)
 (3.12 recommended) and a LaTeX distribution first. The installer looks for both, lets you choose the folder and the optional
 features and, if you want, associates the file types. Then open WTeX from the Start menu or the desktop shortcut.
 How the installer is built: `empacotamento/windows/LEIA-ME.md`.

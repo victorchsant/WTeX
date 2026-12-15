@@ -2,6 +2,10 @@
 
 [English](README.md) · **Português**
 
+### [⬇ Baixar para Windows](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)
+
+`WTeX-Eco-Setup.exe`, cerca de 5,6 MB · [todos os downloads](https://github.com/victorchsant/WTeX/releases) · na primeira execução o Windows pode avisar que o editor é desconhecido (o instalador ainda não é assinado): escolha **Mais informações > Executar assim mesmo**.
+
 Editor de LaTeX e ferramentas para matemática e ciências exatas, rodando no seu computador.
 
 | Parte | Área | O que faz |
@@ -114,7 +118,7 @@ O WTeX não inclui a maior parte destes: eles são instalados pelo instalador ou
 
 ## Instalação (Windows)
 
-**Pelo instalador** (`WTeX-Eco-Setup-x.y.exe`): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
+**Pelo instalador** ([`WTeX-Eco-Setup.exe`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
 dois, deixa escolher a pasta e os recursos e, se você quiser, associa os arquivos. Depois, abra o WTeX pelo menu Iniciar ou pelo atalho da área de trabalho. Como gerá-lo: `empacotamento/windows/LEIA-ME.md`.
 
 **Pela pasta do projeto** (para quem baixa o código):
