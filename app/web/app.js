@@ -2612,6 +2612,9 @@ Escreva aqui. Clique no texto para editar.
     const seg = (k, v, r) => `<button class="btn sm ${opc[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${r}</button>`;
     const kb = id => { const r = window.TexAtalhos && window.TexAtalhos.rotulo(id); return r ? `<kbd>${r}</kbd>` : ''; };          // tecla atual (configurável)
     m.innerHTML = `
+      <button class="mi" data-a="config" title="Aparência, documento, painéis, idiomas e corretor">⚙ Configurações…</button>
+      <button class="mi" data-a="atalhos">Atalhos de teclado… ${kb('atalhos')}</button>
+      <hr>
       <button class="mi" data-a="novo">Novo documento… ${kb('novo')}</button>
       <button class="mi" data-a="modelosInst">Modelos de instituições (teses)…</button>
       <button class="mi" data-a="abrir">Abrir… ${kb('abrir')}</button>
@@ -2629,8 +2632,6 @@ Escreva aqui. Clique no texto para editar.
       <button class="mi" data-a="compilar">Compilar ${kb('compilar')}</button>
       <div class="so-sem-modo"><hr><div class="mt">Modo de edição</div><div class="seg">${[['codigo', 'TeX'], ['visual', 'Visual'], ['hibrido', 'Híbrido']].map(([v, r]) => `<button class="btn sm ${opc.modo === v ? 'on' : ''}" data-modom="${v}">${r}</button>`).join('')}</div></div>
       <button class="mi so-sem-tema" data-a="tema" title="Claro, escuro, automático ou personalizado, um a cada clique">◐ Mudar o tema</button>
-      <hr><button class="mi" data-a="config" title="Aparência, documento, painéis, idiomas e corretor">⚙ Configurações…</button>
-      <button class="mi" data-a="atalhos">Atalhos de teclado… ${kb('atalhos')}</button>
       <hr><button class="mi" data-a="ajuda">❓ Ajuda ${kb('ajuda')}</button>
       <button class="mi" data-a="sobre">ⓘ Sobre o WTeX</button>`;
     if (cfgEl && !cfgEl.hidden) desenhaConfig();

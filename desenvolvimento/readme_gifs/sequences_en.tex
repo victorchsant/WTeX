@@ -1,0 +1,103 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title{An Introduction to Cauchy Sequences}
+\author{Example Author}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Sequences and limits}\label{sec:seq}
+
+Let $(x_n)_{n\in\N}$ be a sequence of real numbers. We say that $(x_n)$ \emph{converges} to $L\in\R$ when the terms get arbitrarily close to $L$. The precise notion is the following.
+
+\begin{definition}[Convergence]\label{def:conv}
+A sequence $(x_n)$ \emph{converges} to $L$ if, for every $\varepsilon>0$, there is $n_0\in\N$ such that
+\[
+n\ge n_0 \implies |x_n-L|<\varepsilon .
+\]
+We write $\lim_{n\to\infty}x_n=L$.
+\end{definition}
+
+\begin{example}
+The sequence $x_n=\frac{1}{n}$ converges to $0$: given $\varepsilon>0$, it is enough to take $n_0>1/\varepsilon$.
+\end{example}
+
+\begin{theorem}[Uniqueness of the limit]\label{thm:unique}
+If $(x_n)$ converges to $L$ and to $M$, then $L=M$.
+\end{theorem}
+\begin{proof}
+Let $\varepsilon>0$. By Definition~\ref{def:conv} there are $n_1,n_2$ such that $|x_n-L|<\varepsilon/2$ for $n\ge n_1$ and $|x_n-M|<\varepsilon/2$ for $n\ge n_2$. For $n\ge\max\{n_1,n_2\}$,
+\begin{equation}\label{eq:tri}
+|L-M|\le |L-x_n|+|x_n-M|<\varepsilon .
+\end{equation}
+Since $\varepsilon$ is arbitrary, $|L-M|=0$.
+\end{proof}
+
+\begin{remark}
+Inequality \eqref{eq:tri} is the \emph{triangle inequality}, which we will use many times. A quick sanity check: $(x+1)^2 = x^2+2x+1$.
+\end{remark}
+
+\section{Cauchy sequences}
+
+\begin{definition}
+A sequence $(x_n)$ is \emph{Cauchy} if, for every $\varepsilon>0$, there is $n_0$ such that $m,n\ge n_0$ implies $|x_m-x_n|<\varepsilon$.
+\end{definition}
+
+\begin{lemma}\label{lem:bounded}
+Every Cauchy sequence is bounded.
+\end{lemma}
+\begin{proof}
+Take $\varepsilon=1$ and the corresponding $n_0$. Then $|x_n|\le |x_{n_0}|+1$ for $n\ge n_0$, and
+\[
+|x_n|\le \max\{|x_1|,\dots,|x_{n_0}|\}+1\quad\text{for all } n .
+\]
+\end{proof}
+
+\begin{theorem}[Completeness of $\R$]\label{thm:complete}
+Every Cauchy sequence in $\R$ converges.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:bounded}, $(x_n)$ is bounded; by the Bolzano--Weierstrass theorem it has a subsequence $x_{n_k}\to L$. Given $\varepsilon>0$, choose $n_0$ with $|x_m-x_n|<\varepsilon/2$ for $m,n\ge n_0$ and $k$ with $n_k\ge n_0$ and $|x_{n_k}-L|<\varepsilon/2$. Then, for $n\ge n_0$,
+\begin{align}
+|x_n-L| &\le |x_n-x_{n_k}|+|x_{n_k}-L| \label{eq:a}\\
+        &<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon .
+\end{align}
+Hence $x_n\to L$.
+\end{proof}
+
+\begin{corollary}
+The space $\R^d$ with the norm $\norm{x}=\bigl(\sum_i x_i^2\bigr)^{1/2}$ is complete.
+\end{corollary}
+
+\subsection{Classical examples}
+
+Some limits that appear often:
+
+\begin{itemize}
+  \item $\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^n=e$;
+  \item $\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$;
+  \item the harmonic series $\sum 1/n$ \textbf{diverges}, although $1/n\to0$.
+\end{itemize}
+
+Results of Section~\ref{sec:seq} and equation \eqref{eq:a} show how the ideas fit together.
+
+\end{document}

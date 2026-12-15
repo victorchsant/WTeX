@@ -106,9 +106,21 @@
     'Sem título · ainda sem arquivo': 'Untitled · no file yet', '💾 Salvar': '💾 Save', '＋ Novo': '＋ New', '📂 Abrir': '📂 Open', 'Salvar automaticamente': 'Autosave',
     '✏ Desenho': '✏ Drawing', 'ƒ Função': 'ƒ Function', '🧪 Simulação': '🧪 Simulation', '🐍 Python': '🐍 Python', '🧩 TikZ Editor': '🧩 TikZ Editor',
     'Novo': 'New', 'Controle deslizante': 'Slider', 'passo': 'step', 'Função y = f(x)': 'Function y = f(x)', 'x de': 'x from', 'Curvas': 'Curves', 'Pontos': 'Points', 'Retas': 'Lines',
-    'Formas': 'Shapes', 'grade': 'grid', 'eixos iguais': 'equal axes', '⤓ Inserir TikZ': '⤓ Insert TikZ', 'Adicionar': 'Add', 'Localizar no Visual': 'Locate in Visual', 'Localizar no TeX': 'Locate in TeX', '⚙ Configurações do documento': '⚙ Document settings'
+    'Formas': 'Shapes', 'grade': 'grid', 'eixos iguais': 'equal axes', '⤓ Inserir TikZ': '⤓ Insert TikZ', 'Adicionar': 'Add', 'Localizar no Visual': 'Locate in Visual', 'Localizar no TeX': 'Locate in TeX', 'Sobre o WTeX': 'About WTeX', 'ⓘ Sobre o WTeX': 'ⓘ About WTeX', 'Sobre': 'About', 'Licença': 'License', 'Terceiros': 'Third parties', 'Este computador': 'This computer', 'Atualização': 'Updates',
+    'Repositório': 'Repository', 'Autoria': 'Author', 'Contato': 'Contact', 'Copiar': 'Copy', 'Abrir a ajuda': 'Open Help', 'Buscar atualização': 'Check for updates',
+    'será divulgado aqui quando o projeto for publicado': 'will be shown here when the project is published',
+    'Editor de LaTeX com modos Visual, Híbrido e TeX, gráficos 2D/3D, animações, ferramentas de cálculo e biblioteca de artigos (TexAnalyst), tudo rodando localmente.': 'LaTeX editor with Visual, Hybrid and TeX modes, 2D/3D graphics, animations, calculation tools and an article library (TexAnalyst), all running locally.',
+    'AGPL-3.0-or-later (versão 3 ou posterior), com permissão adicional para o que o usuário gera': 'AGPL-3.0-or-later (version 3 or later), with an additional permission for what the user generates',
+    'Tradução: modelos OPUS-MT empacotados pelo Argos Translate (CC-BY 4.0); CTranslate2 (MIT); SentencePiece (Apache-2.0)': 'Translation: OPUS-MT models packaged by Argos Translate (CC-BY 4.0); CTranslate2 (MIT); SentencePiece (Apache-2.0)',
+    'Gramática: LanguageTool (LGPL-2.1), Harper (Apache-2.0)': 'Grammar: LanguageTool (LGPL-2.1), Harper (Apache-2.0)',
+    'Verificação formal: Lean e Mathlib (Apache-2.0)': 'Formal verification: Lean and Mathlib (Apache-2.0)',
+    'Vozes: Kokoro (Apache-2.0; instala phonemizer e eSpeak NG, GPL-3.0) e Piper (GPL-3.0; cada voz tem a própria licença)': 'Voices: Kokoro (Apache-2.0; installs phonemizer and eSpeak NG, GPL-3.0) and Piper (GPL-3.0; each voice has its own license)',
+    'TikZ Editor de Dominik Peters (MIT)': 'TikZ Editor by Dominik Peters (MIT)', 'Lista completa: THIRD_PARTY.md': 'Full list: THIRD_PARTY.md', 'Desenvolvido com o Claude Code - Anthropic': 'Developed with Claude Code - Anthropic', 'Resumo': 'Summary',
+    'Buscar atualização': 'Check for updates', 'Lendo…': 'Reading…', '⚙ Configurações do documento': '⚙ Document settings'
   };
   const REGRAS = [
+    [/^Versão (.+?)(?: \(em desenvolvimento\))?$/, m => `Version ${m[1]}${/em desenvolvimento/.test(m[0]) ? ' (in development)' : ''}`],
+    [/^(Copyright \(C\) \d{4} .+?)\. Software livre, sem nenhuma garantia\. O que você cria com o WTeX é seu\.$/, m => `${m[1]}. Free software, with no warranty. What you create with WTeX is yours.`],
     [/^PDF: (\d+) página(s?) · (última compilação|arquivo da pasta) em (.+)$/, (m) => `PDF: ${m[1]} page${m[2]} · ${m[3] === 'arquivo da pasta' ? 'file in the folder' : 'last compilation'} on ${m[4]}`],
     [/^(\d+) linhas?$/, m => `${m[1]} line${m[1] === '1' ? '' : 's'}`],
     [/^(.*) \((\d+) palavras suas\)\.$/, (m, t) => `${t(m[1])} (${m[2]} of your words).`],

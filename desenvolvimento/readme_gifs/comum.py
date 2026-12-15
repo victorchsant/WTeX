@@ -24,61 +24,7 @@ PORTA, PORTA_TA = 8855, 8856
 # o TexAnalyst precisa do Python que tem as bibliotecas dele; WTEX_PY troca
 PY = os.environ.get('WTEX_PY') or next(iter(glob.glob(str(RAIZ.parent / 'Leitor de Enunciados' / 'ambiente' / 'Scripts' / 'python.exe'))), sys.executable)
 
-TEX = r'''\documentclass{article}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amsthm}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{definition}{Definition}
-\begin{document}
-\title{A short note on integrals and sums}
-\author{Example Author}
-\maketitle
-\section{Introduction}\label{sec:intro}
-In this note we compute a simple integral and use equation \eqref{eq:one} several times.
-
-\begin{equation}\label{eq:one}
-  \int_0^1 x^2\,dx = \frac{1}{3}
-\end{equation}
-
-\begin{definition}[Partial sum]
-For a sequence $(a_k)$ the \emph{partial sum} is $S_n = \sum_{k=1}^{n} a_k$.
-\end{definition}
-
-\section{Development}
-Paragraph 1: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 2: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 3: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 4: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 5: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 6: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 7: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 8: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 9: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 10: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 11: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-Paragraph 12: a few lines of running text, only to make the document longer so that the PDF has more than one page, repeating simple ideas about sums and integrals.
-
-\begin{lemma}\label{lem:gauss}
-For every $n\ge 1$ we have $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$.
-\end{lemma}
-
-\begin{theorem}\label{th:main}
-By Lemma \ref{lem:gauss}, the sum up to $4$ equals $10$. Also $(x+1)^2 = x^2+2x+1$.
-\end{theorem}
-\end{document}
-'''
+TEX = (Path(__file__).resolve().parent / 'sequences_en.tex').read_text(encoding='utf-8')          # the ready-made "Cauchy sequences" example, in English
 PDFJS = """async ([contem, depois]) => { const f = window.WTeX.pdfFonte(); const j = await (await fetch('/api/pdf/palavras?' + f.q + '&v=' + f.v)).json();
   for (let i = 0; i < j.paginas.length; i++) { const p = j.paginas[i]; const a = depois ? p.p.findIndex(w => w[4].includes(depois)) : 0; if (a < 0) continue; const k = p.p.findIndex((w, x) => x >= a && w[4].includes(contem)); if (k < 0) continue;
     const wrap = document.querySelector('#pdfwrap'), pg = document.querySelector('#pdf-paginas').children[i], w = p.p[k]; wrap.scrollTop += pg.getBoundingClientRect().top - wrap.getBoundingClientRect().top - 120;
@@ -86,7 +32,7 @@ PDFJS = """async ([contem, depois]) => { const f = window.WTeX.pdfFonte(); const
     return { x: r.left + (w[0] + w[2]) / 2 / p.w * r.width, y: r.top + (w[1] + w[3]) / 2 / p.h * r.height, palavra: w[4] }; } return null; }"""
 
 
-def doc_demo(nome='demo.tex', erro=False):
+def doc_demo(nome='sequences.tex', erro=False):
     TRABALHO.mkdir(parents=True, exist_ok=True)
     f = TRABALHO / nome
     f.write_text(TEX.replace('(x+1)^2 = x^2+2x+1', '(x+1)^2 = x^2+x+1') if erro else TEX, encoding='utf-8')

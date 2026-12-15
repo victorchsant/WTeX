@@ -93,22 +93,43 @@ def semeia_biblioteca():
 
 with C.servidor() as b:
     doc = C.doc_demo()
-    docerr = C.doc_demo('demo_erro.tex', erro=True)
+    docerr = C.doc_demo('sequences_error.tex', erro=True)
 
     if 'modos' in CENAS:
         pg = C.abre(b, doc)
         C.visual(pg)
-        pg.evaluate("document.activeElement && document.activeElement.blur()")
+        papel = pg.locator('#papel')
+
+        def role(loc, y):
+            bb = loc.bounding_box(); pg.mouse.move(700, 500); pg.mouse.wheel(0, bb['y'] - y); pg.wait_for_timeout(900)
+
+        par = papel.get_by_text('The precise notion', exact=False).first
+        role(par, 360)
         g = Gravador(pg)
-        g.legenda('Visual mode: edit text and formulas directly, no code'); g.espera(1500, 1)
-        g.clicar('#bt-modo'); g.zoom('.modo-menu', 2.3); g.espera(1100, 1)
-        g.legenda('Hybrid: plain text; formulas open a window with the code')
-        g.clicar('.modo-menu [data-m="hibrido"]', apos=1200); g.zoom(None); g.espera(1400, 1)
-        g.clicar('#bt-modo'); g.zoom('.modo-menu', 2.3); g.legenda('TeX: edit the LaTeX code directly')
-        g.clicar('.modo-menu [data-m="codigo"]', apos=1200); g.zoom(None); g.espera(1500, 1)
-        g.clicar('#bt-modo'); g.legenda('All three modes edit the same document')
-        g.clicar('.modo-menu [data-m="visual"]', apos=1200); g.espera(1200, 1)
-        salva(g, 'modos'); print('modos', pg.erros)
+        g.legenda('Visual mode: click anywhere and type, no code'); g.espera(1500, 1)
+        g.clicar(par, apos=500)
+        pg.evaluate("(() => { const a = document.activeElement, r = document.createRange(), s = getSelection(); r.selectNodeContents(a); r.collapse(false); s.removeAllRanges(); s.addRange(r) })()")
+        pg.wait_for_timeout(400); g.foto(300)
+        texto = ' Next come the main results.'
+        for k in range(0, len(texto), 3):
+            pg.keyboard.type(texto[k:k + 3]); g.foto(90)
+        g.espera(1200, 1)
+        g.clicar('#bt-modo'); g.zoom('.modo-menu', 2.3); g.legenda('Hybrid mode: plain text; a formula opens its code'); g.espera(900, 1)
+        g.clicar('.modo-menu [data-m="hibrido"]', apos=1300); g.zoom(None)
+        eq = papel.locator('.katex-display').first
+        role(eq, 330); g.espera(900, 1)
+        g.clicar(eq, apos=1500); g.legenda('Edit the LaTeX with a live preview'); g.espera(900, 1)
+        ta = pg.locator('.pop textarea.cw-ta')
+        passos = ['n', r'n\ge n_0', r'n\ge n_0 \implies ', r'n\ge n_0 \implies |x_n-L|', r'n\ge n_0 \implies |x_n-L|<', r'n\ge n_0 \implies |x_n-L|<\varepsilon .']
+        for v in passos:
+            ta.fill('\\[\n\t' + v + '\n\\]'); pg.wait_for_timeout(350); g.foto(380)
+        g.espera(900, 1)
+        g.clicar(pg.locator('.pop button:has-text("Apply"), .pop button:has-text("Aplicar")'), apos=1300)
+        g.clicar(pg.locator('.aba', has_text='TeX').first, apos=1500)
+        g.legenda('TeX: the same document as code, environments in colour')
+        pg.evaluate("document.querySelectorAll('*').forEach(e => { if (e.scrollTop > 0 && e.getBoundingClientRect().x > 250 && e.getBoundingClientRect().x < 1000) e.scrollTop = 0 })")
+        g.espera(1800, 2); g.zoom((760, 400), 1.5); g.espera(1800, 2); g.zoom(None)
+        salva(g, 'modos', cores=64); print('modos', pg.erros)
         pg.context.close()
 
     if 'pdf' in CENAS:
@@ -119,7 +140,7 @@ with C.servidor() as b:
         g.clicar('#bt-compilar', apos=300)
         compila(pg, g)
         g.espera(1200, 1)
-        q = pg.evaluate(C.PDFJS, ['sum', 'By'])
+        q = pg.evaluate(C.PDFJS, ['triangle', ''])
         g.legenda('Right-click the PDF: Locate in Visual'); g.espera(600, 1)
         g.clicar((q['x'], q['y']), direito=True, apos=900)
         g.zoom((q['x'] + 40, q['y'] + 20), 2.4); g.espera(900, 1)
@@ -135,16 +156,20 @@ with C.servidor() as b:
         C.visual(pg)
         g = Gravador(pg)
         if 'conferir' in CENAS:
-            g.legenda('Tools: one panel with everything you use while writing'); g.espera(900, 1)
-            g.clicar('button:has-text("Tools")', apos=900); g.espera(1400, 1)
-            g.legenda('Check calculations: SymPy verifies the equalities in the document')
+            rem = pg.locator('#papel').get_by_text('A quick sanity check', exact=False).first
+            bb = rem.bounding_box(); pg.mouse.move(700, 500); pg.mouse.wheel(0, bb['y'] - 560); pg.wait_for_timeout(900)
+            rem.click(); pg.wait_for_timeout(500)
+            g.legenda('Click a block, open Tools: one panel with everything you use'); g.espera(900, 1)
+            g.clicar('button:has-text("Tools")', apos=900); g.espera(1000, 1)
+            g.legenda('Check calculations: SymPy verifies the equalities')
             g.clicar('.ferr-pop [data-aba="conferir"]', apos=900)
-            g.clicar('.ferr-pop button:has-text("Whole document")', apos=300)
+            g.clicar('.ferr-pop button:has-text("Block / selection")', apos=300)
             for _ in range(20):
                 g.espera(700, 1)
-                if pg.locator('.ferr-pop .cf-erro, .ferr-pop .erro').count():
+                if pg.locator('.ferr-pop').get_by_text('falha em', exact=False).count():
                     break
-            g.legenda('It found the wrong step: (x+1)² is not x²+x+1'); g.zoom((750, 545), 2.3); g.espera(2600, 2); g.zoom(None)
+            g.legenda('It found the wrong step: (x+1)² is not x²+x+1')
+            g.zoom(pg.locator('.ferr-pop').get_by_text('falha em', exact=False), 2.3); g.espera(2600, 2); g.zoom(None)
             salva(g, 'conferir_contas')
         if 'calcular' in CENAS:
             g.quadros = []
@@ -177,7 +202,7 @@ with C.servidor() as b:
         g = Gravador(pg)
         C.visual(pg)
         g.legenda('WTeX Editor: write in Visual, Hybrid or TeX'); g.espera(1200, 1)
-        g.clicar(pg.get_by_text('Development'), apos=900); g.espera(800, 1)
+        g.clicar(pg.get_by_text('Cauchy sequences', exact=False), apos=900); g.espera(800, 1)
         g.legenda('The outline takes you to any section')
         g.clicar('#bt-compilar', apos=300)
         compila(pg, g)

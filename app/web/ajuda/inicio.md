@@ -58,3 +58,7 @@ Para mudar a ordem das abas abertas (arquivos ou PDFs), arraste a aba com o mous
 Os botões ↶ ↷ do alto valem para o Visual e para o TeX. Fora dos campos de texto, Ctrl+Z e Ctrl+Y fazem o mesmo.
 
 > O WTeX executa LaTeX, Python (Gráfico e Animação) e Lean com os arquivos que você abre. Abra só arquivos em que você confia.
+
+## Sobre o desenvolvimento
+
+Desenvolvido com o Claude Code - Anthropic.

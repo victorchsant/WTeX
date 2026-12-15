@@ -7,6 +7,7 @@
   "autor": "Víctor Chaves Santos",
   "contato": "",
   "creditos": [
+    "Desenvolvido com o Claude Code - Anthropic",
     "KaTeX e MathLive (MIT)",
     "pywebview (BSD-3-Clause), Bottle (MIT), pythonnet (MIT)",
     "SymPy, NumPy e Matplotlib (BSD e PSF)",
