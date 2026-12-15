@@ -203,11 +203,11 @@ Free software under the **GNU Affero General Public License, version 3 or later*
 - The code license **does not allow using the WTeX name or logo to pass as the original project**.
 - Third-party components, models, voices and data have **their own licenses** (`THIRD_PARTY.md`). Some voices do not allow commercial use.
 
-## Developed with Claude Code
-
-Developed with Claude Code - Anthropic.
-
 ## Security
 
 WTeX runs a local server (`127.0.0.1` only) that accepts requests from its own page only. It runs LaTeX, Python (Graphics and
 Animation) and Lean on the files you open: open only files you trust.
+
+---
+
+*Developed with Claude Code - Anthropic.*

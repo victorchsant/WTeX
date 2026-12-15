@@ -198,11 +198,11 @@ Software livre sob a **GNU Affero General Public License, versão 3 ou posterior
 - A licença do código **não autoriza usar o nome ou o logotipo do WTeX para se passar pelo projeto original**.
 - Componentes, modelos, vozes e dados de terceiros têm **as próprias licenças** (`THIRD_PARTY.md`). Algumas vozes não permitem uso comercial.
 
-## Desenvolvimento
-
-Desenvolvido com o Claude Code - Anthropic.
-
 ## Segurança
 
 O WTeX é um programa com um servidor local (só `127.0.0.1`) que aceita pedidos apenas da própria página. Ele executa
 LaTeX, Python (Gráfico e Animação) e Lean com os arquivos que você abrir: abra apenas arquivos de que você confia.
+
+---
+
+*Desenvolvido com o Claude Code - Anthropic.*

@@ -8,6 +8,7 @@ Needs playwright (with Edge or Chromium), Pillow, the WTeX libraries and a LaTeX
 running on ports 8855/8856 first.  The scenes follow the product video: light theme, Visual mode first, statements coloured,
 the TeX tab with coloured environments, and a slow zoom into the part that matters."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -42,9 +43,10 @@ ARTIGO = r'''\documentclass{article}
 \begin{definition}[Convergence] A sequence $(x_n)$ converges to $L$ if the terms get close to $L$.\end{definition}
 \begin{definition}[Cauchy] A sequence is Cauchy if its terms get close to each other.\end{definition}
 \begin{lemma}[Boundedness] By Definition 2, every Cauchy sequence is bounded.\end{lemma}
-\begin{proposition}[Subsequence] By Lemma 3, a Cauchy sequence has a convergent subsequence.\end{proposition}
-\begin{theorem}[Completeness] By Proposition 4 and Definition 1, every Cauchy sequence of real numbers converges.\end{theorem}
+\begin{proposition}[Convergent] By Definition 1 and Definition 2, every convergent sequence is Cauchy.\end{proposition}
+\begin{theorem}[Completeness] By Lemma 3 and Proposition 4, a real sequence is Cauchy if and only if it converges.\end{theorem}
 \begin{corollary}[Series] By Theorem 5, an absolutely convergent series converges.\end{corollary}
+\begin{corollary}[Monotone] By Theorem 5 and Lemma 3, a bounded monotone sequence converges.\end{corollary}
 \end{document}
 '''
 
@@ -221,33 +223,41 @@ with C.servidor() as b:
         pg.context.close()
 
     if 'biblioteca' in CENAS:
+        DEMO_TA = os.environ.get('README_TA_DEMO')          # optional: a ready-made TexAnalyst data folder (invented articles)
+        if DEMO_TA:
+            shutil.rmtree(C.TRABALHO / 'ta', ignore_errors=True)
+            shutil.copytree(DEMO_TA, C.TRABALHO / 'ta')
+        else:
+            pg = C.abre(b, doc)
+            pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(9000)
+            semeia_biblioteca()
+            pg.context.close()
         pg = C.abre(b, doc)
-        pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(9000)
-        semeia_biblioteca()
-        pg.context.close()
-        pg = C.abre(b, doc)
-        pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(6000)
+        pg.locator('button', has_text='Library').first.click(); pg.wait_for_timeout(9000 if DEMO_TA else 6000)
         g = Gravador(pg)
         g.legenda('TexAnalyst: a library of articles, statements and diagrams'); g.espera(1200, 1)
         f = [x for x in pg.frames if str(C.PORTA_TA) in x.url][0]
         g.legenda('Articles are analysed: theorems, lemmas and definitions are found for you'); g.espera(1800, 1)
         g.clicar(f.locator('button, a, [role=tab]', has_text='Enunciados').first, apos=900)
         g.legenda('Every statement, filtered by type and by article'); g.espera(2000, 1)
+        f.evaluate("() => { sessionStorage.setItem('ta_escopo', '__todas') }")
         g.clicar(f.locator('a', has_text='Diagramas').first, apos=1500)
         ops = f.eval_on_selector_all('select option', "os => os.map(o => o.textContent)")
-        alvo = [o for o in ops if 'Cauchy' in o]
+        alvo = [o for o in ops if 'Primos' in o] or [o for o in ops if 'Cauchy' in o]
         if alvo:
-            f.locator('select').last.select_option(label=alvo[0]); pg.wait_for_timeout(4500)
+            f.locator('select').last.select_option(label=alvo[0]); pg.wait_for_timeout(6500)
         g.legenda('Diagrams of how statements relate to each other')
         formas = f.locator('#b-form').evaluate("s => [...s.options].map(o => [o.value, o.textContent])")
         curva = [v for v, n in formas if 'curv' in n.lower()]
         if curva:
             f.locator('#b-form').select_option(value=curva[0]); pg.wait_for_timeout(1200)
-        f.locator('#b-fit').click(); pg.wait_for_timeout(1500); g.espera(1500, 1)
+        f.locator('#b-fit').click(); pg.wait_for_timeout(2000)
+        g.espera(1200, 1)
         f.locator('#b-anim').select_option(value='cometa'); pg.wait_for_timeout(300)
         g.legenda('Animated arrows show the flow of the argument')
-        for _ in range(16):
+        for _ in range(18):
             pg.wait_for_timeout(200); g.foto(160)
+        g.zoom(None)
         salva(g, 'capa_biblioteca'); print('biblioteca', pg.erros)
 
     if 'wgeometry' in CENAS:
