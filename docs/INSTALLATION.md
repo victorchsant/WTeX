@@ -25,10 +25,14 @@ When installing Python, tick **Add Python to PATH**.
 The installer is not digitally signed: Windows will probably warn that the publisher is unknown. An installation on a computer with
 nothing installed beforehand **has not been tested yet**. How the installer is built: [empacotamento/windows](../empacotamento/windows/LEIA-ME.md).
 
-## Windows, from the project folder
+## Windows, from the project folder (files only, no installer)
+
+Download `WTeX-Eco-source-files.zip` from the Releases page (or **Code > Download ZIP**, or `git clone`) and extract it anywhere. WTeX runs straight from that folder; there is no Start-menu entry or file association, so make a shortcut to `iniciar.bat` if you want one.
 
 1. Run `instalar.bat`. If Python is missing, it offers to install it through winget; then it installs the libraries in `requirements.txt` and the dedicated window (`requirements-janela.txt`), and warns you if it cannot find LaTeX.
 2. Start the program with `iniciar.bat`.
+
+Your settings and caches stay in `dados\` next to the program. To update, extract the new files over the old folder and keep `dados\`.
 
 ## Linux and macOS (experimental, untested)
 

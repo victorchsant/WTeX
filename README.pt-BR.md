@@ -121,13 +121,22 @@ O WTeX não inclui a maior parte destes: eles são instalados pelo instalador ou
 **Pelo instalador** ([`WTeX-Eco-Setup.exe`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)): instale antes o Python (recomendado o 3.12) e uma distribuição LaTeX; o instalador procura os
 dois, deixa escolher a pasta e os recursos e, se você quiser, associa os arquivos. Depois, abra o WTeX pelo menu Iniciar ou pelo atalho da área de trabalho. Como gerá-lo: `empacotamento/windows/LEIA-ME.md`.
 
-**Pela pasta do projeto** (para quem baixa o código):
+### Alternativa: só os arquivos (sem instalador)
 
-1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo e uma distribuição LaTeX (MiKTeX ou TeX Live).
-2. Rode `instalar.bat` (instala as bibliotecas de `requirements.txt`).
-3. Abra com `iniciar.bat`.
-4. O que for opcional (dicionários, modelos de OCR e tradução, vozes, gramática, Lean…) é baixado de dentro do programa,
-   só quando você pedir, das fontes de cada projeto. Para os recursos extras em Python: `requirements-opcionais.txt`.
+Para quem prefere não rodar um instalador ou quer ler e editar o código. Nada é registrado no Windows: o WTeX roda direto da própria pasta (só as bibliotecas Python vão para a sua instalação do Python).
+
+1. Pegue os arquivos: baixe [`WTeX-Eco-source-files.zip`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-source-files.zip) na página de Releases e extraia em qualquer lugar
+   (ou use **Code > Download ZIP** nesta página, ou `git clone`).
+2. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo (recomendado o 3.12) e uma distribuição LaTeX
+   ([MiKTeX](https://miktex.org) ou [TeX Live](https://tug.org/texlive/)). Se faltar o Python, o `instalar.bat` oferece instalá-lo pelo winget.
+3. Dê dois cliques em `instalar.bat`, uma única vez. Ele instala as bibliotecas Python de `requirements.txt` e a janela do programa.
+4. Dê dois cliques em `iniciar.bat` para abrir o WTeX. Não há item no menu Iniciar nem associação de arquivos: crie um atalho para o
+   `iniciar.bat` se quiser um.
+5. Os recursos opcionais (dicionários, modelos de OCR e de tradução, vozes, gramática, Lean…) são baixados de dentro do programa,
+   só quando você pede, da fonte de cada projeto. Recursos extras de Python: `requirements-opcionais.txt`.
+
+Suas configurações e caches ficam na pasta `dados`, ao lado do programa; para atualizar, extraia os arquivos novos por cima da pasta
+antiga e mantenha a `dados`.
 
 ## Instalação (Linux e macOS, experimental)
 

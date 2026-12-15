@@ -124,13 +124,24 @@ WTeX does not bundle most of these: they are installed by the installer or downl
 features and, if you want, associates the file types. Then open WTeX from the Start menu or the desktop shortcut.
 How the installer is built: `empacotamento/windows/LEIA-ME.md`.
 
-**From the project folder** (for those who download the source):
+### Alternative: files only (no installer)
 
-1. Install [Python](https://www.python.org/downloads/) 3.10 or newer and a LaTeX distribution (MiKTeX or TeX Live).
-2. Run `instalar.bat` (installs the libraries listed in `requirements.txt`).
-3. Start the program with `iniciar.bat`.
-4. Anything optional (dictionaries, OCR and translation models, voices, grammar checking, Lean…) is downloaded from inside the
+For those who prefer not to run an installer, or who want to read and edit the code. Nothing is registered with Windows: WTeX runs
+straight from its folder (only the Python libraries go to your Python installation).
+
+1. Get the files: download [`WTeX-Eco-source-files.zip`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-source-files.zip) from the Releases page and extract it anywhere
+   (or use **Code > Download ZIP** on this page, or `git clone`).
+2. Install [Python](https://www.python.org/downloads/) 3.10 or newer (3.12 recommended) and a LaTeX distribution
+   ([MiKTeX](https://miktex.org) or [TeX Live](https://tug.org/texlive/)). If Python is missing, `instalar.bat` offers to install it
+   through winget.
+3. Double-click `instalar.bat` once. It installs the Python libraries listed in `requirements.txt` and the program window.
+4. Double-click `iniciar.bat` to open WTeX. There is no Start-menu entry or file association: create a shortcut to `iniciar.bat`
+   if you want one.
+5. Optional features (dictionaries, OCR and translation models, voices, grammar checking, Lean…) are downloaded from inside the
    program, only when you ask, from each project's own source. Extra Python features: `requirements-opcionais.txt`.
+
+Your settings and caches stay in the `dados` folder next to the program; to update, extract the new files over the old folder
+and keep `dados`.
 
 ## Installation (Linux and macOS, experimental)
 
