@@ -744,7 +744,7 @@ code.verb{font-family:Consolas,monospace;background:color-mix(in srgb,var(--chip
 .bt-erros{width:auto;min-width:34px;padding:0 9px;font-size:.78rem;font-weight:700}
 .bt-erros.ok{color:#2f9e5a}.bt-erros.tem-aviso{color:#c77d0a;border-color:#c77d0a}.bt-erros.tem-erro{color:#d6403a;border-color:#d6403a}
 html.sm #bt-erros{display:inline-flex;align-items:center;justify-content:center}
-.erros-pop{position:fixed;z-index:96;width:min(520px,94vw);max-height:68vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:.84rem}
+.erros-pop{position:fixed;z-index:96;width:min(520px,calc(100vw - 16px));max-height:68vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:.84rem}
 .er-cab{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
 .er-lista{overflow:auto;padding:4px 6px 8px}
 .er-sec{margin:8px 6px 3px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}

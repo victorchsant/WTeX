@@ -152,8 +152,10 @@
       document.querySelectorAll('.ponto-exato').forEach(x => x.remove());
       const m = document.createElement('div'); m.className = 'ponto-exato'; document.body.appendChild(m);
       const poeCm = () => { const q = ta._retangulo(a, z), tr = ta.getBoundingClientRect(); Object.assign(m.style, { left: (q.x - 3) + 'px', top: (q.y - 2) + 'px', width: Math.max(10, q.w) + 6 + 'px', height: q.h + 4 + 'px', display: q.y < tr.top - 4 || q.y + q.h > tr.bottom + 4 ? 'none' : 'block' }); };
-      poeCm(); const fim = () => { m.remove(); ta.removeEventListener('scroll', poeCm); ta.removeEventListener('input', fim); };
-      ta.addEventListener('scroll', poeCm); ta.addEventListener('input', fim); setTimeout(fim, 3500); return;
+      let vivo = true;
+      const acompanha = () => { if (!vivo) return; poeCm(); requestAnimationFrame(acompanha); };          // janela não maximizada: o painel ainda se reorganiza e o CodeMirror rola depois de o anel nascer; reposiciona a cada quadro
+      poeCm(); const fim = () => { vivo = false; m.remove(); ta.removeEventListener('scroll', poeCm); ta.removeEventListener('input', fim); };
+      ta.addEventListener('scroll', poeCm); ta.addEventListener('input', fim); requestAnimationFrame(acompanha); setTimeout(fim, 3500); return;
     }
     const pai = ta.parentElement, cs = getComputedStyle(ta), esp = document.createElement('div');
     ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'wordSpacing', 'lineHeight', 'tabSize', 'textIndent', 'whiteSpace', 'wordWrap', 'overflowWrap', 'wordBreak', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'].forEach(p => { esp.style[p] = cs[p]; });
@@ -170,9 +172,10 @@
       const tr = ta.getBoundingClientRect(), zm = ta.offsetWidth ? tr.width / ta.offsetWidth : 1, top = tr.top + (ta.clientTop + dy - ta.scrollTop) * zm - 2, left = tr.left + (ta.clientLeft + dx - ta.scrollLeft) * zm - 3;
       Object.assign(m.style, { left: left + 'px', top: top + 'px', width: larg + 'px', height: alt + 'px', display: top < tr.top - 4 || top + alt > tr.bottom + 4 ? 'none' : 'block' });
     };
+    let vivo = true; const acompanha = () => { if (!vivo) return; poe(); requestAnimationFrame(acompanha); };          // o painel pode se reorganizar depois (janela não maximizada)
     poe();
-    const some = () => { m.remove(); ta.removeEventListener('scroll', poe); ta.removeEventListener('input', some); };
-    ta.addEventListener('scroll', poe); ta.addEventListener('input', some); setTimeout(some, 3500);
+    const some = () => { vivo = false; m.remove(); ta.removeEventListener('scroll', poe); ta.removeEventListener('input', some); };
+    ta.addEventListener('scroll', poe); ta.addEventListener('input', some); requestAnimationFrame(acompanha); setTimeout(some, 3500);
   }
   function irNoTex(r) {
     T.Dock.abrir('tex');

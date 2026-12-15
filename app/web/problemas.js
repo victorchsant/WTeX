@@ -381,7 +381,9 @@
     if (pop) { fechaPop(); return; }
     rodaDoc();
     pop = document.createElement('div'); pop.className = 'erros-pop'; document.body.appendChild(pop); desenhaLista();
-    const r = botao.getBoundingClientRect(); pop.style.top = (r.bottom + 6) + 'px'; pop.style.right = Math.max(8, innerWidth - r.right - 4) + 'px';
+    const r = botao.getBoundingClientRect(); pop.style.top = (r.bottom + 6) + 'px';
+    const larg = pop.getBoundingClientRect().width;          // alinha à direita do botão, mas nunca sai da janela (janela estreita)
+    pop.style.left = Math.max(8, Math.min(r.right + 4 - larg, innerWidth - larg - 8)) + 'px'; pop.style.right = 'auto';
     pop.addEventListener('click', ev => {
       if (ev.target.closest('[data-a="reler"]')) { rodaDoc(); return; }
       if (ev.target.closest('[data-a="restaurar"]')) { gravaIgn([]); rodaDoc(); rodaTex(); return; }
