@@ -249,7 +249,7 @@ def cena_biblioteca(nav):
     pg.wait_for_timeout(2500)
     pg.evaluate(claro)
     pg.wait_for_timeout(500)
-    pg.locator('#b-fit').click()
+    pg.locator('#b-mais').click(); pg.locator('button', has_text='Ajustar o diagrama').first.click()
     pg.wait_for_timeout(700)
     barra, area = caixa(pg, '.dgbar'), caixa(pg, '#cv')
     rec = {'x': barra['x'], 'y': barra['y'], 'width': barra['width'], 'height': min(area['y'] + area['height'], 680) - barra['y']}
@@ -257,11 +257,11 @@ def cena_biblioteca(nav):
     g.x, g.y = rec['x'] + 80, rec['y'] + rec['height'] - 60
     pg.mouse.move(g.x, g.y)
     g.pausa(900)
-    sel = pg.locator('#b-form')
+    sel = pg.locator('#b-estilo')
     for valor, rotulo in (('curva', 'curvas'), ('reta', 'retas'), ('orto', 'em ângulo')):
         g.clicar(sel, passos=7, depois=80)
-        pg.keyboard.press('Escape')
-        sel.select_option(valor)
+        pg.locator('#menu-estilo-dg select[data-k=formato]').select_option(valor)
+        pg.mouse.click(5, 400)
         pg.wait_for_timeout(400)
         g.pausa(1600)
     n = pg.locator('.dn').nth(2).bounding_box()

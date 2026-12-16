@@ -247,11 +247,10 @@ with C.servidor() as b:
         if alvo:
             f.locator('select').last.select_option(label=alvo[0]); pg.wait_for_timeout(6500)
         g.legenda('Diagrams of how statements relate to each other')
-        formas = f.locator('#b-form').evaluate("s => [...s.options].map(o => [o.value, o.textContent])")
-        curva = [v for v, n in formas if 'curv' in n.lower()]
-        if curva:
-            f.locator('#b-form').select_option(value=curva[0]); pg.wait_for_timeout(1200)
-        f.locator('#b-fit').click(); pg.wait_for_timeout(2000)
+        f.locator('#b-estilo').click()
+        f.locator('#menu-estilo-dg select[data-k=formato]').select_option('curva'); pg.wait_for_timeout(1200)
+        f.locator('#b-estilo').click(); pg.wait_for_timeout(300)          # fecha o menu de estilo
+        f.locator('#b-mais').click(); f.locator('button', has_text='Ajustar o diagrama').first.click(); pg.wait_for_timeout(2000)
         g.espera(1200, 1)
         f.locator('#b-anim').select_option(value='cometa'); pg.wait_for_timeout(300)
         g.legenda('Animated arrows show the flow of the argument')
@@ -289,9 +288,10 @@ with C.servidor() as b:
         g.legenda('Formulas, animated graphs and narration on a timeline'); g.espera(1000, 1)
         fl = [x for x in pg.frames if '/lr/' in x.url][0]
         g.clicar(fl.get_by_text('Traçar uma função', exact=False), apos=1500); g.espera(900, 1)
-        g.zoom((560, 430), 1.8); g.clicar(fl.locator('button:has-text("▶")').first, apos=300)
-        for _ in range(12):
-            pg.wait_for_timeout(260); g.foto(220)
+        g.zoom((740, 340), 1.7)
+        for k in range(16):                              # o tempo avança passo a passo: a captura é mais lenta que a reprodução
+            fl.evaluate('t => LRapp.setT(t)', 0.24 * (k + 1)); pg.wait_for_timeout(120); g.foto(200)
+        g.foto(1200)
         g.zoom(None)
         salva(g, 'capa_lrender'); print('lrender', pg.erros)
         pg.context.close()
