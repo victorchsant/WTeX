@@ -5,7 +5,7 @@ A LaTeX editor and a set of tools for mathematics and the exact sciences, runnin
 
 ### [⬇ Download for Windows](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)
 
-`WTeX-Eco-Setup.exe`, about 5.6 MB · [all downloads](https://github.com/victorchsant/WTeX/releases) · first run: Windows may warn about an unknown publisher (the installer is not signed yet): choose **More info > Run anyway**.
+`WTeX-Eco-Setup.exe`, about 6.5 MB · [all downloads](https://github.com/victorchsant/WTeX/releases) · first run: Windows may warn about an unknown publisher (the installer is not signed yet): choose **More info > Run anyway**.
 
 | Part | Area | What it does |
 |---|---|---|

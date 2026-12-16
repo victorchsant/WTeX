@@ -2,7 +2,7 @@
   "nome": "WTeX",
   "versao": "0.1 (em desenvolvimento)",
   "descricao": "Editor de LaTeX com modos Visual, Híbrido e TeX, gráficos 2D/3D, animações, ferramentas de cálculo e biblioteca de artigos (TexAnalyst), tudo rodando localmente.",
-  "repositorio": "",
+  "repositorio": "https://github.com/victorchsant/WTeX",
   "licenca": "AGPL-3.0-or-later (versão 3 ou posterior), com permissão adicional para o que o usuário gera",
   "autor": "Víctor Chaves Santos",
   "contato": "",

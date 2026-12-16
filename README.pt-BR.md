@@ -4,7 +4,7 @@
 
 ### [⬇ Baixar para Windows](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)
 
-`WTeX-Eco-Setup.exe`, cerca de 5,6 MB · [todos os downloads](https://github.com/victorchsant/WTeX/releases) · na primeira execução o Windows pode avisar que o editor é desconhecido (o instalador ainda não é assinado): escolha **Mais informações > Executar assim mesmo**.
+`WTeX-Eco-Setup.exe`, cerca de 6,5 MB · [todos os downloads](https://github.com/victorchsant/WTeX/releases) · na primeira execução o Windows pode avisar que o editor é desconhecido (o instalador ainda não é assinado): escolha **Mais informações > Executar assim mesmo**.
 
 Editor de LaTeX e ferramentas para matemática e ciências exatas, rodando no seu computador.
 

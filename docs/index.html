@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTeX Ecosystem — Escreva. Calcule. Visualize. Anime.</title>
+<meta name="description" content="Editor de LaTeX, biblioteca de artigos, gráficos 2D/3D e vídeos de matemática, rodando no seu computador. Gratuito e de código aberto.">
+<meta property="og:title" content="WTeX Ecosystem — Escreva. Calcule. Visualize. Anime.">
+<meta property="og:description" content="Editor de LaTeX e ferramentas para matemática, rodando no seu computador.">
+<meta property="og:image" content="https://i.ytimg.com/vi/5jR-v5hZW0I/hqdefault.jpg">
+<link rel="icon" href="logo.png">
+<style>
+:root{--fundo:#f7f6f3;--caixa:#fff;--texto:#1d1f24;--suave:#5b606b;--borda:#e3e0d9;--cor:#2f63c9;--cor-txt:#fff}
+@media (prefers-color-scheme:dark){:root{--fundo:#121418;--caixa:#1a1d23;--texto:#ecedf0;--suave:#a4a9b4;--borda:#2b2f37;--cor:#6f9cf5;--cor-txt:#0d1016}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:var(--cor)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 8px}
+h2{font-size:26px;margin:56px 0 16px}
+header{text-align:center;padding-top:40px}
+header img{width:76px;height:76px}
+.lema{font-size:19px;color:var(--suave);max-width:680px;margin:0 auto 22px}
+.botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bt{display:inline-block;padding:12px 22px;border-radius:10px;border:1px solid var(--cor);text-decoration:none;font-weight:600}
+.bt.forte{background:var(--cor);color:var(--cor-txt)}
+.nota{font-size:14px;color:var(--suave);margin-top:10px}
+.video{aspect-ratio:16/9;margin-top:32px;border-radius:14px;overflow:hidden;border:1px solid var(--borda);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px}
+.area,.caixa{background:var(--caixa);border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.area img{width:100%;display:block;border-bottom:1px solid var(--borda);aspect-ratio:16/10;object-fit:cover;object-position:top}
+.area div{padding:14px 18px 18px}
+.area h3{margin:0 0 6px;font-size:19px}
+.area p{margin:0;color:var(--suave);font-size:15.5px}
+.caixa{padding:6px 24px}
+li{margin:6px 0}
+footer{margin-top:56px;padding-bottom:40px;font-size:14px;color:var(--suave);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Logotipo do WTeX">
+  <h1>Escreva. Calcule. Visualize. Anime.</h1>
+  <p class="lema"><b>WTeX Ecosystem</b>: editor de LaTeX e ferramentas para matemática e ciências exatas, rodando no seu computador. Gratuito e de código aberto.</p>
+  <div class="botoes">
+    <a class="bt forte" href="https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe">Baixar para Windows</a>
+    <a class="bt" href="https://github.com/victorchsant/WTeX">Código no GitHub</a>
+  </div>
+  <p class="nota">Versão preliminar 0.1 · cerca de 6,5 MB · Windows 10 ou 11</p>
+</header>
+
+<main>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/5jR-v5hZW0I" title="Vídeo de apresentação do WTeX Ecosystem" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <h2>Quatro áreas, um só programa</h2>
+  <div class="areas">
+    <article class="area"><img src="gifs/capa_editor.gif" alt="O editor com o documento, o código e o PDF" loading="lazy"><div>
+      <h3>WTeX Editor</h3><p>O mesmo documento em modo Visual, Híbrido ou TeX, com PDF sincronizado, conferência de contas, cálculo passo a passo, corretor e tradução.</p></div></article>
+    <article class="area"><img src="gifs/capa_biblioteca.gif" alt="Diagrama de enunciados no TexAnalyst" loading="lazy"><div>
+      <h3>TexAnalyst</h3><p>Biblioteca de artigos em PDF: encontra teoremas e definições e monta diagramas de como eles se relacionam. É opcional.</p></div></article>
+    <article class="area"><img src="gifs/capa_wgeometry.gif" alt="Simulação de um pêndulo no Wgeometry" loading="lazy"><div>
+      <h3>Wgeometry</h3><p>Desenho 2D e 3D, gráficos de funções e simulações, com exportação para TikZ, Matplotlib ou pygame.</p></div></article>
+    <article class="area"><img src="gifs/capa_lrender.gif" alt="Editor de vídeo com um gráfico sendo traçado" loading="lazy"><div>
+      <h3>LRender</h3><p>Vídeos de matemática em uma linha do tempo: fórmulas, gráficos animados, narração e gravação da tela. Também a partir de slides Beamer.</p></div></article>
+  </div>
+
+  <h2>Para instalar</h2>
+  <div class="caixa">
+    <ul>
+      <li><b>Windows 10 ou 11</b>, <b>Python</b> e uma distribuição <b>LaTeX</b> (MiKTeX ou TeX Live). O instalador procura os dois e avisa se faltarem.</li>
+      <li>As partes opcionais são escolhidas na instalação; nada de terceiros é instalado sem você pedir.</li>
+      <li>O instalador ainda não é assinado. Se o Windows avisar que o editor é desconhecido, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</li>
+      <li>Linux e macOS têm scripts, mas ainda não foram testados nesses sistemas.</li>
+    </ul>
+    <p><a href="https://github.com/victorchsant/WTeX/blob/main/docs/pt-BR/INSTALACAO.md">Guia de instalação</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.pt-BR.md">Lista completa de funcionalidades</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.md">English</a></p>
+  </div>
+</main>
+
+<footer>
+  © 2026 Víctor Chaves Santos · <a href="https://github.com/victorchsant/WTeX/blob/main/LICENSE">AGPL-3.0-or-later</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/THIRD_PARTY.md">componentes de terceiros</a> · <a href="https://www.youtube.com/@histmath">HistMath no YouTube</a>
+</footer>
+</body>
+</html>
