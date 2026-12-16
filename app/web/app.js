@@ -68,7 +68,8 @@
     r.setAttribute('data-tema', temaEfetivo());
     const temaEnv = opc.tema === 'custom' ? temaEfetivo() : opc.tema;
     setTimeout(() => enviaTemaAbertura(temaEnv), 0);          // a abertura de carregamento (splash.py) lê isto na próxima vez; depois de aplicadas as cores
-    if (opc.reto) r.setAttribute('data-estilo', 'reto'); else r.removeAttribute('data-estilo');
+    const estiloCaixas = opc.estilo || (opc.reto ? 'reto' : 'medio');          // medio (cantos suaves, padrão) | redondo | reto (pontas)
+    if (estiloCaixas === 'reto' || estiloCaixas === 'medio') r.setAttribute('data-estilo', estiloCaixas); else r.removeAttribute('data-estilo');
     r.style.setProperty('--zoom', opc.zoom);
     if (/^#[0-9a-f]{6}$/i.test(opc.cor || '')) { const cd = corDetalhe(opc.cor, opc.intDet); r.style.setProperty('--accent', cd); r.style.setProperty('--destaque', cd); r.style.setProperty('--sel', 'color-mix(in srgb, ' + cd + ' 16%, var(--card))'); r.setAttribute('data-cor', '1'); }          // cor geral do programa (escolhida no menu ☰)
     else { ['--accent', '--destaque', '--sel'].forEach(v => r.style.removeProperty(v)); r.removeAttribute('data-cor'); }
@@ -2655,7 +2656,7 @@ Escreva aqui. Clique no texto para editar.
       <div class="lin cor-geral"><span class="small muted">Cor dos detalhes</span><input type="color" data-corin="1" value="${/^#[0-9a-f]{6}$/i.test(opc.cor || '') ? opc.cor : '#2b4c9b'}" title="Cor dos detalhes: botões, abas, seleção e links">${recCores('recDet', ['#2b4c9b', '#0e7490', '#c05621', '#c53030']).map(c => `<button type="button" class="cor-bol" data-cor="${c}" style="background:${c}" title="${c}"></button>`).join('')}<button type="button" class="btn sm" data-cor="" title="Voltar à cor padrão">padrão</button></div>
       <div class="lin"><span class="small muted">Intensidade dos detalhes</span><input type="range" min="0" max="100" step="5" value="${intVal(opc.intDet)}" data-intd="1" title="0 = apagada · 50 = a cor escolhida · 100 = saturada ao máximo"><span class="small muted">${intVal(opc.intDet)}%</span></div>
       <label class="ck" title="No tema escuro, as telas de Desenho, Função, Cena e 3D do Gráfico ficam escuras; marque para deixá-las sempre claras"><input type="checkbox" data-ck="grClaro" ${opc.grClaro ? 'checked' : ''}> Gráfico sempre claro (mesmo no tema escuro)</label>
-      <label class="ck"><input type="checkbox" data-ck="reto" ${opc.reto ? 'checked' : ''}> Estilo reto (sem cantos arredondados)</label>
+      <div class="lin"><span class="small muted">Cantos das caixas</span><div class="seg">${(() => { const e = opc.estilo || (opc.reto ? 'reto' : 'medio'); const b = (v, r) => `<button class="btn sm ${e === v ? 'on' : ''}" data-set="estilo" data-v="${v}">${r}</button>`; return b('redondo', 'Arredondados') + b('medio', 'Intermediário') + b('reto', 'Retos'); })()}</div></div>
       <hr><div class="mt">Ícones</div>
       <div class="seg">${seg('icones', 'cor', 'Coloridos')}${seg('icones', 'pb', 'Preto e branco')}${seg('icones', 'nenhum', 'Sem ícones')}</div><div class="small muted">Vale para qualquer tema e também para o TexAnalyst. "Sem ícones" tira os emojis das abas e botões que já têm texto; os botões que só têm ícone mantêm o ícone.</div>
       <label class="ck"><input type="checkbox" data-ck="colorir" ${opc.colorir ? 'checked' : ''}> Colorir os enunciados no Visual</label>
@@ -2680,6 +2681,7 @@ Escreva aqui. Clique no texto para editar.
       <div class="seg">${[['pt', 'Português'], ['en', 'English']].map(([v, t]) => `<button class="btn sm ${(opc.idiomaUI || 'pt') === v ? 'on' : ''}" data-set="idiomaUI" data-v="${v}">${t}</button>`).join('')}</div>
       <hr><div class="mt">Corretor ortográfico</div>
       <label class="ck"><input type="checkbox" data-ck="corretor" ${opc.corretor === false ? '' : 'checked'}> Ligado (Visual e TeX)</label>
+      <label class="ck" title="Não sublinha o que está em \begin{thebibliography}…\end{thebibliography} nem nas entradas @article{…} de arquivos .bib: nomes e títulos em outras línguas deixam de ser marcados"><input type="checkbox" data-ck="ortIgnoraBib" ${opc.ortIgnoraBib === false ? '' : 'checked'}> Não corrigir a bibliografia (thebibliography e .bib)</label>
       <div class="ort-langs">${IDIOMAS_ORT.map(([v, t]) => `<label class="ck"><input type="checkbox" data-ortl="${v}" ${(opc.ortLang || 'pt,en').split(',').includes(v) ? 'checked' : ''}> ${t}</label>`).join('')}</div>
       <div id="ort-baixar" class="small" style="padding:0 10px 4px"></div>
       <div class="small muted" style="padding:0 10px 4px">Botão direito na palavra sublinhada: sugestões ou adicionar ao dicionário (${T_ortUsuario()} palavras suas).</div>`
@@ -2757,7 +2759,7 @@ Escreva aqui. Clique no texto para editar.
     if (t.dataset.cortema) { opc.corTema = t.value; lembraCor('recTema', t.value); salvaOpc(); aplicaOpc(); desenhaConfig(); return; }
     if (t.dataset.barra) { opc.barrasOff = Object.assign({}, opc.barrasOff, { [t.dataset.barra]: !t.checked }); salvaOpc(); aplicaBarras(); return; }
     if (t.dataset.painel) { if (t.checked) Dock.abrir(t.dataset.painel); else Dock.fechar(t.dataset.painel); return; }
-    if (t.dataset.ck) { opc[t.dataset.ck] = t.checked; salvaOpc(); aplicaOpc(); if (t.dataset.ck === 'corretor' && Hooks.ortografiaMudou) Hooks.ortografiaMudou(); if (t.dataset.ck === 'comentarios' || t.dataset.ck === 'rotulos') { novoCtx(); construirPapel(); } }
+    if (t.dataset.ck) { opc[t.dataset.ck] = t.checked; salvaOpc(); aplicaOpc(); if ((t.dataset.ck === 'corretor' || t.dataset.ck === 'ortIgnoraBib') && Hooks.ortografiaMudou) Hooks.ortografiaMudou(); if (t.dataset.ck === 'comentarios' || t.dataset.ck === 'rotulos') { novoCtx(); construirPapel(); } }
   };
   $('#menu').addEventListener('change', trataMenuChange);
   const trataMenuInput = ev => {
@@ -2880,5 +2882,6 @@ Escreva aqui. Clique no texto para editar.
     fetch('/api/pronto').catch(() => {});
     pedidosLigado = true;          // só agora a janela pode receber arquivos
     if (pedido && DO_GRAFICO.test(pedido)) await abrirPedido(pedido);
+    if (new URLSearchParams(location.search).get('sessao') === 'exemplos' && window.WTeX.sessaoExemplos) setTimeout(() => window.WTeX.sessaoExemplos.abre(), 400);          // atalho: abrir já na sessão de exemplos
   })();
 })();

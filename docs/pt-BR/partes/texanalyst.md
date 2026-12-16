@@ -7,6 +7,9 @@ o editor funciona sem ele.
 
 ![Diagrama com setas que desviam dos cartões.](../../../app/web/ajuda/img/diagrama-setas.png)
 
+Os diagramas podem ser exportados (PNG, PDF, SVG, animação em HTML ou SVG) e salvos, com as análises, como uma sessão
+`.wsessao` que reabre sobre os mesmos PDFs.
+
 ## Como se liga ao WTeX
 
 O WTeX inicia o servidor do TexAnalyst, mostra a interface num quadro e o encerra junto (`app/biblioteca.py`).
@@ -21,7 +24,8 @@ Ele também funciona sozinho, na porta 8780.
 | `extrator.py`, `texto.py`, `idioma.py` | leitura dos PDFs e reconstrução do texto |
 | `organiza.py` | renomear pelo título e arrumar em pastas |
 | `tex.py` | gerador de `.tex` |
-| `web/` | interface (`app.js`, `diagramas.js`, `tex.js`) |
+| `sessao_io.py`, `relacoes_tipo.py` | salvar e abrir sessões; detectar o tipo de relação |
+| `web/` | interface (`app.js`, `diagramas.js`, `export_dg.js`, `tex.js`) |
 
 Os arquivos `ocr_*.py` e `traducao.py` são atalhos: o código vive em `app/` do WTeX, para os dois programas lerem e traduzirem igual.
 

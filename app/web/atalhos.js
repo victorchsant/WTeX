@@ -60,7 +60,7 @@
     ['Edição', 'Ctrl+C / Ctrl+X / Ctrl+V / Ctrl+A', 'Copiar, recortar, colar e selecionar tudo'],
     ['Edição', 'Ctrl+Enter', 'Aplica a edição aberta (fórmula, bloco, janela de código); no Pygame e no Python = executar'],
     ['Edição', 'Esc', 'Cancela a edição ou fecha a janela'],
-    ['Edição', 'Tab / Enter', 'Aceita a sugestão do autocompletar'],
+    ['Edição', 'Tab / Enter', 'Aceita a sugestão do autocompletar (\\comandos, \\begin{ambientes}, \\cite e \\ref); no comando, Enter só aceita depois de escolher com as setas'],
     ['Edição', 'F3 / Shift+F3', 'Próxima / anterior ocorrência da busca aberta'],
     ['Exibição', 'Ctrl + roda do mouse', 'Zoom do documento e do PDF'],
     ['Desenho', 'Ctrl+A / Delete / setas', 'Selecionar tudo · apagar a forma · mover (Shift = 1 unidade)'],

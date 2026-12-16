@@ -83,7 +83,7 @@
   const foraPop = ev => { if (pop && !pop.contains(ev.target) && ev.target !== $('#cod-org')) fechaPop(); };
   const teclaPop = ev => { if (ev.key === 'Escape') { ev.preventDefault(); fechaPop(); } };
   function organizar() {
-    const v = ta.value, nv = O.organiza(v, { indent: opc.orgIndent !== false, espacos: opc.orgEspacos !== false, unidade: unidade() });
+    const v = ta.value, nv = O.organiza(v, { indent: opc.orgIndent !== false, espacos: opc.orgEspacos !== false, quebras: opc.orgQuebras !== false, juntaMath: opc.orgMath !== false, unidade: unidade() });
     if (nv === v) { T.aviso('O código já está organizado.'); return; }
     const linha = v.slice(0, ta.selectionStart).split('\n').length, topo = ta.scrollTop;
     ta.focus(); ta.value = nv;          // (execCommand('insertText') é lentíssimo em textos grandes: minutos e a janela trava); o desfazer fica por conta do documento (↶)
@@ -98,6 +98,8 @@
     pop = document.createElement('div'); pop.className = 'ctxmenu org-pop';
     pop.innerHTML = `<label class="cm-i org-op"><input type="checkbox" data-k="orgIndent" ${opc.orgIndent !== false ? 'checked' : ''}> Indentar por ambiente</label>
       <label class="cm-i org-op"><input type="checkbox" data-k="orgEspacos" ${opc.orgEspacos !== false ? 'checked' : ''}> Remover espaços extras</label>
+      <label class="cm-i org-op" title="Só entre enunciados, figuras, tabelas e seções do nível principal do documento; listas, fórmulas e ambientes aninhados não recebem linhas em branco (para não mudar o recuo do texto)"><input type="checkbox" data-k="orgQuebras" ${opc.orgQuebras !== false ? 'checked' : ''}> Linha em branco entre blocos</label>
+      <label class="cm-i org-op" title="Uma fórmula $…$ partida em várias linhas ($ sozinho, conteúdo, $ sozinho) volta para uma linha só, junto do texto em volta. Só dentro do mesmo parágrafo; não mexe em $$…$$, \[…\], ambientes de fórmula nem comentários"><input type="checkbox" data-k="orgMath" ${opc.orgMath !== false ? 'checked' : ''}> Juntar fórmulas partidas em linhas</label>
       <label class="est-lin">Recuo <select data-k="orgUnidade"><option value="tab"${(opc.orgUnidade || 'tab') === 'tab' ? ' selected' : ''}>Tab</option><option value="2"${opc.orgUnidade === '2' ? ' selected' : ''}>2 espaços</option><option value="4"${opc.orgUnidade === '4' ? ' selected' : ''}>4 espaços</option></select></label>
       <div class="cm-sep"></div><button type="button" class="cm-i" data-a="go">Organizar agora</button>
       <div class="muted small org-nota">Não mexe em verbatim nem em comentários.</div>`;
@@ -361,7 +363,7 @@
     if (popE) { fechaPopE(); return; }
     const fontes = fontesDisponiveis(), cur = fonteEscolhida(), pal = opc.codPaleta || 'auto';
     popE = document.createElement('div'); popE.className = 'ctxmenu org-pop estilo-pop';
-    popE.innerHTML = `<label class="est-lin">Editor <select data-k="editorTex"><option value="atual"${opc.editorTex !== 'cm' ? ' selected' : ''}>Atual</option><option value="cm"${opc.editorTex === 'cm' ? ' selected' : ''}>CodeMirror (recuo nas linhas quebradas)</option></select></label>
+    popE.innerHTML = `<label class="est-lin">Editor <select data-k="editorTex"><option value="atual"${opc.editorTex === 'atual' ? ' selected' : ''}>Atual</option><option value="cm"${opc.editorTex !== 'atual' ? ' selected' : ''}>CodeMirror (recuo nas linhas quebradas)</option></select></label>
       <label class="cm-i org-op"><input type="checkbox" data-k="codSintaxe" ${opc.codSintaxe !== false ? 'checked' : ''}> Colorir a sintaxe</label>
       <label class="est-lin">Cores <select data-k="codPaleta"><option value="auto"${pal === 'auto' ? ' selected' : ''}>Automática (segue o tema)</option>${Object.keys(SX.PALETAS).map(id => `<option value="${id}"${pal === id ? ' selected' : ''}>${SX.PALETAS[id].nome}</option>`).join('')}</select></label>
       <label class="est-lin">Fonte <select data-k="codFonte">${fontes.map(f => `<option value="${f}"${f === cur ? ' selected' : ''} style="font-family:'${f}'">${f}</option>`).join('')}</select></label>

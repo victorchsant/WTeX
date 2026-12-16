@@ -42,7 +42,7 @@ def renderizar_clipe(nome, c, proj, script, pasta_cache, media_dir):
 
 def pode_ffmpeg(c, proj=None):
     """Imagem/vídeo simples (sem efeitos nem acabamento): o ffmpeg compõe direto."""
-    if c["tipo"] not in ("imagem", "video") or projeto.fx_ativo(c) or projeto.animado(c, proj):
+    if c["tipo"] not in ("imagem", "video") or projeto.fx_ativo(c) or projeto.animado(c, proj) or projeto.so_html(c):
         return False
     p = c.get("params", {})
     if p.get("recorte", "original") != "original" or float(p.get("borda", 0) or 0) or p.get("cliques"):          # só o navegador desenha isso

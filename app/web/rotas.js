@@ -5,7 +5,9 @@
  * para cada ligação, {tipo: 'linha' | 'q' | 'suave', pts, raio, rot: {x, y, em_pe}} — ou null quando não há caminho (blocos um em cima do outro). */
 const Rotas = (() => {
   const CURVA = 40;                 // custo de cada quebra, em pixels de caminho (prefere poucas quebras)
-  const PASSO_FAIXA = 9;            // distância entre setas que andariam uma em cima da outra
+  const PASSO_FAIXA = 12;           // distância entre setas que andariam uma em cima da outra
+  const RETO_NA_PONTA = 30;         // a última perna da seta (a que leva à ponta) tem pelo menos isto: nada de quebra colada na cabeça
+  const RETO_NA_SAIDA = 16;         // idem na saída do bloco de origem
 
   /** o segmento horizontal ou vertical a–b entra na caixa c aumentada de g? */
   function cruza(a, b, c, g) {
@@ -88,7 +90,7 @@ const Rotas = (() => {
     const trechos = () => { const t = []; rotas.forEach((pts, r) => { if (pts) for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], v = Math.abs(a[0] - b[0]) < 0.2; t.push({r, i, v, pos: v ? a[0] : a[1], ini: Math.min(v ? a[1] : a[0], v ? b[1] : b[0]), fim: Math.max(v ? a[1] : a[0], v ? b[1] : b[0])}); } }); return t; };
     const colide = (s, pos, outros) => outros.some(o => o.v === s.v && o.r !== s.r && Math.abs(o.pos - pos) < PASSO_FAIXA - 1 && Math.min(o.fim, s.fim) - Math.max(o.ini, s.ini) > 4);
     for (let r = 1; r < rotas.length; r++) {
-      if (!rotas[r]) continue;
+      if (!rotas[r] || (ligacoes[r].q && Object.keys(ligacoes[r].q).length)) continue;          // quebra escolhida por você: ninguém empurra
       for (let i = 0; i < rotas[r].length - 1; i++) {
         const todos = trechos(), s = todos.find(t => t.r === r && t.i === i), antes = todos.filter(t => t.r < r);
         if (!s || !colide(s, s.pos, antes)) continue;
@@ -107,6 +109,75 @@ const Rotas = (() => {
         }
       }
     }
+  }
+
+  /** um segmento ao longo do traçado cruza algum bloco que não seja dono de uma das pontas? */
+  function trechoRuim(pts, j, A, B, caixas) {
+    const n = pts.length, donos = [j === 0 ? A : null, j === n - 2 ? B : null];
+    return cruzaAlguma(pts[j], pts[j + 1], caixas.filter(c => !donos.includes(c)), 2) || donos.some(c => c && cruza(pts[j], pts[j + 1], c, -0.5));
+  }
+
+  /** a perna que chega à ponta é curta (a quina fica colada na cabeça da seta): empurra a quina para trás até o mínimo, se couber */
+  function alongaPonta(pts, min, A, B, caixas) {
+    const n = pts.length; if (n < 3) return;
+    const e = pts[n - 1], c = pts[n - 2], q = pts[n - 3], h = Math.abs(e[1] - c[1]) < 0.2, ax = h ? 0 : 1;
+    if (Math.abs(e[ax] - c[ax]) >= min - 0.5 || Math.abs(q[ax] - c[ax]) > 0.2) return;
+    const dir = Math.sign(c[ax] - e[ax]) || 1, novo = e[ax] + dir * min, copia = pts.map(p => p.slice());
+    copia[n - 2][ax] = novo; copia[n - 3][ax] = novo;
+    if (n === 3) { const lo = (ax === 0 ? A.x : A.y) + 6, hi = (ax === 0 ? A.x + A.w : A.y + A.h) - 6; if (novo < lo || novo > hi) return; }          // a saída continua encostada no mesmo lado do bloco de origem
+    else { const r = copia[n - 4], antes = (q[ax] - r[ax]), depois = (novo - r[ax]); if (antes * depois <= 0 || Math.abs(depois) < 4) return; }
+    for (let j = Math.max(0, n - 4); j <= n - 2; j++) if (trechoRuim(copia, j, A, B, caixas)) return;
+    for (let j = 0; j < n; j++) pts[j] = copia[j];
+  }
+
+  /** a perna do meio de um caminho em Z/S (sai, anda, vira, anda, chega) vai para o meio do espaço livre entre as duas pernas das pontas:
+   *  quebra simétrica, longe da saída e longe da cabeça da seta. Só se couberem os mínimos de cada ponta e nada for atravessado. */
+  function centraliza(pts, A, B, caixas, q) {
+    const n = pts.length; if (n < 4) return;
+    for (let j = 1; j <= n - 3; j++) {
+      const a = pts[j], b = pts[j + 1], vert = Math.abs(a[0] - b[0]) < 0.2, ax = vert ? 0 : 1;
+      if (!vert && Math.abs(a[1] - b[1]) >= 0.2) continue;
+      const de = pts[j - 1][ax], ate = pts[j + 2][ax];
+      if (Math.abs(ate - de) < 2 * 10) continue;
+      const dir = Math.sign(ate - de), minA = j - 1 === 0 ? RETO_NA_SAIDA : 12, minB = j + 1 === n - 2 ? RETO_NA_PONTA : 12;
+      const lo = de + dir * minA, hi = ate - dir * minB;
+      if ((hi - lo) * dir < 0 && !(q && q[j] !== undefined)) continue;
+      const meio = q && q[j] !== undefined ? de + (ate - de) * q[j] : (de + ate) / 2, alvo = dir > 0 ? Math.min(Math.max(meio, lo), hi) : Math.max(Math.min(meio, lo), hi);
+      if (Math.abs(alvo - a[ax]) < 1) continue;
+      const copia = pts.map(p => p.slice()); copia[j][ax] = alvo; copia[j + 1][ax] = alvo;
+      let ruim = false;
+      for (let k = Math.max(0, j - 1); k <= Math.min(n - 2, j + 1) && !ruim; k++) ruim = trechoRuim(copia, k, A, B, caixas);
+      if (!ruim) pts[j][ax] = pts[j + 1][ax] = alvo;
+    }
+  }
+
+  /** setas que saem ou chegam pelo mesmo lado de um bloco: pontas espalhadas em intervalos iguais, em vez de todas no meio (cabeças sobrepostas) */
+  function espalhaPontas(rotas, ligacoes, porId, caixas) {
+    const grupos = {};
+    rotas.forEach((pts, r) => {
+      if (!pts || pts.length < 3) return;
+      const n = pts.length;
+      [[0, 1, 2, 'de'], [n - 1, n - 2, n - 3, 'para']].forEach(([i, k, f, quem]) => {
+        const c = porId[ligacoes[r][quem]], p = pts[i], q = pts[k], horiz = Math.abs(p[1] - q[1]) < 0.2, vert = Math.abs(p[0] - q[0]) < 0.2;
+        let lado = null;
+        if (horiz && Math.abs(p[0] - c.x) < 1.5) lado = 'E'; else if (horiz && Math.abs(p[0] - c.x - c.w) < 1.5) lado = 'D';
+        else if (vert && Math.abs(p[1] - c.y) < 1.5) lado = 'C'; else if (vert && Math.abs(p[1] - c.y - c.h) < 1.5) lado = 'B';
+        if (!lado) return;
+        (grupos[quem === 'de' ? ligacoes[r].de + lado : ligacoes[r].para + lado] = grupos[quem === 'de' ? ligacoes[r].de + lado : ligacoes[r].para + lado] || []).push({r, i, k, f, c, lado, ax: horiz ? 1 : 0, longe: pts[f] ? pts[f][horiz ? 1 : 0] : p[horiz ? 1 : 0]});
+      });
+    });
+    Object.values(grupos).forEach(g => {
+      if (g.length < 2) return;
+      g.sort((a, b) => a.longe - b.longe);
+      const c = g[0].c, ax = g[0].ax, ini = ax === 1 ? c.y : c.x, tam = ax === 1 ? c.h : c.w;
+      g.forEach((s, m) => {
+        const pos = ini + tam * (m + 1) / (g.length + 1), pts = rotas[s.r], copia = pts.map(p => p.slice());
+        copia[s.i][ax] = pos; copia[s.k][ax] = pos;
+        const n = pts.length, A = porId[ligacoes[s.r].de], B = porId[ligacoes[s.r].para];
+        for (let j = 0; j < n - 1; j++) if (trechoRuim(copia, j, A, B, caixas)) return;
+        rotas[s.r] = copia;
+      });
+    });
   }
 
   /** lugar do nome da relação: num trecho do caminho onde o quadrinho não cubra bloco nem outro nome (em pé nos corredores estreitos) */
@@ -244,8 +315,20 @@ const Rotas = (() => {
     return pts ? suaviza(pts, caixas, A, B) : null;
   }
 
+  /** pernas do meio de um caminho em ângulo que dá para arrastar: {j, ax (0 = anda em x), de, ate, x, y} */
+  function quebrasDe(pts) {
+    const out = [];
+    for (let j = 1; j <= pts.length - 3; j++) {
+      const a = pts[j], b = pts[j + 1], vert = Math.abs(a[0] - b[0]) < 0.2;
+      if (!vert && Math.abs(a[1] - b[1]) >= 0.2) continue;
+      const ax = vert ? 0 : 1, de = pts[j - 1][ax], ate = pts[j + 2][ax];
+      if (Math.abs(ate - de) >= 20) out.push({j, ax, de, ate, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2});
+    }
+    return out;
+  }
+
   /** todas as setas de uma vez. blocos = {id: {x, y, w, h}}; ligacoes = [{id, de, para, texto, formato}] */
-  function todas(blocos, ligacoes) {
+  function todas(blocos, ligacoes, opcoes = {}) {
     const caixas = Object.values(blocos), grades = {}, par = {}, memo = {};
     const grade = M => grades[M] || (grades[M] = montaGrade(caixas, M));
     const feitas = ligacoes.map(l => {
@@ -258,12 +341,15 @@ const Rotas = (() => {
       return p ? {tipo: 'linha', pts: p} : null;
     });
     const ortos = feitas.map(r => r && r.orto ? r.pts : null);
+    ortos.forEach((pts, i) => { if (pts) { alongaPonta(pts, RETO_NA_PONTA, blocos[ligacoes[i].de], blocos[ligacoes[i].para], caixas); const inv = pts.slice().reverse(); alongaPonta(inv, RETO_NA_SAIDA, blocos[ligacoes[i].para], blocos[ligacoes[i].de], caixas); for (let j = 0; j < pts.length; j++) pts[j] = inv[pts.length - 1 - j]; } });          // a quina nunca fica colada na cabeça da seta
+    if (opcoes.centralizar !== false) ortos.forEach((pts, i) => { if (pts) centraliza(pts, blocos[ligacoes[i].de], blocos[ligacoes[i].para], caixas, ligacoes[i].q); });          // quebra no meio do espaço entre os blocos, não colada na cabeça
+    if (opcoes.espalhar !== false) espalhaPontas(ortos, ligacoes, blocos, caixas);          // várias setas no mesmo lado: pontas em intervalos iguais
     separa(ortos, ligacoes, blocos, caixas);          // setas em ângulo que andariam uma em cima da outra
     const usados = [], saida = {};
     ligacoes.forEach((l, i) => {
       const r = feitas[i];
       if (!r) { saida[l.id] = null; return; }
-      if (ortos[i]) r.pts = ortos[i];
+      if (ortos[i]) { r.pts = ortos[i]; r.quebras = quebrasDe(ortos[i]); }
       r.rot = lugarDoNome(amostra(r), l.texto, caixas, usados);
       saida[l.id] = r;
     });
@@ -280,6 +366,6 @@ const Rotas = (() => {
     return d + ` L${P[P.length - 1]}`;
   }
 
-  return {todas, svg, cruza, amostra, atravessa, direta, curvada, lugarDoNome, quina};
+  return {todas, svg, cruza, amostra, atravessa, direta, curvada, lugarDoNome, quina, alongaPonta, espalhaPontas, centraliza};
 })();
 if (typeof module !== 'undefined') module.exports = Rotas;

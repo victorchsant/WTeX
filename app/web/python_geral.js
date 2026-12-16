@@ -9,47 +9,7 @@
   let aoMudarCb = null, timer = 0;
 
   /* ---------------------------------------------------------------- coloração: classes iguais às do TeX */
-  const KW = new Set('and as assert async await break class continue del elif else except finally for global if in is nonlocal not or pass raise return try while with yield'.split(' '));
-  const DEF = new Set(['def', 'class', 'import', 'from', 'lambda']);
-  const CONST = new Set(['True', 'False', 'None', 'self', 'cls', 'Ellipsis']);
-  const BUILT = new Set('print len range int float str list dict set tuple sum min max abs round sorted enumerate zip map filter open input type isinstance bool any all reversed divmod pow repr format iter next hash id dir vars getattr setattr hasattr callable super object bytes complex frozenset slice chr ord hex bin oct exec eval'.split(' '));
-  const RE_ID = /[A-Za-z_][A-Za-z0-9_]*/y, RE_NUM = /(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d+)?)[jJ]?/y, RE_DECO = /@[A-Za-z_][\w.]*/y;
-  function fimString(t, i, q) {          // i = depois da aspa de abertura; devolve o índice depois da aspa de fechamento
-    const n = t.length, tri = q.length === 3;
-    while (i < n) {
-      const c = t[i];
-      if (c === '\\') { i += 2; continue; }
-      if (tri ? t.startsWith(q, i) : c === q) return i + q.length;
-      if (!tri && c === '\n') return i;          // string simples sem fechar: termina na linha
-      i++;
-    }
-    return n;
-  }
-  function tokens(t) {
-    const out = [], n = t.length; let i = 0, depoisDe = '';
-    const poe = (s, e, c) => { if (e > s && c) out.push([s, e, c]); };
-    while (i < n) {
-      const c = t[i];
-      if (c === '#') { let j = t.indexOf('\n', i); if (j < 0) j = n; poe(i, j, 'c'); i = j; continue; }
-      if (c === '"' || c === "'") { const q = t.startsWith(c.repeat(3), i) ? c.repeat(3) : c, e = fimString(t, i + q.length, q); poe(i, e, q.length === 3 ? 'v' : 'a'); i = e; depoisDe = ''; continue; }
-      if (c === '@' && /^[ \t]*$/.test(t.slice(t.lastIndexOf('\n', i - 1) + 1, i))) { RE_DECO.lastIndex = i; const m = RE_DECO.exec(t); if (m) { poe(i, i + m[0].length, 's'); i += m[0].length; continue; } }
-      if (/[A-Za-z_]/.test(c)) {
-        RE_ID.lastIndex = i; const m = RE_ID.exec(t), id = m[0], fim = i + id.length;
-        if (/^[rRbBuUfF]{1,2}$/.test(id) && (t[fim] === '"' || t[fim] === "'")) { const q = t.startsWith(t[fim].repeat(3), fim) ? t[fim].repeat(3) : t[fim], e = fimString(t, fim + q.length, q); poe(i, e, q.length === 3 ? 'v' : 'a'); i = e; continue; }
-        let cl = '';
-        if (depoisDe === 'def' || depoisDe === 'class') cl = 's';
-        else if (DEF.has(id)) cl = 'd'; else if (KW.has(id)) cl = 'k'; else if (CONST.has(id)) cl = 'e'; else if (BUILT.has(id)) cl = 'f';
-        else { let j = fim; while (t[j] === ' ') j++; if (t[j] === '(') cl = 'f'; }
-        poe(i, fim, cl); depoisDe = (id === 'def' || id === 'class') ? id : ''; i = fim; continue;
-      }
-      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(t[i + 1] || ''))) { RE_NUM.lastIndex = i; const m = RE_NUM.exec(t); if (m && m[0]) { poe(i, i + m[0].length, 'm'); i += m[0].length; depoisDe = ''; continue; } }
-      if ('()[]{}'.includes(c)) { poe(i, i + 1, 'b'); i++; continue; }
-      if ('+-*/%=<>!&|^~'.includes(c)) { poe(i, i + 1, 'x'); i++; depoisDe = ''; continue; }
-      if (c !== ' ' && c !== '\t' && c !== '\n') depoisDe = '';
-      i++;
-    }
-    return out;
-  }
+  const tokens = window.WTeXLing.tokensPy;
 
   /* ---------------------------------------------------------------- exemplos */
   const EXEMPLOS = [

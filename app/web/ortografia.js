@@ -39,7 +39,7 @@
     return r;
   }
   function confere(p) {
-    const w = p.toLowerCase().replace(/’/g, "'");
+    const w = limpa(p).toLowerCase().replace(/’/g, "'").normalize('NFC');
     if (usuario.has(w) || sessao.has(w) || deExatas(w)) return true;
     const partes = w.split('-').filter(Boolean);
     return partes.every(x => {
@@ -57,14 +57,28 @@
     'hausdorff gaussian wandering resonant elliptic hyperbolic parabolic integrable oscillatory radial unital simply degeneracy').split(' '));
 
   /* ---- código LaTeX: troca por espaços tudo que não é texto (mesmo tamanho, para os índices valerem no original) */
+  const limpa = w => w.replace(/͏/g, '');          // tira o preenchimento invisível dos acentos do LaTeX (acentos_tex.js)
   function mascara(s) {
+    if (window.TexAcentos) s = window.TexAcentos.substitui(s);          // Poincar\'e, Gr\"obner, Stra\ss e… viram a palavra de verdade (mesmo tamanho)
     const faixas = []; let m;
     const apaga = re => { re.lastIndex = 0; while ((m = re.exec(s))) { faixas.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; } };
     apaga(/(?<!\\)%[^\n]*/g);
     apaga(/\\\$/g);
     apaga(/\\begin\{(equation|align|gather|multline|eqnarray|flalign|alignat|displaymath|math|tikzpicture|axis|verbatim|lstlisting|minted|pgfpicture)\*?\}[\s\S]*?\\end\{\1\*?\}/g);
     apaga(/\$\$[\s\S]*?\$\$|\$[^$\n][^$]*?\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g);
-    apaga(/\\(?:begin|end|label|ref|eqref|autoref|cref|Cref|pageref|nameref|cite[a-zA-Z]*|input|include|usepackage|documentclass|includegraphics|bibliography|bibliographystyle|url|bibitem|hyperref|newcommand|renewcommand|providecommand|DeclareMathOperator|newtheorem|setlength|definecolor|color|textcolor|pagestyle|geometry|hypersetup|newenvironment|renewenvironment|theoremstyle|numberwithin|selectlanguage|newcounter|setcounter|usetikzlibrary|tikzset)\*?(?:\[[^\]]*\])*(?:\{[^{}]*\})*/g);
+    if (T.opc.ortIgnoraBib !== false) {          // bibliografia (\begin{thebibliography} e entradas @article{…} de .bib): nomes e títulos em outras línguas não são corrigidos
+      apaga(/\\begin\{thebibliography\}[\s\S]*?\\end\{thebibliography\}/g);
+      const re = /(?:^|\n)[ \t]*@[A-Za-z]+[ \t]*[{(]/g;
+      while ((m = re.exec(s))) {
+        const ab = s[m.index + m[0].length - 1], fe = ab === '{' ? '}' : ')'; let nivel = 1, k = m.index + m[0].length;
+        for (; k < s.length && nivel; k++) { const c = s[k]; if (c === '\\') { k++; continue; } if (c === ab) nivel++; else if (c === fe) nivel--; }
+        faixas.push([m.index, k]); re.lastIndex = Math.max(re.lastIndex, k);
+      }
+    }
+    apaga(/\[[^\]\n]*=[^\]\n]*\]/g);          // opções chave=valor: [label=(\arabic*), leftmargin=*], [width=5cm]…
+    apaga(/\\(?:documentclass|usepackage|includegraphics|hypersetup|geometry)\*?\s*\[[^\]\n]*\]|\\begin\{(?:figure|table|tabular|tabularx|minipage|wrapfigure|enumerate|itemize|description|tikzpicture|center|multicols|array|longtable)\*?\}\s*\[[^\]\n]*\]/g);          // listas de opções sem '=': [htbp], [utf8], [a4paper,12pt]
+    apaga(/\\(?:begin|end|label|ref|eqref|autoref|cref|Cref|pageref|nameref|cite[a-zA-Z]*|input|include|usepackage|documentclass|includegraphics|bibliography|bibliographystyle|url|bibitem|hyperref|newcommand|renewcommand|providecommand|DeclareMathOperator|newtheorem|setlength|definecolor|color|pagestyle|geometry|hypersetup|newenvironment|renewenvironment|theoremstyle|numberwithin|selectlanguage|newcounter|setcounter|usetikzlibrary|tikzset)\*?(?:\[[^\]]*\])*(?:\{[^{}]*\})*/g);
+    apaga(/\\(?:textcolor|colorbox)\*?(?:\[[^\]]*\])*\s*\{[^{}]*\}|\\fcolorbox\*?(?:\[[^\]]*\])*\s*\{[^{}]*\}\s*\{[^{}]*\}/g);          // só a(s) cor(es); o texto colorido continua sendo conferido
     apaga(/\\[A-Za-z@]+\*?|\\./g);
     faixas.sort((x, y) => x[0] - y[0]);
     let out = '', p = 0;          // troca por espaços (mantém as quebras de linha): mesmo tamanho, para os índices valerem no original
@@ -126,13 +140,13 @@
   function agenda(el, ms, porRolagem) {
     clearTimeout(timers.get(el));
     const n = el.value ? el.value.length : 0;          // texto grande: espera mais para não pesar enquanto você digita
-    timers.set(el, setTimeout(async () => { await prepara(); if (alvoCodigo(el)) verificaTex(el, porRolagem); else verificaVisual(); }, ms || Math.min(1200, 350 + n / 150)));
+    timers.set(el, setTimeout(async () => { await prepara(); if (alvoCodigo(el)) { verificaTex(el, porRolagem); avisaLista(); } else verificaVisual(); }, ms || Math.min(1200, 350 + n / 150)));
   }
   ['input', 'focusin'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (alvoCodigo(t)) agenda(t); else if (t && t.closest && t.closest('.rico')) agenda(t.closest('.rico')); }, true));
   document.addEventListener('scroll', e => { const t = e.target; if (alvoCodigo(t)) { const h = camada(t); if (h) { h.scrollTop = t.scrollTop; h.scrollLeft = t.scrollLeft; } if (t.value.length > GRANDE) agenda(t, 140, true); } }, true);
   document.addEventListener('focusout', e => { if (alvoCodigo(e.target)) { const h = camada(e.target); if (h) h.innerHTML = ''; const st = estados.get(e.target); if (st) st.jan = null; } }, true);
   /** liga/desliga ou troca de idioma no menu: revê o que está na tela */
-  T.hooks.ortografiaMudou = async recarrega => { memo.clear(); if (recarrega === true) langs().forEach(l => { if (!dic[l]) delete carregando[l]; }); await prepara(); verificaVisual(); const ta = $('#cod'); if (ta) verificaTex(ta); const ed = document.querySelector('.ed-src'); if (ed) verificaTex(ed); };
+  T.hooks.ortografiaMudou = async recarrega => { memo.clear(); cacheSug.clear(); if (recarrega === true) langs().forEach(l => { if (!dic[l]) delete carregando[l]; }); await prepara(); verificaVisual(); const ta = $('#cod'); if (ta) verificaTex(ta); avisaLista(); const ed = document.querySelector('.ed-src'); if (ed) verificaTex(ed); };
 
   /* ---- sugestões */
   const ALFA = 'abcdefghijklmnopqrstuvwxyzáàâãäéèêëíìîïóòôõöúùûüçñßœæ'.split('');
@@ -146,16 +160,58 @@
     }
     return r;
   }
+  /** a e b estão a no máximo 2 edições (troca, inserção, remoção, transposição)? */
+  function ate2(a, b) {
+    const n = a.length, m = b.length; if (Math.abs(n - m) > 2) return false;
+    let prev2 = null, prev = Array.from({ length: m + 1 }, (_, j) => j);
+    for (let i = 1; i <= n; i++) {
+      const cur = [i]; let min = i;
+      for (let j = 1; j <= m; j++) {
+        let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+        cur.push(v); if (v < min) min = v;
+      }
+      if (min > 2) return false;
+      prev2 = prev; prev = cur;
+    }
+    return prev[m] <= 2;
+  }
+  function aDuasEdicoes(w, ds) {
+    const r = [];
+    ds.forEach(d => {
+      if (!d.porInicial) { d.porInicial = new Map(); d.lista.forEach(p => { const c = p[0]; let l = d.porInicial.get(c); if (!l) d.porInicial.set(c, l = []); l.push(p); }); }
+      (d.porInicial.get(w[0]) || []).forEach(p => { if (Math.abs(p.length - w.length) <= 2 && p !== w && ate2(w, p)) { const k = d.rank.get(p); if (k !== undefined) r.push([p, k / d.lista.length]); } });
+    });
+    return r;
+  }
   function sugestoes(palavra) {
     const w = palavra.toLowerCase(), ds = langs().map(l => dic[l]).filter(Boolean);
     ds.forEach(d => { if (!d.rank) d.rank = new Map(d.lista.map((p, i) => [p, i])); });
     const pontua = cs => { const r = []; cs.forEach(c => ds.forEach(d => { const k = d.rank.get(c); if (k !== undefined) r.push([c, k / d.lista.length]); })); return r; };
     let cand = pontua(edicoes(w));
-    if (cand.length < 3 && w.length <= 11) { const e2 = new Set(); edicoes(w).forEach(x => edicoes(x).forEach(y => e2.add(y))); cand = cand.concat(pontua(e2)); }
+    if (cand.length < 3 && w.length <= 11) cand = cand.concat(aDuasEdicoes(w, ds));          // (gerar todas as edições das edições levava ~0,5 s por palavra: agora varre só as palavras da mesma inicial e de tamanho parecido)
     const vistos = new Set(), saida = [];
     cand.sort((a, b) => a[1] - b[1]).forEach(([c]) => { if (!vistos.has(c) && saida.length < 5) { vistos.add(c); saida.push(palavra[0] === palavra[0].toUpperCase() && palavra[0] !== palavra[0].toLowerCase() ? c[0].toUpperCase() + c.slice(1) : c); } });
     return saida;
   }
+
+  const cacheSug = new Map();          // palavra -> sugestões (calcular é caro: edições de 1 e 2 letras contra a lista inteira); some quando o dicionário ou as palavras do usuário mudam
+  const sugereCache = p => { let r = cacheSug.get(p); if (!r) { r = sugestoes(p); if (cacheSug.size > 3000) cacheSug.clear(); cacheSug.set(p, r); } return r; };
+  /* ---- API para a ferramenta Gramática: as palavras fora do dicionário aparecem na lista junto com os apontamentos da revisão */
+  T.ortografia = {
+    ativo: () => ligado() && langs().some(l => dic[l]),
+    itens: texto => { const masc = mascara(texto); return palavrasErradas(masc).slice(0, 400).map(([ini, fim]) => ({ ini, fim, palavra: limpa(masc.slice(ini, fim)).normalize('NFC') })); },
+    sugere: sugereCache,
+    /** calcula as sugestões aos poucos (fatias de ~12 ms) para a tela não travar com muitas palavras: cb(índice, palavra, sugestões); vivo() = false cancela */
+    sugereAos(palavras, cb, vivo) {
+      let i = 0;
+      const passo = () => { if (!vivo()) return; const fim = performance.now() + 12; while (i < palavras.length && performance.now() < fim) { cb(i, palavras[i], sugereCache(palavras[i])); i++; } if (i < palavras.length) setTimeout(passo, 0); };
+      setTimeout(passo, 0);
+    },
+    adiciona: w => { usuario.add(w.toLowerCase()); T.ls.set('dicUsuario', [...usuario]); T.hooks.ortografiaMudou(); },
+    ignora: w => { sessao.add(w.toLowerCase()); T.hooks.ortografiaMudou(); }
+  };
+  const avisaLista = () => { if (T.hooks.listaGram) T.hooks.listaGram(); };
 
   /* ---- menu do botão direito numa palavra errada */
   let menu = null;
@@ -186,7 +242,7 @@
       await prepara(); const v = t.value, pos = t.selectionStart, masc = mascara(v);
       const r = palavrasErradas(masc).find(([a, b]) => pos >= a && pos <= b); if (!r) return;
       ev.preventDefault();
-      abreMenu(ev.clientX, ev.clientY, v.slice(r[0], r[1]), nova => { t.setRangeText(nova, r[0], r[1], 'end'); t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); });
+      abreMenu(ev.clientX, ev.clientY, limpa(masc.slice(r[0], r[1])).normalize('NFC'), nova => { t.setRangeText(nova, r[0], r[1], 'end'); t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); });
       return;
     }
     const raiz = t && t.closest && t.closest('.rico'); if (!raiz || t.closest('[contenteditable=false], math-field')) return;

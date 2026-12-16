@@ -88,6 +88,8 @@ Anotações, numa constante em MAIÚSCULAS no começo da linha: `@param min max 
 
 ## Python e TikZ Editor
 
+Os campos de código (Python, TikZ e os demais) têm o realce de sintaxe do editor.
+
 - **Python**: editor para testar códigos, com saída e imagens.
 - **TikZ Editor**: um editor de terceiros que é baixado quando você pedir.
 

@@ -108,6 +108,8 @@ def peso_animado(c):
 
 
 def so_html(c):
+    if (c.get('mascara') or {}).get('forma') not in (None, '', 'nenhuma') or (c.get('params') or {}).get('sentido') == 'reverso':
+        return True          # máscara em forma e vídeo em reverso: só o navegador desenha
     return (c.get('params') or {}).get('anim') in ANIM_SO_HTML.get(c.get('tipo'), ()) or peso_animado(c)
 
 

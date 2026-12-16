@@ -67,6 +67,7 @@ Status tags: ✅ built and tested · 🧪 built, only partly tested (the note sa
 - ✅ Library of PDF articles: analyses each article and finds theorems, lemmas, definitions, examples and proofs (English and Portuguese labels), keeps clippings and checks.
 - ✅ Statements tab with filters by type and article; every statement opens in its source PDF.
 - ✅ **Diagrams** of relations between statements, with arrows that route around the cards, several arrow styles and animated arrow flow; automatic relations.
+- ✅ Right-click actions, three box styles, export to PNG, PDF, SVG and animation, and **sessions** (analyses and diagrams saved as a file and reopened on the same PDFs).
 - ✅ Generates a `.tex` from the selected statements; renames PDFs by title and arranges them in folders (with preview and undo).
 - ✅ OCR for scanned pages and formulas (shared with the editor); optional labels that can be shown or hidden.
 
@@ -79,7 +80,9 @@ Status tags: ✅ built and tested · 🧪 built, only partly tested (the note sa
 
 ### LRender (Animation)
 - ✅ **Presentation**: Beamer slides turned into a narrated video.
-- ✅ **Video Editor**: timeline with formulas, equation steps, animated graphs, areas under curves, vectors, shapes and text (with animated weight), keyframes (position, zoom, rotation, opacity, blur, colour), copy/paste of animations, 5 ready lessons and 14 templates.
+- ✅ **Video Editor**: timeline with formulas, equation steps, animated graphs, areas under curves, vectors, shapes and text (with animated weight), keyframes (position, zoom, rotation, opacity, blur, colour), copy/paste of animations, 5 ready lessons and 27 templates.
+- ✅ **Advanced mathematics** elements: parametric, polar and implicit curves, vector fields, rotating 3D surfaces, dynamic geometry, matrices, graphs, distributions and the complex plane; **ready Manim scenes** (Pythagoras, linear maps, sine on the circle, Taylor, surfaces and solids of revolution).
+- ✅ Editing tools: multiple selection, group, align and distribute, lock, timeline markers, shape masks, reverse video, audio fades and ducking, captions from the narration, animated TexAnalyst diagrams.
 - ✅ Two render engines, **HTML** (Playwright + Chromium) and **Manim**; narration with offline voices (Kokoro, Piper) and a loudness check (LUFS).
 - 🧪 Manim engine (tested on throw-away projects; some effects pass through the browser); screen, camera and voice recording (tested only with simulated devices).
 

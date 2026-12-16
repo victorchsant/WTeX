@@ -35,3 +35,27 @@ gaussian gaussiano gaussiana galoisiano gödelian hamiltonian hamiltoniano hamil
 jacobian jacobiano jacobiana kählerian kahlerian kähleriano lagrangian lagrangiano lagrangiana laplacian laplaciano lebesguiano lipschitzian lipschitziano lipschitziana lorentzian lorentziano lorentziana
 markovian markoviano markoviana minkowskian neumanniano newtonian newtoniano newtoniana noetherian noetheriano noetheriana pythagorean pitagórico pitagórica pitagorico
 poissonian poissoniano poissoniana riemannian riemanniano riemanniana semiriemannian pseudoriemanniano wronskian wronskiano platônico platonico platonic archimedean arquimediano arquimediana
+
+# --- cientistas (físicos, químicos, astrônomos, biólogos, engenheiros, computação) e mais matemáticos (acrescentado em 15/12/2026)
+aristóteles aristoteles platão platao sócrates socrates demócrito democrito anaximandro heráclito heraclito parmênides parmenides hipócrates hipocrates hiparco hipparchus aristarco aristarchus
+galileu copérnico copernico copernicus tycho brahe hevelius halley herschel messier struve hubble lemaître lemaitre hoyle sagan shapley eddington penzias zwicky rubin oort kuiper
+hooke boyle mariotte arago foucault fizeau doppler bunsen faraday henry oersted ørsted volta galvani hertz tesla marconi edison
+joule thomson clausius clapeyron nernst born fermi bose majorana schwinger tomonaga dyson gell-mann gellmann weinberg glashow salam higgs englert nambu hawking bekenstein thorne weiss barish gell mann
+rutherford chadwick geiger moseley bragg compton millikan raman kapitsa kapitza abrikosov anderson mott cooper schrieffer bardeen brattain shockley josephson kamerlingh onnes
+curie becquerel röntgen roentgen bethe oppenheimer teller szilard lawrence seaborg meitner strassmann gamow
+lavoisier priestley cavendish dalton avogadro gay-lussac gaylussac berzelius davy mendeleev mendeleiev mendeleyev arrhenius ostwald haber bosch pauling lewis langmuir hückel huckel debye hodgkin franklin crick sanger gay lussac
+mendel lamarck linné linneu linnaeus pasteur koch lister jenner harvey leeuwenhoek haeckel morgan haldane dobzhansky tinbergen skinner pavlov
+bacon spinoza hume kant hegel wittgenstein popper lakatos
+von-neumann babbage lovelace hollerith hopper dijkstra hoare backus kay ritchie kernighan lamport rivest shamir adleman diffie hellman merkle cerf kahn berners-lee minsky mccarthy hinton lecun bengio von berners lee
+froude pitot venturi poiseuille
+apolônio apolonio eratóstenes eratostenes hipácia hipatia bombelli briggs
+aryabhata madhava al-khwarizmi alkhwarizmi khwarizmi omar-khayyam khayyam al-kindi alhazen ibn-al-haytham omar kindi ibn haytham
+jacob johann daniel nicolaus d'alembert condorcet
+emmy ribet frey
+villani lafforgue ngô ngo scholze venkatesh bhargava birkar figalli okounkov
+nunes pedro-nunes oliveira santaló santalo leopoldo-nachbin nachbin elon lages-lima lima mauricio-peixoto peixoto jacob-palis palis manfredo-do-carmo carmo marcelo-viana viana artur-avila avila fernando-codá-marques marques ricardo-mañé mañé mane pedro leopoldo lages mauricio manfredo marcelo artur fernando codá ricardo
+levi-civita ricci-curbastro cantelli civita curbastro
+shafarevich voevodsky
+lamb airy adams de-morgan demorgan
+galileano copernicano keplerian kepleriano maxwelliano boltzmanniano einsteiniano bohriano schrödingeriano diraciano feynmaniano minkowskiano faradaico darwiniano mendeliano pasteuriano lamarckiano leibniziano kantiano hegeliano aristotélico aristotelico turingiano
+heisenbergiano banachiano cauchyano cauchyana fourieriano fourier-analítico analítico

@@ -134,6 +134,8 @@
     if (linha && T.hooks.irNoTex) T.hooks.irNoTex({ linha });
   }
   const rotLinha = p => (p.arquivo_nome && p.arquivo && norm(p.arquivo) !== norm(T.S.caminho) ? p.arquivo_nome + ':' : '') + (p.linha || '');
+  T.ferrVaiPara = vaiPara;          // usado pela janela de problemas (aba Revisar)
+  T.revisarRefs = async () => { const r = await post('revisar', { texto: docTexto(), caminho: T.S.caminho || '' }); revisaoFeita = r; return r.problemas.filter(p => p.tipo !== 'prova'); };          // 1ª parte da Revisar: referências, citações, .bib e arquivos
   const btnLinha = p => p.linha ? `<button type="button" class="ferr-ir btn sm" data-l="${p.linha}" data-f="${esc(p.arquivo || '')}" title="Ir para ${esc(p.arquivo_nome || 'o TeX')}, linha ${p.linha}">${esc(rotLinha(p))}</button>` : '<span class="ferr-ir"></span>';
 
   /* ---------------------------------------------------------------- Log da compilação */
@@ -965,20 +967,35 @@
       clearTimeout(timerEst); if (baixando.length && c.isConnected) timerEst = setTimeout(desenhaEstado, 1200);
       return e;
     }
+    let geracaoGr = 0;
+    let gramRodou = false;          // a revisão de gramática só vale depois de clicar em Verificar: antes disso a lista mostra só a ortografia e avisa que falta a revisão
     function lista() {
       if (!c.isConnected) return;
-      const its = (T.problemas && T.problemas.itensGram()) || [], box = el('gr-lista'), txt = T.problemas ? T.problemas.textoAtual() : '';
-      if (!its.length) { box.innerHTML = ''; return; }
-      const ortog = d => /MORFOLOGIK|HUNSPELL|SPELLER|SPELLING/i.test(d.regra || '');
-      box.innerHTML = its.slice(0, 200).map((d, k) => `<div class="gr-it" data-k="${k}"><div class="gr-msg"><span class="muted small">l.${d.linha}</span> ${esc(d.msg)}</div><div class="gr-ctx">…${esc(txt.slice(Math.max(0, d.ini - 30), d.ini))}<mark>${esc(txt.slice(d.ini, d.fim))}</mark>${esc(txt.slice(d.fim, d.fim + 30))}…</div>
-        <div class="gr-bt">${d.sug.slice(0, 4).map((s, q) => `<button class="btn sm" data-q="${q}" title="${esc(s.rotulo)}">${esc(s.rotulo.replace(/^Trocar por /, '→ '))}</button>`).join('')}<button class="btn sm" data-ir="1">Ir</button>${ortog(d) ? '<button class="btn sm" data-dic="1" title="A palavra deixa de ser marcada em todos os documentos (dados/gramatica_dicionario.txt)">Adicionar ao dicionário</button>' : ''}<button class="btn sm" data-ign="1" title="Esconde todos os apontamentos desta regra neste documento">Ignorar regra</button></div></div>`).join('') + (its.length > 200 ? `<div class="muted small">…e mais ${its.length - 200}.</div>` : '');
+      const itsG = (T.problemas && T.problemas.itensGram()) || [], box = el('gr-lista'), txt = T.problemas ? T.problemas.textoAtual() : '';
+      const O = T.ortografia, itsO = [], revisado = gramRodou || itsG.length > 0;          // palavras fora do dicionário (as mesmas sublinhadas de vermelho no TeX): entram na lista só junto com a revisão (depois de Verificar); o sublinhado no TeX e no Visual continua sempre
+      if (revisado && O && O.ativo()) O.itens(txt).filter(x => !itsG.some(g => g.ini < x.fim && g.fim > x.ini)).slice(0, 150).forEach(x => itsO.push({ orto: true, ini: x.ini, fim: x.fim, linha: txt.slice(0, x.ini).split('\n').length, regra: 'ORTOGRAFIA_WTEX',
+        msg: 'Palavra fora do dicionário: “' + x.palavra + '”', sug: [], palavra: x.palavra }));          // as sugestões chegam aos poucos, depois de a lista aparecer
+      const its = itsO.concat(itsG);
+      const cabSec = k => (k === 0 && itsO.length ? `<div class="gr-sec"><b>Ortografia</b> <span class="muted small">${itsO.length} palavra${itsO.length > 1 ? 's' : ''} fora do dicionário (as sublinhadas de vermelho no TeX)</span></div>` : '')
+        + (k === itsO.length && itsG.length ? `<div class="gr-sec"><b>Gramática e estilo</b> <span class="muted small">${itsG.length} apontamento${itsG.length > 1 ? 's' : ''} da revisão</span></div>` : '');
+      const rodape = revisado && !itsG.length ? '<div class="gr-sec"><b>Gramática e estilo</b> <span class="muted small">a revisão não encontrou apontamentos</span></div>' : '';
+      if (!its.length) { box.innerHTML = rodape; return; }
+      const ortog = d => d.orto || /MORFOLOGIK|HUNSPELL|SPELLER|SPELLING/i.test(d.regra || '');
+      box.innerHTML = its.slice(0, 200).map((d, k) => `${cabSec(k)}<div class="gr-it" data-k="${k}"><div class="gr-msg"><span class="muted small">l.${d.linha}</span> ${esc(d.msg)}</div><div class="gr-ctx">…${esc(txt.slice(Math.max(0, d.ini - 30), d.ini))}<mark>${esc(txt.slice(d.ini, d.fim))}</mark>${esc(txt.slice(d.fim, d.fim + 30))}…</div>
+        <div class="gr-bt">${d.sug.slice(0, 4).map((s, q) => `<button class="btn sm" data-q="${q}" title="${esc(s.rotulo)}">${esc(s.rotulo.replace(/^Trocar por /, '→ '))}</button>`).join('')}<button class="btn sm" data-ir="1">Ir</button>${ortog(d) ? '<button class="btn sm" data-dic="1" title="A palavra deixa de ser marcada em todos os documentos (dados/gramatica_dicionario.txt)">Adicionar ao dicionário</button>' : ''}<button class="btn sm" data-ign="1" title="${d.orto ? 'Não marca esta palavra até fechar o programa' : 'Esconde todos os apontamentos desta regra neste documento'}">${d.orto ? 'Ignorar palavra' : 'Ignorar regra'}</button></div></div>`).join('') + rodape + (its.length > 200 ? `<div class="muted small">…e mais ${its.length - 200}.</div>` : '');
+      const gen = ++geracaoGr, faltam = its.map((d, k) => [d, k]).filter(([d]) => d.orto && !d.sug.length).slice(0, 200);
+      if (O && faltam.length) O.sugereAos(faltam.map(([d]) => d.palavra), (i, w, sug) => {
+        const [d, k] = faltam[i]; d.sug = sug.map(s => ({ rotulo: 'Trocar por “' + s + '”', edits: [{ de: d.ini, ate: d.fim, texto: s }] }));
+        const bt = box.querySelector(`.gr-it[data-k="${k}"] .gr-bt`); if (bt) bt.insertAdjacentHTML('afterbegin', d.sug.slice(0, 4).map((s, q) => `<button class="btn sm" data-q="${q}" title="${esc(s.rotulo)}">${esc(s.rotulo.replace(/^Trocar por /, '→ '))}</button>`).join(''));
+      }, () => gen === geracaoGr && c.isConnected);
       box.onclick = async ev => {
         const it = ev.target.closest('.gr-it'); if (!it) return; const d = its[+it.dataset.k];
         const q = ev.target.closest('[data-q]');
         if (q) { T.problemas.aplica(d, +q.dataset.q); lista(); setTimeout(verifica, 250); return; }
-        if (ev.target.closest('[data-ign]')) { T.problemas.ignoraRegra(d); lista(); return; }
+        if (ev.target.closest('[data-ign]')) { if (d.orto) O.ignora(txt.slice(d.ini, d.fim)); else T.problemas.ignoraRegra(d); lista(); return; }
+        if (ev.target.closest('[data-dic]') && d.orto) { const w = txt.slice(d.ini, d.fim); O.adiciona(w); T.aviso('“' + w + '” adicionada ao dicionário.', 3000); lista(); return; }
         if (ev.target.closest('[data-dic]')) { const w = T.problemas.textoAtual().slice(d.ini, d.fim).replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''); if (w && await UI.adicionaPalavra(w)) { T.aviso('“' + w + '” adicionada ao dicionário.', 2000); verifica(); } return; }
-        if (T.hooks.irNoTex) T.hooks.irNoTex({ linha: d.linha });
+        if (T.hooks.irNoTex) T.hooks.irNoTex({ linha: d.linha, ini: d.ini, fim: d.fim });
       };
     }
     const resumo = r => {
@@ -988,12 +1005,12 @@
     async function verifica() {
       if (UI.ocupado()) return; const e = await desenhaEstado(); if (!e || (e.motor_em_uso === 'languagetool' && (!e.instalado || !e.java))) { el('gr-res').textContent = 'Instale o que falta acima (ou escolha as regras do WTeX) para verificar.'; return; }
       const bt = el('gr-verifica'); bt.disabled = true; const sel = el('gr-idioma').value; if (T.opc) { T.opc.gramIdioma = sel; T.salvaOpc && T.salvaOpc(); }
-      try { const r = await UI.verifica({ idioma: sel, onMsg: m => { el('gr-res').textContent = m; } }); resumo(r); lista(); desenhaEstado(); } catch (x) { el('gr-res').innerHTML = `<span class="ferr-e">${esc(x.message)}</span>`; } finally { bt.disabled = false; }
+      try { const r = await UI.verifica({ idioma: sel, onMsg: m => { el('gr-res').textContent = m; } }); gramRodou = true; resumo(r); lista(); desenhaEstado(); } catch (x) { el('gr-res').innerHTML = `<span class="ferr-e">${esc(x.message)}</span>`; } finally { bt.disabled = false; }
     }
     el('gr-verifica').onclick = verifica;
     T.hooks.listaGram = lista;
     montaFrase(c, UI);
-    el('gr-limpa').onclick = () => { T.problemas.limpaGramatica(); lista(); el('gr-res').textContent = ''; };
+    el('gr-limpa').onclick = () => { T.problemas.limpaGramatica(); gramRodou = false; lista(); el('gr-res').textContent = ''; };
     el('gr-para').onclick = async () => { await T.post('/api/gramatica/parar', {}); desenhaEstado(); };
     el('gr-auto').onchange = ev => { UI.defineAuto(ev.target.checked); if (ev.target.checked) el('gr-res').textContent = 'Verificação automática ligada: roda sozinha ~2,5 s depois que você para de digitar.'; };
     const solta = UI.ouve(r => { if (!c.isConnected) { solta(); return; } if (r.desligou) { el('gr-auto').checked = false; desenhaEstado(); } if (r.ocupado === true) el('gr-res').textContent = 'Verificando em segundo plano…'; else if (r.itens) { resumo(r); lista(); } else if (r.ok === false) resumo(r); });

@@ -360,6 +360,48 @@
   const DE_FECHAR = new Set(['chave-aberta', 'matematica-aberta', 'falta-end']);          // o que falta fechar: já mostra onde o fechamento entra
   /** a linha como fica com a correção s (a primeira mudança dela) */
   function comoFica(s) { const e = s.edits[0]; if (!e) return ''; const r = V.trechoMarcado(doc.texto, e.de, e.ate, e.texto); return `<span class="er-pos">com “${esc(s.rotulo)}” (linha ${r.linha}):</span><code>${r.html}</code>`; }
+  /* ---- abas da janela: LaTeX (a de sempre, a única que conta no botão do alto), Ortografia e Revisar (só a 1ª parte: referências, citações, .bib e arquivos) */
+  let abaPop = 'latex'; const rev = { dados: null, carregando: false, erro: '', texto: '' }; let ortoMemo = { texto: null, lista: [] };
+  const abreFerr = k => { fechaPop(); if (window.TexDock && window.TexDock.abrir) window.TexDock.abrir('ferr_' + k); else if (T.ferramentas) T.ferramentas(k); };
+  function itensOrto() {
+    const O = T.ortografia, t = textoDoc();
+    if (!O || !O.ativo()) return null;
+    if (ortoMemo.texto !== t) ortoMemo = { texto: t, lista: O.itens(t).slice(0, 100).map(x => ({ ...x, linha: t.slice(0, x.ini).split('\n').length })) };
+    return ortoMemo.lista;
+  }
+  function corpoOrto() {
+    const l = itensOrto(), O = T.ortografia, btnFer = '<div class="er-sec er-ferr"><button type="button" class="btn sm" data-a="ir-gram">Abrir a ferramenta Gramática (revisão completa) →</button></div>';
+    if (!l) return '<div class="er-lista">' + btnFer + '<div class="er-vazio">O corretor está desligado ou sem dicionário.<br><span class="muted">Ligue em ☰ › Configurações › Idiomas e corretor.</span></div></div>';
+    if (!l.length) return '<div class="er-lista">' + btnFer + '<div class="er-vazio">✓ Nenhuma palavra fora do dicionário.<br><span class="muted">São as mesmas palavras sublinhadas de vermelho no TeX e no Visual. A gramática e o estilo ficam na ferramenta Gramática.</span></div></div>';
+    return '<div class="er-lista">' + btnFer + '<div class="er-sec">' + l.length + ' palavra' + (l.length > 1 ? 's' : '') + ' fora do dicionário (as sublinhadas de vermelho)</div>' + l.map((x, k) => `<div class="er-item aviso" data-o="${k}"><div class="er-topo"><span class="er-ic aviso">⚠</span><span class="er-msg">“${esc(x.palavra)}”</span><button type="button" class="er-ir" data-a="ir-o">linha ${x.linha}</button></div>
+      <div class="er-sugs"><span class="er-sug-lista"></span><button type="button" class="er-fix" data-a="dic-o">Adicionar ao dicionário</button></div></div>`).join('') + '</div>';
+  }
+  let geracaoSug = 0;
+  function preencheSugs() {          // as sugestões chegam aos poucos: a aba abre na hora e os botões de troca aparecem em seguida
+    const O = T.ortografia, g = ++geracaoSug, els = pop ? [...pop.querySelectorAll('.er-item[data-o] .er-sug-lista')] : [], pal = els.map(e => ortoMemo.lista[+e.closest('.er-item').dataset.o].palavra);
+    if (O && pal.length) O.sugereAos(pal, (i, w, sug) => { if (els[i] && els[i].isConnected) els[i].innerHTML = sug.slice(0, 3).map(s => `<button type="button" class="er-fix" data-a="troca-o" data-s="${esc(s)}">${esc(s)}</button>`).join(''); }, () => g === geracaoSug && pop && abaPop === 'orto');
+  }
+  async function carregaRevisar() {
+    if (rev.carregando || !T.revisarRefs) return;
+    rev.carregando = true; rev.erro = ''; if (pop) desenhaLista();
+    try { rev.dados = await T.revisarRefs(); rev.texto = textoDoc(); } catch (e) { rev.erro = e.message || 'Falhou.'; }
+    rev.carregando = false; if (pop) desenhaLista();
+  }
+  function corpoRevisar() {
+    const btnFer = '<div class="er-sec er-ferr"><button type="button" class="btn sm" data-a="ir-revisar">Abrir a ferramenta Revisar (enunciados, notação, estilo e números) →</button></div>';
+    const com = h => '<div class="er-lista">' + btnFer + h + '</div>';
+    if (rev.carregando) return com('<div class="er-vazio">Conferindo os cruzamentos…</div>');
+    if (rev.erro) return com(`<div class="er-vazio">${esc(rev.erro)}</div>`);
+    if (!rev.dados) return com('<div class="er-vazio">Clique em “Verificar de novo” para conferir os cruzamentos: referências, citações e arquivos que apontam para algo que não existe.</div>');
+    const NV = { erro: '✖', aviso: '⚠', info: 'ℹ' };
+    const itens = rev.dados.map((x, k) => `<div class="er-item ${x.nivel === 'erro' ? 'erro' : 'aviso'}" data-r="${k}"><div class="er-topo"><span class="er-ic ${x.nivel === 'erro' ? 'erro' : 'aviso'}">${NV[x.nivel] || '•'}</span><span class="er-msg">${esc(x.msg)}</span>${x.linha ? `<button type="button" class="er-ir" data-a="ir-r">${esc((x.arquivo_nome && x.arquivo && norm(x.arquivo) !== norm(T.S.caminho) ? x.arquivo_nome + ':' : '') + 'linha ' + x.linha)}</button>` : ''}</div></div>`).join('');
+    return com('<div class="er-sec">Referências, citações, .bib e arquivos' + (rev.texto && rev.texto !== textoDoc() ? ' · o texto mudou: Verificar de novo' : '') + '</div>' + (itens || '<div class="er-vazio">✓ Nada de errado encontrado.</div>'));
+  }
+  function abasHtml() {
+    const nO = (itensOrto() || []).length, nR = rev.dados ? rev.dados.length : null;
+    const b = (k, n, c) => `<button type="button" class="er-aba${abaPop === k ? ' sel' : ''}" data-aba="${k}"${k === 'revisar' ? ' title="Referências, citações, .bib e arquivos: o que aponta para algo que não existe"' : ''}>${n}${c ? ` <span class="muted">${c}</span>` : ''}</button>`;
+    return `<div class="er-abas">${b('latex', 'LaTeX', '')}${b('orto', 'Ortografia', nO || '')}${b('revisar', 'Cruzamentos', nR || '')}</div>`;
+  }
   function desenhaLista() {
     const itens = [];
     compil.forEach((d, k) => itens.push({ k: 'c' + k, d, nivel: d.nivel === 'aviso' ? 'aviso' : 'erro', origem: 'compilacao' }));
@@ -374,17 +416,32 @@
         (d.onde ? `<div class="er-dica">${esc(d.onde)}${d.percebido ? ' O LaTeX só percebeu na linha ' + d.percebido + '.' : ''}</div>` : '') + ponto + como +
         (d.dicaTxt ? `<div class="er-dica">${esc(d.dicaTxt)}</div>` : '') + (d.sug.length ? '<div class="er-sugs">' + d.sug.slice(0, 4).map((s, q) => `<button type="button" class="er-fix" data-s="${q}" title="${esc(s.rotulo)}">${esc(s.rotulo)}</button>`).join('') + '</div>' : '') + '</div>';
     }).join('') : '<div class="er-vazio">✓ Nenhum problema encontrado.<br><span class="muted">O verificador procura erros de sintaxe do LaTeX: parênteses, colchetes e chaves sem fechar, fórmulas e ambientes que abrem e não fecham (ou fecham sem ter aberto), símbolos fora do lugar, referências e citações sem destino e nomes de ambiente digitados errado.</span></div>';
-    pop.innerHTML = `<div class="er-cab"><b>Problemas</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos</span><span class="grow"></span><button type="button" class="btn sm" data-a="reler">Verificar de novo</button></div><div class="er-lista">${cab}${corpo}${ocultos ? `<div class="er-sec">${ocultos} aviso${ocultos > 1 ? 's' : ''} ignorado${ocultos > 1 ? 's' : ''} <button type="button" class="er-ir" data-a="restaurar">mostrar de novo</button></div>` : ''}</div>`;
+    if (abaPop !== 'latex') { pop.innerHTML = `<div class="er-cab"><b>Problemas</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos <span title="A contagem do botão só inclui os problemas de LaTeX">(LaTeX)</span></span><span class="grow"></span>${abaPop === 'revisar' ? '<button type="button" class="btn sm" data-a="reler-r">Verificar de novo</button>' : ''}</div>` + abasHtml() + (abaPop === 'orto' ? corpoOrto() : corpoRevisar()); pop._itens = itens; if (abaPop === 'orto') preencheSugs(); return; }
+        pop.innerHTML = `<div class="er-cab"><b>Problemas</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos</span><span class="grow"></span><button type="button" class="btn sm" data-a="reler">Verificar de novo</button></div>${abasHtml()}<div class="er-lista">${cab}${corpo}${ocultos ? `<div class="er-sec">${ocultos} aviso${ocultos > 1 ? 's' : ''} ignorado${ocultos > 1 ? 's' : ''} <button type="button" class="er-ir" data-a="restaurar">mostrar de novo</button></div>` : ''}</div>`;
     pop._itens = itens;
   }
   botao.onclick = () => {
     if (pop) { fechaPop(); return; }
-    rodaDoc();
+    rodaDoc(); abaPop = 'latex';
     pop = document.createElement('div'); pop.className = 'erros-pop'; document.body.appendChild(pop); desenhaLista();
     const r = botao.getBoundingClientRect(); pop.style.top = (r.bottom + 6) + 'px';
     const larg = pop.getBoundingClientRect().width;          // alinha à direita do botão, mas nunca sai da janela (janela estreita)
     pop.style.left = Math.max(8, Math.min(r.right + 4 - larg, innerWidth - larg - 8)) + 'px'; pop.style.right = 'auto';
     pop.addEventListener('click', ev => {
+      const ab = ev.target.closest('[data-aba]'); if (ab) { abaPop = ab.dataset.aba; if (abaPop === 'revisar' && !rev.dados && !rev.carregando) carregaRevisar(); desenhaLista(); return; }
+      if (ev.target.closest('[data-a="reler-r"]')) { carregaRevisar(); return; }
+      if (ev.target.closest('[data-a="ir-gram"]')) { abreFerr('gramatica'); return; }
+      if (ev.target.closest('[data-a="ir-revisar"]')) { abreFerr('revisar'); return; }
+      const io = ev.target.closest('[data-o]');
+      if (io && abaPop === 'orto') {
+        const x = ortoMemo.lista[+io.dataset.o], O = T.ortografia; if (!x) return;
+        const tr = ev.target.closest('[data-a="troca-o"]'), dc = ev.target.closest('[data-a="dic-o"]');
+        if (tr) { corrige({ texto: textoDoc() }, { ini: x.ini, fim: x.fim }, { rotulo: 'Trocar por “' + tr.dataset.s + '”', edits: [{ de: x.ini, ate: x.fim, texto: tr.dataset.s }] }, 'doc'); ortoMemo.texto = null; desenhaLista(); return; }
+        if (dc) { O.adiciona(x.palavra); T.aviso('“' + x.palavra + '” adicionada ao dicionário.', 3000); ortoMemo.texto = null; desenhaLista(); return; }
+        if (T.hooks.irNoTex) T.hooks.irNoTex({ linha: x.linha, ini: x.ini, fim: x.fim }); return;
+      }
+      const ir = ev.target.closest('[data-r]');
+      if (ir && abaPop === 'revisar') { const x = rev.dados && rev.dados[+ir.dataset.r]; if (x && x.linha) { if (T.ferrVaiPara) T.ferrVaiPara(x.arquivo, x.linha); else if (T.hooks.irNoTex) T.hooks.irNoTex({ linha: x.linha }); } return; }
       if (ev.target.closest('[data-a="reler"]')) { rodaDoc(); return; }
       if (ev.target.closest('[data-a="restaurar"]')) { gravaIgn([]); rodaDoc(); rodaTex(); return; }
       const ig = ev.target.closest('.er-ign');

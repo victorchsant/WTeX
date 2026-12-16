@@ -17,12 +17,23 @@ Tem duas abas: **Apresentação** e **Editor de Vídeo**.
 ![Tocar o vídeo na prévia.](img/video-tocar.gif)
 
 - **Projeto**: crie ou escolha um no alto. Os arquivos importados ficam na pasta do projeto.
-- **Elementos**: texto, fórmulas, contas passo a passo, curvas, pontos, formas, gráficos e outros. Clique para colocar na linha do tempo.
+- **Elementos**: texto, fórmulas, contas passo a passo, curvas, pontos, formas, gráficos e outros. Clique para colocar na linha do tempo. O grupo **Matemática avançada** está descrito abaixo.
 - **Camadas**: ordem do que aparece na tela.
 - **Narração**: textos falados; também é possível gravar a sua voz.
 - No palco, arraste para mover e use as alças para ampliar e girar.
 - No elemento **Texto** dá para escolher a **Fonte** (entre as que vêm com o Windows) e o **Peso** (normal, seminegrito ou negrito). A escolha vale nos dois motores.
 - **Peso animado:** preencha **Peso final** (100 a 900) e o texto passa do Peso inicial a ele, **uma vez** ou em **ida e volta**. Com a fonte **Bahnschrift** a mudança é contínua; nas outras ela acontece em degraus. No modo Manim, esse texto é desenhado pelo navegador.
+
+## Matemática avançada
+
+- **Curva paramétrica ou polar**, **campo de vetores**, **matriz ou tabela**, **anotação** (chave, seta, destaque), **grafo ou árvore**, **distribuição ou histograma** e **plano complexo**.
+- **Curva implícita**: escreva a equação em x e y, como `x^2 + y^2 = 4`. Várias curvas se separam com `;`, e a letra `a` é um parâmetro que varia do início ao fim do clipe.
+- **Superfície 3D**: `z = f(x, y)` girando. Escolha o giro inicial e final, a inclinação e as cores.
+- **Geometria dinâmica**: uma linha por objeto, por exemplo `A = ponto(-3, 0)`, `c = circulo(O, A)`, `M = medio(A, B)`, `P = sobre(c, 30 + 100*s)`. A letra `s` vai de 0 a 1 durante o clipe, e tudo o que depende dela se move. Os pontos escritos com dois números podem ser arrastados no palco.
+
+## Cenas Manim prontas
+
+O botão **Cenas Manim**, ao lado de Importar mídia, gera uma animação completa e a coloca no cursor como um vídeo: teorema de Pitágoras, transformação linear, seno no círculo unitário, polinômios de Taylor, superfície 3D e sólido de revolução. Ajuste os valores antes de gerar. Precisa do Manim instalado, e as cenas em 3D demoram mais.
 
 ## Modelos e aulas prontas
 
@@ -30,6 +41,7 @@ No menu ☰ do editor, **Novo projeto a partir de modelo** abre a galeria.
 
 - **Aulas completas**: derivada, integral e área, equação do 2º grau, teorema de Pitágoras e seno e cosseno. Cada uma tem várias cenas, transições e o **roteiro** da fala.
 - Há também modelos de uma cena: aberturas, passos de equação, gráficos, dados e Shorts verticais.
+- Os grupos **Curvas e superfícies**, **Geometria**, **Álgebra e dados** e **Efeitos** mostram os elementos de matemática avançada em uso.
 - Na aba **Narração**, clique numa fala do roteiro para ir até ela. **Gerar a narração do roteiro** cria o áudio com a voz escolhida; um Ctrl+Z remove todas. Se preferir, grave a sua voz lendo o roteiro.
 - Troque os textos à vontade. Se uma fala ficar mais longa, ajuste a cena na linha do tempo.
 
@@ -62,6 +74,30 @@ Selecione o vídeo e abra **Posição rápida**:
 
 Essas posições também servem para um vídeo importado. A remoção do fundo da câmera não existe.
 
+## Vários clipes de uma vez
+
+- **Ctrl+clique** ou **Shift+clique**, no palco, na linha do tempo ou em Camadas, seleciona vários. Arraste um para mover todos.
+- No painel da direita: **alinhar** e **distribuir** (um só alinha em relação ao quadro), **agrupar** (**Ctrl+G**; **Ctrl+Shift+G** desfaz) e **bloquear**. Um clipe bloqueado não se move nem é apagado.
+- **Marcadores**: o botão **Marca** (ou a tecla **M**) põe uma bandeira no cursor. Arraste para mover, dois cliques para dar um nome, botão direito para apagar. Os clipes encostam nos marcadores.
+
+## Máscara e vídeo em reverso
+
+- Em **Máscara**, no painel do elemento, imagem ou vídeo, escolha a forma (círculo, elipse, estrela, hexágono e outras). Ela pode ficar parada, abrir na entrada ou fechar na saída.
+- No vídeo, o campo **Sentido** toca o trecho de trás para a frente.
+- No modo Manim, esses elementos são desenhados pelo navegador.
+
+## Som e legendas
+
+Selecione um clipe de áudio:
+
+- **Fade de entrada** e **de saída**, em segundos.
+- **Na narração, abaixar para**: a música baixa enquanto há fala e volta depois.
+- **Legenda desta fala** ou **de todas as falas**: cria as legendas a partir do texto da narração. Os tempos são proporcionais ao tamanho de cada trecho, então confira e ajuste se precisar. Criar de novo substitui as anteriores.
+
+## Diagrama do TexAnalyst
+
+Exporte o diagrama em **SVG** na Biblioteca e importe o arquivo como mídia. Ele entra como **Diagrama animado**: os cartões aparecem em camadas e as setas ganham o efeito escolhido (pontos, cometa, traços, passo a passo ou onda).
+
 ## Animar
 
 - **Gravar (G)**: com ele ligado, mover, girar ou ampliar em um instante da linha do tempo grava o movimento.
@@ -71,7 +107,7 @@ Essas posições também servem para um vídeo importado. A remoção do fundo d
 
 ## Na linha do tempo
 
-**Espaço** toca e pausa. **S** divide o clipe no cursor. **Ctrl+D** duplica. **Delete** apaga. **Home** volta ao início. As setas andam um quadro.
+**Espaço** toca e pausa. **S** divide o clipe no cursor. **M** marca. **Ctrl+D** duplica. **Delete** apaga. **Home** volta ao início. As setas andam um quadro.
 
 ## Ver um quadro antes de renderizar
 

@@ -307,6 +307,8 @@ html[data-modo="visual"] .bl.k-bruto,html[data-modo="visual"] .bl.k-flutuante,ht
 /* estilo "reto": caixas, botões e campos com pontas (sem arredondamento); só a lupa continua redonda */
 :root[data-estilo="reto"] *:not(.lupa):not(.inserir button){border-radius:0 !important}
 :root[data-estilo="reto"] .filtros button{border-radius:0 !important}
+/* estilo "intermediário": cantos suaves em vez de redondos ou retos */
+:root[data-estilo="medio"] *:not(.lupa):not(.inserir button):not(.lupa-fotos){border-radius:5px !important}
 
 /* comentários e Referências editáveis no modo visual; símbolos em categorias; preâmbulo em botão; tipo do campo */
 .com-vis{display:flex;gap:.5em;font:.85em/1.4 system-ui,sans-serif;color:var(--com);background:rgba(47,133,90,.08);border-left:3px solid var(--com);border-radius:4px;padding:4px 8px;white-space:pre-wrap}
@@ -494,6 +496,7 @@ html.sem-guias .grupo>.abas{display:none}
 .grupo>.abas.pg-iguais .pg-nome{flex:1 1 auto;min-width:0;max-width:none}
 .grupo>.abas.pg-iguais.pg-duas{flex-wrap:wrap;row-gap:2px}
 .pg-quebra{flex:0 0 100%;height:0}
+.grupo>.abas.pg-duas>.pg-quebra{flex:0 0 calc(100% + 12px);height:1px;margin:1px -6px 0;background:var(--line)}          /* duas linhas (guias e ferramentas): uma linha separa as barras */
 .grupo>.abas.pg-duas>.pg-quebra~*{margin-bottom:3px}
 .grupo>.abas.pg-duas>.pg-quebra+*{margin-left:auto!important}
 .grupo>.abas.pg-miudas>.aba[data-p="pdf"],.grupo>.abas.pg-miudas>.pg-aba{padding:4px 3px;gap:1px}
@@ -746,7 +749,9 @@ code.verb{font-family:Consolas,monospace;background:color-mix(in srgb,var(--chip
 html.sm #bt-erros{display:inline-flex;align-items:center;justify-content:center}
 .erros-pop{position:fixed;z-index:96;width:min(520px,calc(100vw - 16px));max-height:68vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:.84rem}
 .er-cab{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.er-abas{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line)}.er-aba{border:0;background:none;color:var(--muted);padding:6px 10px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-size:.82rem;border-bottom:2px solid transparent}.er-aba:hover{color:var(--ink)}.er-aba.sel{color:var(--ink);border-bottom-color:var(--accent,#2a6df4);font-weight:600}
 .er-lista{overflow:auto;padding:4px 6px 8px}
+.er-ferr{margin-top:4px}
 .er-sec{margin:8px 6px 3px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .er-item{padding:7px 8px;border-radius:8px;border-left:3px solid var(--line);margin:5px 2px;background:color-mix(in srgb,var(--chip) 40%,transparent)}
 .er-item.erro{border-left-color:#d6403a}.er-item.aviso{border-left-color:#c77d0a}
@@ -1339,6 +1344,7 @@ html[data-icones="nenhum"] .emo.emo-off{display:none}
 
 /* Ferramentas > Gramática */
 .gr-lista{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.gr-sec{margin:8px 0 2px;padding-top:6px;border-top:1px solid var(--line)}.gr-sec:first-child{border-top:0;padding-top:0}.gr-pend{opacity:.85}
 .gr-it{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
 .gr-msg{font-weight:600}.gr-ctx{font-size:.85rem;color:var(--muted);margin:2px 0}.gr-ctx mark{background:color-mix(in srgb,var(--destaque,#4a8cff) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .gr-bt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.gr-inst{margin:4px 0}.ferr-ok{color:#2f855a;font-weight:700}
@@ -1584,3 +1590,12 @@ html.iab-on body{box-sizing:border-box;padding-bottom:var(--iab-h,0px)}
 /* arquivo do Gráfico (formato.js) */
 #gr-arq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px;border-bottom:1px solid var(--line);flex:0 0 auto}
 #gr-arq .gr-nome{font-weight:600;font-size:.84rem;margin-right:6px;max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* realce de sintaxe nos campos de código (linguagens.js): camada com o texto colorido por cima do textarea, cores e fonte da guia TeX */
+.lg-sx{position:absolute;margin:0;box-sizing:border-box;overflow:hidden;pointer-events:none;z-index:2;background:transparent;border:0;color:var(--sx-fg,var(--ink));font-variant-ligatures:none}
+.lg-sx i{font-style:normal}
+html.sx-g .lg-ta{color:transparent !important;caret-color:var(--sx-fg,var(--ink))}
+html.sx-g .lg-ta::selection{background:var(--sx-sel,rgba(90,140,255,.35));color:transparent}
+html:not(.sx-g) .lg-sx{display:none}
+html.sx-g-proprio .lg-ta{background:var(--sx-bg)}
+.lg-ta{font-family:var(--cod-fonte,Consolas),Consolas,monospace;font-weight:var(--cod-peso,400)}

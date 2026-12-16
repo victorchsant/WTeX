@@ -2518,6 +2518,8 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     sem_janela = '--sem-navegador' in sys.argv
     sufixo = ('?abrir=' + quote(str(Path(args[0]).resolve()))) if args else ''
+    if '--sessao-exemplos' in sys.argv:          # abre já na sessão de exemplos (a mesma do menu ☰)
+        sufixo += ('&' if sufixo else '?') + 'sessao=exemplos'
     if servidor_ativo():                                  # já está rodando: só abre outra janela
         if not sem_janela:
             abrir_janela(f'http://localhost:{PORTA}/{sufixo}')

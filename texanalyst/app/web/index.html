@@ -18,9 +18,10 @@
 <div id="sm-bordas" hidden><i data-b="n"></i><i data-b="s"></i><i data-b="e"></i><i data-b="w"></i><i data-b="ne"></i><i data-b="nw"></i><i data-b="se"></i><i data-b="sw"></i></div>
 <header class="top">
   <div class="top-in">
+    <span class="navh"><button class="icone" id="voltar" title="Voltar à tela anterior (Alt+←): por exemplo, do artigo de um bloco de volta ao diagrama" aria-label="Voltar">‹</button><button class="icone" id="avancar" title="Avançar (Alt+→)" aria-label="Avançar">›</button></span>
     <a class="brand" href="#/"><img class="logo" src="logo.png" alt=""><span>TexAnalyst</span></a>
     <nav class="nav" id="nav">
-      <a href="#/" data-t="lib">📚 Biblioteca</a>
+      <a href="#/" data-t="lib">📚 Textos</a>
       <a href="#/enunciados" data-t="enun">📖 Enunciados</a>
       <a href="#/diagramas" data-t="dg">🕸️ Diagramas</a>
       <a href="#/construtor" data-t="tex">🛠️ Construtor</a>
@@ -42,6 +43,7 @@
 <script src="vendor/katex/auto-render.min.js"></script>
 <script src="app.js"></script>
 <script src="rotas.js"></script>
+<script src="export_dg.js"></script>
 <script src="diagramas.js"></script>
 <script src="tex.js"></script>
 <script>render();</script>

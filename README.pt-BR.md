@@ -66,6 +66,7 @@ Legenda: ✅ feito e testado · 🧪 feito, só em parte testado (a nota diz o q
 - ✅ Biblioteca de artigos em PDF: analisa cada artigo e acha teoremas, lemas, definições, exemplos e demonstrações (rótulos em inglês e português), guarda recortes e verificações.
 - ✅ Aba Enunciados com filtros por tipo e por artigo; cada enunciado abre no PDF de origem.
 - ✅ **Diagramas** de relações entre enunciados, com setas que desviam dos cartões, vários estilos de seta e fluxo animado nas setas; relações automáticas.
+- ✅ Ações pelo botão direito, três estilos de caixa, exportação em PNG, PDF, SVG e animação, e **sessões** (análises e diagramas salvos em arquivo e reabertos sobre os mesmos PDFs).
 - ✅ Gera um `.tex` a partir dos enunciados escolhidos; renomeia os PDFs pelo título e os organiza em pastas (com prévia e desfazer).
 - ✅ OCR para páginas escaneadas e fórmulas (o mesmo do editor); rótulos extras que podem ser mostrados ou escondidos.
 
@@ -78,7 +79,9 @@ Legenda: ✅ feito e testado · 🧪 feito, só em parte testado (a nota diz o q
 
 ### LRender (Animação)
 - ✅ **Apresentação**: slides Beamer transformados em vídeo com narração.
-- ✅ **Editor de Vídeo**: linha do tempo com fórmulas, passos de equação, gráficos animados, áreas sob a curva, vetores, formas e texto (com peso animado), quadros-chave (posição, zoom, giro, opacidade, desfoque, cor), copiar/colar de animações, 5 aulas prontas e 14 modelos.
+- ✅ **Editor de Vídeo**: linha do tempo com fórmulas, passos de equação, gráficos animados, áreas sob a curva, vetores, formas e texto (com peso animado), quadros-chave (posição, zoom, giro, opacidade, desfoque, cor), copiar/colar de animações, 5 aulas prontas e 27 modelos.
+- ✅ Elementos de **matemática avançada**: curvas paramétricas, polares e implícitas, campos de vetores, superfícies 3D girando, geometria dinâmica, matrizes, grafos, distribuições e plano complexo; **cenas Manim prontas** (Pitágoras, transformação linear, seno no círculo, Taylor, superfícies e sólidos de revolução).
+- ✅ Ferramentas de edição: seleção de vários, agrupar, alinhar e distribuir, bloquear, marcadores, máscara em forma, vídeo em reverso, fade e ducking no áudio, legendas a partir da narração, diagramas animados do TexAnalyst.
 - ✅ Dois motores de render, **HTML** (Playwright + Chromium) e **Manim**; narração com vozes offline (Kokoro, Piper) e conferência de volume (LUFS).
 - 🧪 Motor Manim (testado em projetos descartáveis; alguns efeitos passam pelo navegador); gravação de tela, câmera e voz (testada só com aparelhos simulados).
 

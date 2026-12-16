@@ -143,6 +143,7 @@
           const f = LR.fxQuadro(c, tl);
           const est = LR.estadoEm(c, tl); e.base = LR.baseTransform(est);          // posição, zoom, giro, opacidade e desfoque gravados (quadros-chave)
           e.w.style.opacity = f.o * est.opac; e.w.style.filter = est.blur > 0.01 ? (f.filtro === 'none' ? '' : f.filtro + ' ') + `blur(${est.blur.toFixed(2)}px)` : f.filtro; e.w.style.clipPath = f.clip;
+          if (LR.mascaraCss) e.inner.style.clipPath = LR.mascaraCss(c, tl, e.inner.offsetWidth, e.inner.offsetHeight);
           e.w.style.transform = (e.base || '') + (f.tx || f.ty ? ` translate(${f.tx}px,${f.ty}px)` : '') + (f.r ? ` rotate(${f.r}deg)` : '') + (f.s !== 1 ? ` scale(${f.s})` : '');
         } else if (c.tipo === 'video' && e.st.v && !e.st.v.paused) e.st.v.pause();
       }

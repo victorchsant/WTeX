@@ -21,7 +21,12 @@ def motivos_chromium(c, proj):
     if projeto.peso_animado(c):
         m.append('peso da fonte animado só existe no HTML')
     elif projeto.so_html(c):
-        m.append('animação de texto "%s" só existe no HTML' % c.get('params', {}).get('anim'))
+        if (c.get('mascara') or {}).get('forma') not in (None, '', 'nenhuma'):
+            m.append('máscara em forma só existe no HTML')
+        elif c.get('params', {}).get('sentido') == 'reverso':
+            m.append('vídeo em reverso só existe no HTML')
+        else:
+            m.append('animação de texto "%s" só existe no HTML' % c.get('params', {}).get('anim'))
     f = c.get('fx') or {}
     usados = [NOMES_FX.get(k, k) for k, v in projeto.FX_PAD.items() if k in f and f[k] is not None and f[k] != v and k in NOMES_FX]
     if c.get('chavesCor'):

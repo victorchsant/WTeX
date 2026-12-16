@@ -373,7 +373,7 @@
       const q = quadro(); if (!q || !q.contentWindow || !q.src) return;
       const r = document.documentElement, cs = getComputedStyle(r), vars = {}; VARS.forEach(v => { vars[v] = cs.getPropertyValue(v).trim(); });
       let origem; try { origem = new URL(q.src).origin; } catch (e) { return; }
-      q.contentWindow.postMessage({ tipo: 'wtex-tema', tema: r.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro', vars, reto: r.getAttribute('data-estilo') === 'reto', icones: r.getAttribute('data-icones') || '' }, origem);
+      q.contentWindow.postMessage({ tipo: 'wtex-tema', tema: r.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro', vars, reto: r.getAttribute('data-estilo') === 'reto', estilo: r.getAttribute('data-estilo') || '', icones: r.getAttribute('data-icones') || '' }, origem);
     }
     window.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'wtex-tema-pedir') enviaTema(); });
     const q0 = quadro(); if (q0) q0.addEventListener('load', enviaTema);

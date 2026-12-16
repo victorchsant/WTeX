@@ -1,6 +1,8 @@
-/* WTeX — preenchimento automático ao escrever \cite{…}, \ref{…}, \eqref{…} (e afins, inclusive macros do projeto como \rcite) no código:
-   guia TeX, editor de código do bloco e janelas de edição. Lista os rótulos (com o número) ou as obras (\bibitem e .bib) que combinam com o que foi digitado.
-   ↑ ↓ escolhem · Enter ou Tab aceitam · Esc fecha. */
+/* WTeX — preenchimento automático no código (guia TeX, editor de código do bloco e janelas de edição):
+   · \cite{…}, \ref{…}, \eqref{…} (e afins, inclusive macros do projeto como \rcite): lista os rótulos (com o número) ou as obras (\bibitem e .bib);
+   · \comando: a partir da 1ª letra após a barra, lista comandos do LaTeX (e os \newcommand do próprio documento) e insere já com as chaves, com o cursor dentro;
+   · \begin{ambiente} / \end{…}: lista os ambientes (e os de \newtheorem / \newenvironment) e, no \begin, já fecha com o \end.
+   ↑ ↓ escolhem · Tab aceita (Enter também, depois de escolher com as setas; no \comando, Enter sem escolher só pula a linha) · Esc fecha. */
 (function () {
   'use strict';
   const T = window.WTeX, S = T.S;
@@ -14,13 +16,24 @@
   function contexto(ta) {
     if (ta.selectionStart !== ta.selectionEnd) return null;
     const pos = ta.selectionStart, v = ta.value, ini = v.lastIndexOf('\n', pos - 1) + 1, antes = v.slice(ini, pos);
-    const m = RE_CTX.exec(antes); if (!m || !T.chamadas) return null;
-    const tipo = T.chamadas.tipoDoComando(m[1]); if (!tipo) return null;
+    const m = RE_CTX.exec(antes), tipo = m && T.chamadas ? T.chamadas.tipoDoComando(m[1]) : null;
+    if (!tipo) return contextoCodigo(ta, antes, pos);
     const grupo = m[3], k = grupo.lastIndexOf(','), bruto = grupo.slice(k + 1), espacos = bruto.length - bruto.trimStart().length;
     const iniTok = pos - (bruto.length - espacos);
     const usadas = new Set(grupo.slice(0, k < 0 ? 0 : k).split(',').map(x => x.trim()).filter(Boolean));
     return { tipo, cmd: m[1], token: bruto.trimStart(), iniTok, pos, usadas };
   }
+
+  /* \comando (a partir da 1ª letra) e \begin{amb / \end{amb */
+  function contextoCodigo(ta, antes, pos) {
+    if (!window.TexCmds || /(^|[^\\])%/.test(antes)) return null;
+    const e = /\\(begin|end)\{([A-Za-z*]*)$/.exec(antes);
+    if (e) return { tipo: 'env', cmd: e[1], token: e[2], iniTok: pos - e[2].length, pos, usadas: new Set(), ta };
+    const c = /\\([A-Za-z]+)$/.exec(antes);
+    if (c && antes[c.index - 1] !== '\\') return { tipo: 'cmd', token: c[1], iniTok: pos - c[1].length - 1, pos, usadas: new Set(), ta };
+    return null;
+  }
+  const ehCodigo = c => c && (c.tipo === 'cmd' || c.tipo === 'env');
 
   /* ---- candidatos */
   function candidatosRef(cmd) {
@@ -37,6 +50,22 @@
       for (const m of b.src.matchAll(/\\bibitem\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}([\s\S]*?)(?=\\bibitem|\\end\{thebibliography\})/g)) r.set(m[1], { chave: m[1], desc: m[2].replace(/\\[A-Za-z]+\*?|[{}]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90), pri: 0 });
     }
     return r;
+  }
+  function candidatosCodigo(c) {
+    const v = c.ta.value, meus = new Map();
+    if (c.tipo === 'cmd') {
+      for (const m of v.matchAll(/\\(?:re)?newcommand\*?\s*\{?\\([A-Za-z]+)\}?|\\(?:def|let)\\([A-Za-z]+)|\\DeclareMathOperator\*?\s*\{\\([A-Za-z]+)\}/g)) { const n = m[1] || m[2] || m[3]; meus.set(n, { nome: n, chave: '\\' + n, ins: '\\' + n, desc: 'definido neste documento', pri: -1 }); }
+      const r = window.TexCmds.comandos.filter(x => !meus.has(x[0])).map(x => ({ nome: x[0], chave: '\\' + x[0], ins: x[1], desc: x[2], pri: 0 }));
+      return [...meus.values(), ...r];
+    }
+    for (const m of v.matchAll(/\\newtheorem\*?\s*\{([^}]+)\}|\\(?:re)?newenvironment\s*\{([^}]+)\}/g)) { const n = (m[1] || m[2]).trim(); meus.set(n, { nome: n, chave: n, desc: m[1] ? 'enunciado deste documento' : 'ambiente deste documento', corpo: '‸', pri: -1 }); }
+    return [...meus.values(), ...window.TexCmds.ambientes.filter(x => !meus.has(x[0])).map(x => ({ nome: x[0], chave: x[0], desc: x[1], corpo: x[2] || '', pri: 0 }))];
+  }
+  function filtraCodigo(lista, c) {
+    const q = sem(c.token);
+    return lista.filter(x => { const n = sem(x.nome); return n.startsWith(q) || (q.length >= 3 && n.includes(q)); })
+      .map(x => ({ ...x, ordem: sem(x.nome) === q ? -1 : sem(x.nome).startsWith(q) ? 0 : 1 }))
+      .sort((a, b) => a.ordem - b.ordem || a.pri - b.pri || a.nome.length - b.nome.length || a.nome.localeCompare(b.nome)).slice(0, 9);
   }
   async function candidatos(c) {
     if (c.tipo === 'ref') return candidatosRef(c.cmd);
@@ -80,14 +109,14 @@
     pop.innerHTML = estado.lista.map((x, k) => `<button type="button" class="ac-i${k === estado.sel ? ' sel' : ''}" data-k="${k}"><b>${esc(x.chave)}</b><span class="ac-d">${esc(x.desc)}</span></button>`).join('');
     const s = pop.querySelector('.sel'); if (s) s.scrollIntoView({ block: 'nearest' });
   }
-  async function atualiza(ta) {
+  async function atualiza(ta, tipoEvento) {
     const minha = ++ver, c = contexto(ta);
-    if (!c || !S.doc) { fecha(); return; }
-    const lista = filtra(await candidatos(c), c);
+    if (!c || !S.doc || (ehCodigo(c) && /^delete/.test(tipoEvento || ''))) { fecha(); return; }
+    const lista = ehCodigo(c) ? filtraCodigo(candidatosCodigo(c), c) : filtra(await candidatos(c), c);
     if (minha !== ver || !(ta._cmFoco || document.activeElement === ta)) return;
-    if (!lista.length || (lista.length === 1 && lista[0].chave === c.token)) { fecha(); return; }
+    if (!lista.length || (lista.length === 1 && (ehCodigo(c) ? (lista[0].nome === c.token && (c.tipo === 'env' || lista[0].ins === lista[0].chave)) : lista[0].chave === c.token))) { fecha(); return; }
     const antes = estado && estado.sel < lista.length ? estado.sel : 0;
-    estado = { ta, c, lista, sel: antes };
+    estado = { ta, c, lista, sel: antes, nav: !!(estado && estado.nav && estado.c && estado.c.tipo === c.tipo) };
     if (!pop) {
       pop = document.createElement('div'); pop.className = 'ctxmenu ac-pop'; document.body.appendChild(pop);
       pop.addEventListener('mousedown', ev => ev.preventDefault());          // não tira o foco do campo
@@ -98,9 +127,25 @@
     pop.style.left = Math.max(8, Math.min(p.x, innerWidth - pop.offsetWidth - 8)) + 'px';
     pop.style.top = (p.y + p.h + 2 + pop.offsetHeight > innerHeight - 8 ? Math.max(8, p.y - pop.offsetHeight - 2) : p.y + p.h + 2) + 'px';
   }
+  function insereCodigo(ta, c, x) {
+    const v = ta.value, depois = v.slice(c.pos), iniLinha = v.lastIndexOf('\n', c.iniTok - 1) + 1, lead = /^[ \t]*/.exec(v.slice(iniLinha))[0];
+    let texto;
+    if (c.tipo === 'cmd') texto = x.ins;
+    else if (c.cmd === 'end' || /^[A-Za-z*]*\}/.test(depois)) texto = x.chave + (/^[A-Za-z*]*\}/.test(depois) ? '' : '}');
+    else {          // \begin{amb: já abre o corpo e fecha com o \end
+      const rec = x.nome === 'document' ? '' : '\t', corpo = (x.corpo || '').split('\n').map(l => lead + rec + l).join('\n');
+      texto = x.chave + '}\n' + (x.corpo ? corpo : lead + rec + '‸') + '\n' + lead + '\\end{' + x.chave + '}';
+    }
+    const marca = texto.indexOf('‸'); texto = texto.replace('‸', '');
+    ta.focus(); ta.setSelectionRange(c.iniTok, c.pos);
+    let ok = false; try { ok = !ta._cm && document.execCommand('insertText', false, texto); } catch (e) { /* cai para setRangeText */ }
+    if (!ok) { ta.setRangeText(texto, c.iniTok, c.pos, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (marca >= 0) { const p = c.iniTok + marca; ta.setSelectionRange(p, p); }
+  }
   function aceita() {
     if (!estado) return;
     const { ta, c, lista, sel } = estado, x = lista[sel]; fecha();
+    if (ehCodigo(c)) { insereCodigo(ta, c, x); return; }
     const v = ta.value, depois = v.slice(c.pos), fechada = /^[^{}\n]*\}/.test(depois);          // já tem o } depois do cursor?
     const texto = x.chave + (fechada ? '' : '}');
     ta.focus(); ta.setSelectionRange(c.iniTok, c.pos);
@@ -108,10 +153,11 @@
     if (!ok) { ta.setRangeText(texto, c.iniTok, c.pos, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
   }
 
-  document.addEventListener('input', ev => { if (alvo(ev.target) && ev.inputType !== 'historyUndo' && ev.inputType !== 'historyRedo') atualiza(ev.target); }, true);
+  document.addEventListener('input', ev => { if (alvo(ev.target) && ev.inputType !== 'historyUndo' && ev.inputType !== 'historyRedo') atualiza(ev.target, ev.inputType); }, true);
   document.addEventListener('keydown', ev => {
     if (!estado || ev.target !== estado.ta) return;
-    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ev.stopPropagation(); estado.sel = (estado.sel + (ev.key === 'ArrowDown' ? 1 : -1) + estado.lista.length) % estado.lista.length; desenha(); }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { estado.nav = true; ev.preventDefault(); ev.stopPropagation(); estado.sel = (estado.sel + (ev.key === 'ArrowDown' ? 1 : -1) + estado.lista.length) % estado.lista.length; desenha(); }
+    else if (ev.key === 'Enter' && ehCodigo(estado.c) && !estado.nav) { fecha(); }          // \comando: Enter sem ter escolhido na lista só pula a linha
     else if ((ev.key === 'Enter' || ev.key === 'Tab') && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && !ev.metaKey) { ev.preventDefault(); ev.stopPropagation(); aceita(); }
     else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fecha(); }
   }, true);

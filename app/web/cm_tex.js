@@ -215,7 +215,7 @@
   let aplicando = Promise.resolve();
   function aplica() {
     aplicando = aplicando.then(async () => {
-      const quer = opc.editorTex === 'cm';
+      const quer = opc.editorTex !== 'atual';          // padrão: CodeMirror; só quem escolheu "Atual" em Aa > Editor fica com o campo simples
       if (quer === !!cm) return;
       if (!quer) { desliga(); return; }
       try { await carrega(); } catch (e) { T.aviso('Não consegui abrir o CodeMirror; continuo com o editor atual. ' + e.message, 7000); return; }

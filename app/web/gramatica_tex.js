@@ -63,9 +63,11 @@
       if (d === '(' || d === '[') { const fim = src.indexOf(d === '(' ? '\\)' : '\\]', i + 2); if (fim > 0 && fim < fimCorpo) { mk(i, fim + 2, 'X'); i = fim + 2; continue; } mk(i, i + 2, ''); i += 2; continue; }
       if ('%$&#_{}'.includes(d)) { mk(i, i + 2, d); i += 2; continue; }
       if (' ,;:!>/'.includes(d)) { mk(i, i + 2, d === ' ' || d === ',' ? ' ' : ''); i += 2; continue; }
+      const ac = G.TexAcentos && G.TexAcentos.em(src, i);          // \'e \'{e} \c{c} \"o \v{s} \ss \o \l \ae… (acentos_tex.js)
+      if (ac) { mk(i, i + ac.len, ac.txt); i += ac.len; continue; }
       const acento = /^\\(['`^"~=.])\{?\\?([A-Za-z])\}?/.exec(src.slice(i, i + 12));
       if (acento) { const marca = { "'": '́', '`': '̀', '^': '̂', '"': '̈', '~': '̃', '=': '̄', '.': '̇' }[acento[1]]; mk(i, i + acento[0].length, (acento[2] + marca).normalize('NFC')); i += acento[0].length; continue; }
-      const cedilha = /^\c\s*\{?([cC])\}?/.exec(src.slice(i, i + 8)); if (cedilha) { mk(i, i + cedilha[0].length, cedilha[1] === 'c' ? 'ç' : 'Ç'); i += cedilha[0].length; continue; }
+      const cedilha = /^\\c\s*\{?([cC])\}?/.exec(src.slice(i, i + 8)); if (cedilha) { mk(i, i + cedilha[0].length, cedilha[1] === 'c' ? 'ç' : 'Ç'); i += cedilha[0].length; continue; }
       const nome = /^\\([A-Za-z@]+\*?)/.exec(src.slice(i, i + 40));
       if (!nome) { mk(i, i + 2, ''); i += 2; continue; }
       const nm = nome[1], base = nm.replace(/\*$/, ''); let j = i + nome[0].length;
@@ -85,6 +87,14 @@
         mk(i, j, '\n\n'); i = j; continue;
       }
       if (base === 'href') { const m = /^\{[^}]*\}\{/.exec(src.slice(j, j + 400)); if (m) { mk(i, j + m[0].length, ''); pilha.push(''); i = j + m[0].length; continue; } }
+      const SO_ARG1 = { textcolor: 1, colorbox: 1, fcolorbox: 2 };          // \textcolor{cor}{texto}: a(s) primeira(s) chave(s) é a cor, não texto; o último argumento continua sendo analisado
+      if (SO_ARG1[base]) {
+        let f = j; while (src[f] === '[' && fechaColchete(src, f) > 0) f = fechaColchete(src, f) + 1;
+        for (let a = 0; a < SO_ARG1[base]; a++) { while (src[f] === ' ') f++; if (src[f] !== '{') break; const e = fechaChave(src, f); if (e < 0) break; f = e + 1; }
+        while (src[f] === ' ') f++;
+        if (src[f] === '{') { mk(i, f + 1, ''); pilha.push(''); i = f + 1; continue; }
+        mk(i, f, ''); i = f; continue;
+      }
       if (DROP[base]) {
         let f = j; const [q, interp] = DROP[base];
         while (src[f] === '[' && fechaColchete(src, f) > 0) f = fechaColchete(src, f) + 1;
@@ -127,7 +137,12 @@
       const a = lote.ini + m.offset, b = a + m.length; if (m.length <= 0 || b > lote.fim) { descartados++; return; }
       const sobreMarkup = lote.partes.some(p => p.t === 'mk' && p.s < b && p.e > a);
       if (!sobreMarkup && m.ctx && src.slice(a, b) !== m.ctx.substr(m.ctx_ini, m.ctx_len)) { descartados++; return; }          // posição que não confere: melhor calar do que sublinhar o lugar errado
-      itens.push({ ini: a, fim: b, msg: m.message || m.curta || 'Possível erro', curta: m.curta, regra: m.regra, descricao: m.descricao, categoria: m.categoria, sug: sobreMarkup ? [] : (m.sug || []), sobreMarkup });
+      let ini = a, fim = b, sug = sobreMarkup ? [] : (m.sug || []);
+      if (sobreMarkup && m.ctx && src[a] && /[,;:.!?]/.test(src[a])) {          // "Put a space after the comma" antes de um \eqref/\cite: a correção é só inserir o espaço depois da pontuação (o markup não é tocado)
+        const orig = m.ctx.substr(m.ctx_ini, m.ctx_len);
+        if (orig && orig[0] === src[a] && (m.sug || []).some(s => s === orig[0] + ' ' + orig.slice(1))) { fim = a + 1; sug = [src[a] + ' ']; }
+      }
+      itens.push({ ini, fim, msg: m.message || m.curta || 'Possível erro', curta: m.curta, regra: m.regra, descricao: m.descricao, categoria: m.categoria, sug, sobreMarkup: sobreMarkup && !sug.length });
     });
     return { itens, descartados };
   }

@@ -7,6 +7,15 @@ elementos de matemática).
 
 ![O mesmo instante nos dois motores.](../../../app/web/ajuda/img/ver-quadro.png)
 
+## O que há no editor
+
+- Texto, fórmulas, contas passo a passo, gráficos animados, formas, mídia e gravação da tela, da câmera e da voz.
+- Matemática avançada: curvas paramétricas e implícitas, campos de vetores, superfícies 3D, geometria dinâmica, matrizes,
+  grafos, distribuições, plano complexo e cenas Manim prontas.
+- Edição: quadros-chave, seleção de vários, agrupar, alinhar, bloquear, marcadores, máscara em forma, vídeo em reverso,
+  fade e ducking no áudio, legendas a partir da narração e diagramas animados do TexAnalyst.
+- Máscara, reverso e os elementos avançados são desenhados pelo navegador, também no motor Manim.
+
 ## Dois motores de render
 
 | Motor | Precisa de | Como desenha |
@@ -22,9 +31,11 @@ Os dois usam o ffmpeg. Para conferir sem gerar vídeo, o botão **Quadro** desen
 |---|---|
 | `app/video.py`, `voz_motor.py` | Apresentação e vozes |
 | `app/web/lrender/app.js` | tela do editor |
-| `app/web/lrender/elementos.js`, `elementos2.js` | os elementos |
+| `app/web/lrender/elementos.js` a `elementos4.js` | os elementos |
+| `app/web/lrender/organizar.js`, `audio.js`, `mascara.js` | seleção e alinhamento, som e legendas, máscaras |
+| `app/web/lrender/cenas_prontas.js`, `app/lrender/cenas_manim.py`, `cena_pronta.py` | cenas Manim prontas |
 | `app/web/lrender/anim.js`, `cena.js` | quadros-chave e palco |
-| `app/web/lrender/aulas.js`, `modelos.js` | aulas prontas e modelos |
+| `app/web/lrender/aulas.js`, `modelos.js`, `modelos_mat.js` | aulas prontas e modelos |
 | `app/web/lrender/gravacao.js`, `app/lrender/gravacao.py` | gravar tela, câmera e voz |
 | `app/lrender/manim_gen.py`, `render_manim.py`, `render_html.py`, `render_quadro.py` | renders |
 | `app/lrender/analise.py`, `audio_mix.py` | aviso antes do render e volume em LUFS |

@@ -127,6 +127,8 @@
     if (/\\numberwithin\{equation\}\{(\w+)\}/.test(t)) cfg.eqDentro = /\\numberwithin\{equation\}\{(\w+)\}/.exec(t)[1];
     else if (/\\(?:re)?newcommand\*?\{\\theequation\}\{\\thesection\./.test(t)) cfg.eqDentro = 'section';
     if ((m = /\\renewcommand\*?\{\\proofname\}\{([^}]*)\}/.exec(t))) cfg.proofname = m[1];
+    { const mq = /\\(?:re)?newcommand\*?\s*\{?\\qedsymbol\}?\s*\{|\\def\\qedsymbol\s*\{/.exec(t);          // símbolo de fim de prova do documento (\renewcommand{\qedsymbol}{$\blacksquare$})
+      if (mq) { let d = 1, k = mq.index + mq[0].length; while (k < t.length && d) { const c = t[k]; if (c === '\\') k++; else if (c === '{') d++; else if (c === '}') d--; k++; } cfg.qedsymbol = t.slice(mq.index + mq[0].length, k - 1); } }
     // macros (KaTeX): \newcommand{\x}[n]{...}  \newcommand\x{...}  \DeclareMathOperator{\x}{...}  \def\x{...}
     const reMac = /\\(?:re)?newcommand\*?\s*(?:\{(\\[A-Za-z]+)\}|(\\[A-Za-z]+))\s*(?:\[(\d)\])?\s*(\[[^\]]*\])?\s*\{|\\providecommand\*?\s*(?:\{(\\[A-Za-z]+)\}|(\\[A-Za-z]+))\s*(?:\[(\d)\])?\s*(\[[^\]]*\])?\s*\{|\\DeclareMathOperator(\*?)\s*\{(\\[A-Za-z]+)\}\s*\{|\\def\s*(\\[A-Za-z]+)((?:#\d)*)\s*\{/g;
     while ((m = reMac.exec(t))) {

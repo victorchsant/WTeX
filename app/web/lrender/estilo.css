@@ -83,7 +83,7 @@ main { height: calc(100% - 46px); }
 .lateral { width: 250px; background: var(--painel); border-right: 1px solid var(--borda); overflow: auto; } .lateral.largo { width: 340px; }
 .conteudo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .barra { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--painel); border-bottom: 1px solid var(--borda); }
-#cod-texto { flex: 1; border: none; border-radius: 0; background: #060912; font: 13px/1.5 Consolas, 'Courier New', monospace; resize: none; padding: 14px; tab-size: 4; white-space: pre; overflow: auto; }
+#cod-texto { flex: 1; border: none; border-radius: 0; background: var(--painel); font: 13px/1.5 Consolas, 'Courier New', monospace; resize: none; padding: 14px; tab-size: 4; white-space: pre; overflow: auto; }
 .item-lista { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--borda); } .item-lista:hover { background: var(--painel2); }
 .item-lista.sel { background: var(--painel2); border-left: 3px solid var(--azul); }
 #p-arvore { padding: 6px; font-size: 13px; } .no { padding: 3px 6px; border-radius: 4px; cursor: pointer; white-space: nowrap; display: flex; gap: 6px; } .no:hover { background: var(--painel2); }
@@ -226,3 +226,29 @@ main { height: calc(100% - 78px); }
 .lay-bloco .fila{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0} .lay-bloco .fila button{padding:4px 9px}
 .lay-cantos{display:grid;grid-template-columns:repeat(2,52px);gap:4px;margin:4px 0} .lay-cantos button{height:32px;font-size:1.1rem;padding:0}
 .lay-aviso{color:#f6c453;font-size:.82rem;margin-top:4px;line-height:1.4}
+
+/* realce de sintaxe (linguagens.js): as mesmas cores do WTeX; fora do WTeX usa a paleta escura padrão */
+:root { --sx-c: #6a9955; --sx-k: #c586c0; --sx-e: #4fc1ff; --sx-s: #dcdcaa; --sx-d: #569cd6; --sx-f: #dcdcaa; --sx-a: #ce9178; --sx-m: #b5cea8; --sx-md: #569cd6; --sx-x: #d4d4d4; --sx-b: #ffd700; --sx-v: #ce9178; --sx-fg: var(--texto); }
+.lg-sx { position: absolute; margin: 0; box-sizing: border-box; overflow: hidden; pointer-events: none; z-index: 2; background: transparent; border: 0; color: var(--sx-fg, var(--texto)); font-variant-ligatures: none; }
+.lg-sx i { font-style: normal; }
+.sx-c { color: var(--sx-c); } .sx-k { color: var(--sx-k); } .sx-e { color: var(--sx-e); } .sx-s { color: var(--sx-s); } .sx-d { color: var(--sx-d); } .sx-f { color: var(--sx-f); }
+.sx-a { color: var(--sx-a); } .sx-m { color: var(--sx-m); } .sx-md { color: var(--sx-md); } .sx-x { color: var(--sx-x); } .sx-b { color: var(--sx-b); } .sx-v { color: var(--sx-v); }
+html.sx-g .lg-ta { color: transparent !important; caret-color: var(--sx-fg, var(--texto)); }
+html.sx-g .lg-ta::selection { background: var(--sx-sel, rgba(90,140,255,.35)); color: transparent; }
+html:not(.sx-g) .lg-sx { display: none; }
+html.sx-g-proprio .lg-ta { background: var(--sx-bg); }
+.conteudo { position: relative; }
+
+/* organização: marcadores, clipes bloqueados e botões de alinhar */
+#regua .marcador{position:absolute;top:0;bottom:0;border-left:2px solid var(--verde);cursor:ew-resize;z-index:3;padding-left:2px}
+#regua .marcador span{display:block;font-size:10px;line-height:12px;color:var(--verde);white-space:nowrap}
+#regua .marcador input{width:90px;font-size:11px;padding:0 3px}
+.clip.travado{opacity:.6;cursor:default}.clip.travado .alca{display:none}.clip.travado .tit::before{content:"🔒 "}
+#inspetor .organizar{margin:6px 0 10px}#inspetor .organizar .fila{margin-top:4px}
+
+/* cenas Manim prontas */
+#dlg-cenas{width:min(520px,92vw);background:var(--painel);color:inherit;border:1px solid var(--borda);border-radius:10px;padding:18px}
+#dlg-cenas::backdrop{background:rgba(0,0,0,.55)}
+#dlg-cenas h3{margin:0 0 10px}#dlg-cenas label{display:block;margin-top:8px}#dlg-cenas select,#dlg-cenas input{width:100%}
+#dlg-cenas .fila{margin-top:12px}#dlg-cenas .dica{margin-top:6px;white-space:pre-wrap;max-height:160px;overflow:auto}
+#b-cenas{margin-left:6px}

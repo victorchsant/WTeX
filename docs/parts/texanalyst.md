@@ -7,6 +7,9 @@ the editor works without it.
 
 ![A diagram with arrows that route around the cards.](../../app/web/ajuda/img/diagrama-setas.png)
 
+Diagrams can be exported (PNG, PDF, SVG, animated HTML or SVG) and saved, with the analyses, as a `.wsessao` session
+that reopens on the same PDFs.
+
 ## How it connects to WTeX
 
 WTeX starts the TexAnalyst server, shows its interface in a frame and shuts it down together with itself (`app/biblioteca.py`).
@@ -20,8 +23,10 @@ It also works on its own, on port 8780.
 | `db.py` | SQLite database |
 | `extrator.py`, `texto.py`, `idioma.py` | reading the PDFs and rebuilding the text |
 | `organiza.py` | renaming by title and arranging in folders |
+| `sessao_io.py` | saving and opening sessions |
+| `relacoes_tipo.py` | detecting the kind of relation |
 | `tex.py` | `.tex` generator |
-| `web/` | interface (`app.js`, `diagramas.js`, `tex.js`) |
+| `web/` | interface (`app.js`, `diagramas.js`, `export_dg.js`, `tex.js`) |
 
 The `ocr_*.py` and `traducao.py` files are shortcuts: the code lives in WTeX's `app/`, so both programs read and translate the same way.
 

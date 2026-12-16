@@ -90,13 +90,21 @@
     render(); vigiaLugares();
   }
 
-  const ROLAGENS = ['centro', 'lat-lista', 'cod', 'pdfwrap', 'simb-lista'];
+  const ROLAGENS = ['centro', 'lat-lista', 'cod', 'pdfwrap', 'simb-lista'].concat(FERR.map(([k]) => 'p-ferr_' + k));          // inclui as Ferramentas em guia (Gramática, Tabelas…): voltar a elas devolve a rolagem
   /* a posição de cada área, guardada enquanto está À VISTA. Um painel que sai da tela (outra guia, uma ferramenta, outra área do programa) perde a rolagem
      e lê 0: guardar na hora de trocar levava esse 0 e, na volta, tudo aparecia no começo. */
   const lugar = {}, escondida = {};
   const aVista = e => e.isConnected && e.clientHeight > 0;
   const guardaLugar = i => { const e = document.getElementById(i); if (e && aVista(e) && !escondida[i]) lugar[i] = [e.scrollTop, e.scrollLeft]; };
+  /* Ferramentas em guia (Gramática, Tabelas…): o que rola costuma ser um elemento DENTRO da guia (lista, corpo). Guarda a rolagem de cada um enquanto está à vista e devolve quando a guia volta */
+  const rolagemFerr = new WeakMap();
+  document.addEventListener('scroll', ev => { const e = ev.target; if (e && e.nodeType === 1 && e.closest && e.closest('.ferr-dock') && aVista(e)) rolagemFerr.set(e, [e.scrollTop, e.scrollLeft]); }, { capture: true, passive: true });
+  function voltaFerr(p) {
+    const rest = () => { if (!aVista(p)) return; [p, ...p.querySelectorAll('*')].forEach(e => { const l = rolagemFerr.get(e); if (l && (Math.abs(e.scrollTop - l[0]) > 1 || Math.abs(e.scrollLeft - l[1]) > 1)) { e.scrollTop = l[0]; e.scrollLeft = l[1]; } }); };
+    rest(); requestAnimationFrame(rest);
+  }
   function voltaLugar(i) {
+    if (i.startsWith('p-ferr_')) { const p = document.getElementById(i); if (p && aVista(p)) voltaFerr(p); return; }
     const e = document.getElementById(i); if (!e || !aVista(e) || !lugar[i]) return;
     const [y, x] = lugar[i]; if (Math.abs(e.scrollTop - y) > 1) e.scrollTop = y; if (Math.abs(e.scrollLeft - x) > 1) e.scrollLeft = x;
   }

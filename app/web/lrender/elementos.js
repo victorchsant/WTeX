@@ -410,7 +410,7 @@
   LR.registrar({
     id: 'video', nome: 'Vídeo', grupo: 'Mídia', icone: '🎞', dur: 4, midia: true, manim: false,
     padrao: { opacidade: 1, cantos: 0, espelhar: 'não', vel: 1, repetir: 'não' },
-    campos: MIDIA_CAMPOS.concat([{ k: 'vel', r: 'Velocidade (1 = normal)', t: 'num', step: 0.25, min: 0.25, max: 4 }, { k: 'repetir', r: 'Repetir em laço', t: 'sel', op: ['não', 'sim'] }]),
+    campos: MIDIA_CAMPOS.concat([{ k: 'sentido', r: 'Sentido', t: 'sel', op: ['normal', 'reverso'] }, { k: 'vel', r: 'Velocidade (1 = normal)', t: 'num', step: 0.25, min: 0.25, max: 4 }, { k: 'repetir', r: 'Repetir em laço', t: 'sel', op: ['não', 'sim'] }]),
     montar(el, c, base) {
       const v = document.createElement('video'); v.src = base + c.arq; v.muted = true; v.preload = 'auto'; v.playsInline = true;
       estiloMidia(v, c.params);
@@ -430,7 +430,8 @@
     },
     quadro(st, tl, c, ctx) {
       const vel = +c.params.vel || 1;
-      let alvo = (c.in || 0) + tl * vel;
+      const reverso = c.params.sentido === 'reverso';          // o mesmo trecho, de trás para a frente
+      let alvo = (c.in || 0) + (reverso ? Math.max(0, c.dur - tl - 1 / 60) : tl) * vel;
       if (c.params.repetir === 'sim' && c.total) alvo = alvo % c.total;
       else if (c.total) alvo = Math.min(alvo, c.total - 0.02);
       if (st.cx && Array.isArray(c.params.cliques) && Array.isArray(c.nat)) {          // anel onde a pessoa clicou: [instante do vídeo, x 0-1, y 0-1]
@@ -444,12 +445,12 @@
         });
       }
       st.v.playbackRate = vel;
-      if (ctx.tocando) {
+      if (ctx.tocando && !reverso) {
         if (Math.abs(st.v.currentTime - alvo) > 0.3) st.v.currentTime = alvo;
         if (st.v.paused) st.v.play().catch(() => {});
       } else {
         if (!st.v.paused) st.v.pause();
-        if (Math.abs(st.v.currentTime - alvo) > 0.01) {
+        if (Math.abs(st.v.currentTime - alvo) > 0.01 && !(ctx.tocando && st.v.seeking)) {
           if (ctx.esperar) ctx.esperar.push(new Promise((ok) => { const f = () => { st.v.removeEventListener('seeked', f); ok(); }; st.v.addEventListener('seeked', f); st.v.currentTime = alvo; setTimeout(ok, 4000); }));
           else st.v.currentTime = alvo;
         }

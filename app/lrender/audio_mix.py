@@ -112,6 +112,46 @@ def informa_final(arquivo):
         print(f"VOLUME_FINAL {m['lufs']:.1f} {m['pico'] if m['pico'] is not None else 0:.1f}", flush=True)
 
 
+# ---------- fade e "abaixar na narração": o mesmo cálculo de web/lrender/audio.js ----------
+RAMPA, EMENDA = 0.3, 0.6
+
+
+def _falas(proj, menos):
+    l = sorted((o["ini"], o["ini"] + o["dur"]) for o in proj["clipes"]
+               if o is not menos and o.get("tipo") == "audio" and not float(o.get("abaixa") or 0) > 0 and (o.get("texto") or o.get("trilha") == "A1"))
+    m = []
+    for a, b in l:
+        if m and a - m[-1][1] < EMENDA:
+            m[-1][1] = max(m[-1][1], b)
+        else:
+            m.append([a, b])
+    return m
+
+
+def _envelope(proj, c):
+    """filtros de fade e de ducking do clipe (t = tempo dentro do clipe)"""
+    f = []
+    dur = float(c["dur"])
+    fi, fo = min(dur, float(c.get("fadeIn") or 0)), min(dur, float(c.get("fadeOut") or 0))
+    if fi > 0:
+        f.append(f"afade=t=in:st=0:d={fi:.3f}")
+    if fo > 0:
+        f.append(f"afade=t=out:st={dur - fo:.3f}:d={fo:.3f}")
+    nivel = float(c.get("abaixa") or 0)
+    if nivel > 0:
+        ini, partes = float(c["ini"]), []
+        for a, b in _falas(proj, c):
+            if b + RAMPA <= ini or a - RAMPA >= ini + dur:
+                continue
+            partes.append(f"clip(min((t-({a - ini - RAMPA:.3f}))/{RAMPA},({b - ini + RAMPA:.3f}-t)/{RAMPA}),0,1)")
+        if partes:
+            k = partes[0]
+            for p in partes[1:]:
+                k = f"max({k},{p})"
+            f.append(f"volume=eval=frame:volume='1-{1 - min(1.0, nivel):.3f}*{k}'")
+    return "".join("," + x for x in f)
+
+
 def _mistura(proj, nome, primeiro_indice):
     entradas, partes, rotulos = [], [], []
     for c in proj["clipes"]:
@@ -126,7 +166,7 @@ def _mistura(proj, nome, primeiro_indice):
         vol = float(c.get("vol", 1.0))
         partes.append(
             f"[{i}:a]atrim=start={c.get('in', 0):.3f}:duration={c['dur']:.3f},asetpts=PTS-STARTPTS,"
-            f"aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume={vol:.3f},adelay={ms}|{ms}[a{i}]")
+            f"aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume={vol:.3f}{_envelope(proj, c)},adelay={ms}|{ms}[a{i}]")
         rotulos.append(f"[a{i}]")
     if not rotulos:
         return [], "", None

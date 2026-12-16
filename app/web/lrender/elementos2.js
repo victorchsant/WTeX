@@ -273,16 +273,78 @@
   const ESTILO_CAMPOS = [{ k: 'cor', r: 'Cor', t: 'cor' }, { k: 'espessura', r: 'Espessura (px)', t: 'num', step: 1, min: 1, max: 60, lin: 'es' }, { k: 'tam', r: 'Tamanho da ponta', t: 'num', step: 2, min: 8, max: 160, lin: 'es' },
     { k: 'estilo', r: 'Estilo da linha', t: 'sel', op: LR.ESTILOS_LINHA }, { k: 'ponta1', r: 'Ponta do início', t: 'sel', op: LR.PONTAS, lin: 'po' }, { k: 'ponta2', r: 'Ponta do fim', t: 'sel', op: LR.PONTAS, lin: 'po' }];
 
+  /* EFEITOS DE SETA (os mesmos das setas animadas do diagrama do TexAnalyst).
+   * d = caminho SVG da seta; tl = tempo da cena; atraso = quando esta seta "acorda" (usado em diagramas: camada a camada). */
+  LR.EFEITOS_SETA = ['nenhum', 'pontos', 'cometa', 'traços', 'passo a passo', 'onda'];
+  LR.efeitoSeta = (g, d, tipo, tl, cor, atraso, total) => {
+    if (!tipo || tipo === 'nenhum') return;
+    const base = S('path', { d, fill: 'none', stroke: 'none' }, g), L = base.getTotalLength(); if (!(L > 1)) return;
+    const mk = (tag, a) => S(tag, a, g), t = Math.max(0, tl), s0 = +atraso || 0, T = Math.max(1, +total || 3);
+    const lin = (larg, op, extra) => mk('path', Object.assign({ d, fill: 'none', stroke: cor, 'stroke-width': larg, 'stroke-opacity': op, 'stroke-linecap': 'round' }, extra || {}));
+    const ponto = (pos, r, op) => { const q = base.getPointAtLength(Math.max(0, Math.min(L, pos))); mk('circle', { cx: q.x, cy: q.y, r, fill: cor, opacity: op }); };
+    if (tipo === 'pontos') {
+      const n = Math.max(1, Math.ceil(L / 150)), cic = n * 150;
+      for (let k = 0; k < n; k++) { const pos = (t * 80 + k * 150) % cic; if (pos <= L) ponto(pos, 5, Math.min(1, pos / 30, (L - pos) / 30 + 0.2)); }
+    } else if (tipo === 'cometa') {
+      const tot = L + 150, h = (t * 220 + (L * 0.37)) % tot - 0;
+      [[90, 2.5, 0.25], [50, 3.5, 0.5], [20, 5, 0.9]].forEach(([len, larg, op]) => lin(larg, op, { 'stroke-dasharray': `${len} ${L + 200}`, 'stroke-dashoffset': len - h }));
+      if (h <= L) ponto(h, 5.5, 1);
+    } else if (tipo === 'traços') {
+      lin(3.5, 1, { 'stroke-dasharray': '9 13', 'stroke-dashoffset': -(t * 45) % 22 });
+    } else if (tipo === 'passo a passo') {
+      const u = (t % T) - s0, p = Math.max(0, Math.min(1, u / 0.75));
+      if (u >= 0 && p > 0) { lin(3.5, 1, { 'stroke-dasharray': `${L} ${L}`, 'stroke-dashoffset': L * (1 - LR.ease(p)) }); if (p < 1) ponto(L * LR.ease(p), 5, 1); }
+    } else if (tipo === 'onda') {
+      const u = (t % T) - s0; if (u < 0 || u > 1.1) return;
+      const f = u / 1.1; lin(11, 0.28 * Math.sin(Math.PI * f)); lin(4, 1, { 'stroke-dasharray': `60 ${L + 200}`, 'stroke-dashoffset': 60 - (L + 60) * f });
+    }
+  };
+
+  /* ---------------- DIAGRAMA (exportado do TexAnalyst em SVG) ---------------- */
+  LR.registrar({
+    id: 'diagrama', nome: 'Diagrama animado', grupo: 'Mídia', icone: '🕸', dur: 8, midia: true, manim: false,
+    padrao: { opacidade: 1, efeito: 'cometa', efcor: '#7f9cf5', camada: 0.9, entrada: 'camadas' },
+    campos: [{ t: 'tit', r: 'Efeito das setas' }, { k: 'efeito', r: 'Efeito', t: 'sel', op: LR.EFEITOS_SETA, rec: true }, { k: 'efcor', r: 'Cor do efeito', t: 'cor' },
+      { k: 'camada', r: 'Atraso entre camadas (s)', t: 'num', step: 0.1, min: 0, max: 5 }, { k: 'opacidade', r: 'Opacidade', t: 'num', step: 0.05, min: 0, max: 1 },
+      { k: 'entrada', r: 'Entrada dos blocos', t: 'sel', op: ['nenhuma', 'camadas'] }],
+    montar(el, c, base) {
+      const st = { raiz: LR.H('div', 'line-height:0', el), pronto: false, setas: [], fx: null };
+      fetch(base + c.arq).then((r) => r.text()).then((txt) => {
+        st.raiz.innerHTML = txt.replace(/^<\?xml[^>]*>\s*/, '');
+        const svg = st.raiz.querySelector('svg'); if (!svg) return; svg.style.overflow = 'visible';
+        const arestas = [...svg.querySelectorAll('.traco[data-t]')].map((p) => ({ p, de: p.dataset.de, para: p.dataset.para, d: p.getAttribute('d') }));
+        const chega = {}; arestas.forEach((a) => (chega[a.para] = chega[a.para] || []).push(a.de));
+        const prof = {}, nivel = (id, vis = new Set()) => { if (prof[id] !== undefined) return prof[id]; if (vis.has(id)) return 0; vis.add(id); const d = Math.max(-1, ...(chega[id] || []).map((i) => nivel(i, vis))) + 1; vis.delete(id); return prof[id] = d; };
+        arestas.forEach((a) => { a.nv = nivel(a.de); });
+        st.maior = Math.max(0, ...arestas.map((a) => a.nv)); st.setas = arestas; st.fx = S('g', {}, svg.querySelector('#setas') || svg); st.svg = svg; st.pronto = true;
+      }).catch(() => {});
+      return st;
+    },
+    quadro(st, tl, c) {
+      if (!st.pronto) return;
+      const p = c.params, cam = +p.camada || 0, T = (st.maior + 1) * Math.max(0.3, cam) + 2.2, ef = p.efeito || 'nenhum';
+      st.raiz.style.opacity = p.opacidade == null ? 1 : p.opacidade; st.fx.innerHTML = '';
+      st.setas.forEach((a) => {
+        const s0 = a.nv * Math.max(0.3, cam), t = ef === 'passo a passo' ? tl : tl;
+        a.p.style.opacity = ef === 'passo a passo' ? ((tl % T) >= s0 ? 1 : 0) : 1;
+        LR.efeitoSeta(st.fx, a.d, ef, t, p.efcor || '#7f9cf5', s0, T);
+      });
+      /* entrada dos blocos, camada a camada */
+      const nos = st.svg.querySelectorAll('.dn'); if (p.entrada === 'camadas') nos.forEach((n, i) => { n.style.opacity = Math.min(1, Math.max(0, tl / 0.6 - i * 0.08)); });
+    },
+  });
+
   /* ---------------- SETA / LINHA ---------------- */
   const SETA_PAD = { ax: -250, ay: 0, aanim: 'fixo', adx: -250, ady: 120, aini: 0, adur: 1.5, bx: 250, by: 0, banim: 'fixo', bdx: -250, bdy: 0, bini: 0, bdur: 1.5,
-    cor: '#ff9a3c', espessura: 8, tam: 36, estilo: 'sólida', ponta1: 'nenhuma', ponta2: 'seta', anim: 'desenhar' };
+    cor: '#ff9a3c', espessura: 8, tam: 36, estilo: 'sólida', ponta1: 'nenhuma', ponta2: 'seta', anim: 'desenhar', efeito: 'nenhum', efcor: '#ffffff' };
   const setaCompat = (p) => { if (p.ax === undefined) { const w = +p.larg || 500; Object.assign(p, SETA_PAD, { ax: -w / 2, bx: w / 2, adx: -w / 2, bdx: -w / 2, cor: p.borda || SETA_PAD.cor, espessura: p.espessura || 8, ponta2: p.dupla === 'sim' ? 'seta' : 'seta', ponta1: p.dupla === 'sim' ? 'seta' : 'nenhuma' }); } };
   for (const [id, nome, ic, p2] of [['seta', 'Seta', '➜', 'seta'], ['linha', 'Linha', '╱', 'nenhuma']]) {
     LR.registrar({
       id, nome, grupo: 'Formas', icone: ic, dur: 4,
       padrao: Object.assign({}, SETA_PAD, { ponta2: p2 }),
       campos: [...camposExtremo('a', 'Extremo inicial', ' (px)', 10), ...camposExtremo('b', 'Extremo final', ' (px)', 10), { t: 'tit', r: 'Estilo' }, ...ESTILO_CAMPOS,
-        { k: 'anim', r: 'Entrada', t: 'sel', op: ['nenhuma', 'aparecer', 'desenhar'] }],
+        { k: 'anim', r: 'Entrada', t: 'sel', op: ['nenhuma', 'aparecer', 'desenhar'] },
+        { t: 'tit', r: 'Efeito de fluxo na seta' }, { k: 'efeito', r: 'Efeito', t: 'sel', op: LR.EFEITOS_SETA, rec: true }, { k: 'efcor', r: 'Cor do efeito', t: 'cor', se: (p) => p.efeito && p.efeito !== 'nenhum' }],
       montar(el, c) {
         setaCompat(c.params);
         const svg = S('svg', { width: 1, height: 1, viewBox: '0 0 1 1' }); svg.style.overflow = 'visible'; el.appendChild(svg);
@@ -296,6 +358,7 @@
         P2 = [P1[0] + (P2[0] - P1[0]) * k, P1[1] + (P2[1] - P1[1]) * k];
         st.g.style.opacity = p.anim === 'aparecer' ? LR.ease(LR.prog(tl, 0, Math.min(1, 0.35 * c.dur))) : 1;
         LR.desenhaSeta(st.g, P1, P2, p);
+        if (p.efeito && p.efeito !== 'nenhum' && k >= 1) LR.efeitoSeta(st.g, `M${P1[0]} ${P1[1]}L${P2[0]} ${P2[1]}`, p.efeito, tl, p.efcor || '#ffffff', 0, 3);
         st.hit.setAttribute('x1', P1[0]); st.hit.setAttribute('y1', P1[1]); st.hit.setAttribute('x2', P2[0]); st.hit.setAttribute('y2', P2[1]);
       },
       alcas(c, st) {

@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
 
-import db, extrator, tex, idioma
+import db, extrator, tex, idioma, relacoes_tipo
 
 RAIZ = Path(__file__).resolve().parent
 WEB = RAIZ / 'web'
@@ -204,20 +204,34 @@ REF = re.compile(r'\b(' + extrator.PALAVRAS + r')\s+([0-9]+(?:\.[0-9]+)*[a-z]?)'
 
 
 def relacoes_auto(paper_id):
+    """Acha as citações entre enunciados do artigo ("Lemma 2.3") e decide o tipo da relação pelo vocabulário em volta (relacoes_tipo).
+    Citação sem palavra que a distinga fica como "usa". Setas criadas por você (auto=0) nunca são mexidas."""
     ens = db.q('SELECT id,tipo,numero,texto,prova FROM enunciados WHERE paper_id=?', (paper_id,))
-    por = {(e['tipo'], e['numero']): e['id'] for e in ens if e['numero']}
-    novas = 0
+    por = {(e['tipo'], e['numero']): e for e in ens if e['numero']}
+    cand = {}          # (origem, destino) -> {tipo: motivo}
     for e in ens:
         for onde, fonte in (('no enunciado', e['texto']), ('na prova', e.get('prova') or '')):
             for m in REF.finditer(fonte):
                 if re.search(r'\[\s*\d+[^\]]*$', fonte[max(0, m.start() - 14):m.start()]):
                     continue                     # citação de outro artigo: [3, Lemma 3.7]
-                dest = por.get((extrator.tipo_de(m.group(1)), m.group(2)))
-                if dest and dest != e['id']:
-                    antes = db.q1('SELECT id FROM relacoes WHERE origem=? AND destino=? AND tipo=?', (e['id'], dest, 'usa'))
-                    if not antes:
-                        db.ex('INSERT INTO relacoes (origem,destino,tipo,porque,auto) VALUES (?,?,?,?,1)', (e['id'], dest, 'usa', onde + ': cita ' + m.group(0)))
-                        novas += 1
+                alvo = por.get((extrator.tipo_de(m.group(1)), m.group(2)))
+                if not alvo or alvo['id'] == e['id']:
+                    continue
+                tipo, inverte, pista = relacoes_tipo.classifica(e['tipo'], alvo['tipo'], fonte, m.start(), m.end(), onde)
+                par = (alvo['id'], e['id']) if inverte else (e['id'], alvo['id'])
+                cand.setdefault(par, {}).setdefault(tipo, f"{onde}: cita {m.group(0)}" + (f" ({pista.strip()})" if pista else ''))
+    novas = 0
+    for (o, d), tipos in cand.items():
+        tipo = relacoes_tipo.mais_forte(tipos)
+        existe = db.q('SELECT id,tipo,auto FROM relacoes WHERE origem=? AND destino=?', (o, d))
+        if any(not r['auto'] for r in existe) or any(r['tipo'] == tipo for r in existe):
+            continue                             # você já ligou esse par, ou a relação já existe
+        auto = [r for r in existe if r['auto']]
+        if auto:                                 # detectada antes como "usa": passa para o tipo mais específico
+            db.ex('UPDATE relacoes SET tipo=?, porque=? WHERE id=?', (tipo, tipos[tipo], auto[0]['id']))
+        else:
+            db.ex('INSERT INTO relacoes (origem,destino,tipo,porque,auto) VALUES (?,?,?,?,1)', (o, d, tipo, tipos[tipo]))
+        novas += 1
     return novas
 
 
@@ -299,6 +313,22 @@ class H(BaseHTTPRequestHandler):
             novos = varre_pasta(pasta)
             ids = [r['id'] for r in db.q('SELECT id,caminho FROM papers') if str(Path(r['caminho']).parent).lower().startswith(str(Path(pasta)).lower())]
             return self._resp(200, {'novos': novos, 'ids': ids})
+        if p == '/api/sessao/exportar' and met == 'GET':          # salva análises + diagramas como arquivo (.wsessao): tudo, uma pasta, artigos escolhidos ou um diagrama
+            import sessao_io
+            qs = parse_qs(urlparse(self.path).query)
+            ids = [int(x) for x in (qs.get('ids') or [''])[0].split(',') if x.strip().isdigit()] or None
+            dgs = [int(x) for x in (qs.get('diagramas') or [''])[0].split(',') if x.strip().isdigit()] or None
+            pasta = (qs.get('pasta') or [''])[0] or None
+            pac = sessao_io.exporta(paper_ids=ids, pasta=None if ids or dgs else pasta, diagrama_ids=dgs)
+            nome = re.sub(r'[^\w.-]+', '-', (qs.get('nome') or ['sessao'])[0]).strip('-') or 'sessao'
+            return self._resp(200, json.dumps(pac, ensure_ascii=False), 'application/json; charset=utf-8', {'Content-Disposition': 'attachment; filename="%s.wsessao"' % nome})
+        if p == '/api/sessao/importar' and met == 'POST':          # abre um arquivo de sessão numa pasta com os mesmos PDFs
+            import sessao_io
+            b = self._corpo()
+            try:
+                return self._resp(200, sessao_io.importa(b.get('pacote'), b.get('pasta') or '', bool(b.get('substituir')), registra=varre_pasta))
+            except ValueError as e:
+                return self._resp(400, {'erro': str(e)})
         if p == '/api/scan' and met == 'POST':
             b = self._corpo()
             c = carrega_config(); c['pasta'] = b['pasta']; salva_config(c)

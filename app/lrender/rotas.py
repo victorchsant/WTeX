@@ -165,6 +165,8 @@ def trata(h, met, rota, qs):
             _arquivo(h, WEB_LR / 'index.html'); return True
         if rota == '/lr/fonte/bahnschrift.ttf':          # a fonte variável do próprio Windows (não vai no pacote)
             _arquivo(h, Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts' / 'bahnschrift.ttf'); return True
+        if rota == '/lr/app/linguagens.js':          # o realce de sintaxe é o mesmo do WTeX (app/web/linguagens.js)
+            _arquivo(h, WEB_LR.parent / 'linguagens.js'); return True
         if rota.startswith('/lr/app/vendor/katex/'):
             alvo = (WEB_KATEX / rota[len('/lr/app/vendor/katex/'):]).resolve()
             if WEB_KATEX.resolve() not in alvo.parents:
@@ -226,6 +228,14 @@ def trata(h, met, rota, qs):
                 projeto.carregar(d['nome']); return _json(h, {'ok': True}) or True
             if r == '/narracao':
                 rel, dur = narracao.gerar(d['nome'], d['texto'], d.get('voz'), d.get('vel')); return _json(h, {'arq': rel, 'dur': dur}) or True
+            if r == '/cena':          # cena Manim pronta: gera o vídeo em midia/ do projeto
+                amb = ambiente.detecta()
+                if not amb['manim']:
+                    raise RuntimeError('As cenas prontas precisam do pacote manim neste Python: ' + str(amb['python']))
+                projeto.carregar(d['nome'])
+                fator = max(0.25, min(2.0, float(d.get('fator') or 0.667)))
+                return _json(h, {'id': _acompanha(d['nome'], [amb['python'], '-m', 'lrender.cena_pronta', '--nome', d['nome'], '--cena', str(d['cena']),
+                                                              '--params', json.dumps(d.get('params') or {}), '--fator', str(fator)])}) or True
             if r == '/abrir':
                 import outros_sistemas
                 outros_sistemas.abre_no_sistema(projeto.dentro(d['nome'], d.get('rel', '.'))); return _json(h, {'ok': True}) or True
@@ -236,7 +246,6 @@ def trata(h, met, rota, qs):
             if r == '/quadro':
                 return _json(h, {'id': _quadro(h, d)}) or True
             if r == '/audio':          # volume atual da mistura e como fica com o alvo escolhido (só o áudio, não gera arquivo)
-                from . import audio_mix
                 a = float(d.get('alvo') or 0)
                 return _json(h, audio_mix.regulagem(d['dados'], d['nome'], max(-30.0, min(-9.0, a)) if a else None)) or True
             if r == '/analise':          # antes do render: qual motor serve melhor para esta edição

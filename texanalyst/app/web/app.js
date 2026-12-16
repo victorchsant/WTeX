@@ -2,10 +2,10 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ESC = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const TIPOS = {
-  teo: ['Teorema', 'teo'], lema: ['Lema', 'prop'], prop: ['Proposição', 'prop'], coro: ['Corolário', 'coro'], def: ['Definição', 'def'],
-  ex: ['Exemplo', 'ex'], obs: ['Observação', 'out'], hip: ['Hipótese', 'out'], conj: ['Conjectura', 'out'], afirm: ['Afirmação', 'out'],
-  not: ['Notação', 'out'], cond: ['Condição', 'out'], prob: ['Problema', 'out']
+const TIPOS = {          // a ordem é a de leitura: primeiro o que se define e supõe, depois os resultados
+  def: ['Definição', 'def'], not: ['Notação', 'out'], cond: ['Condição', 'out'], hip: ['Hipótese', 'out'], ex: ['Exemplo', 'ex'],
+  lema: ['Lema', 'prop'], prop: ['Proposição', 'prop'], teo: ['Teorema', 'teo'], coro: ['Corolário', 'coro'],
+  afirm: ['Afirmação', 'out'], conj: ['Conjectura', 'out'], obs: ['Observação', 'out'], prob: ['Problema', 'out']
 };
 const RELACOES = ['usa', 'implica', 'generaliza', 'caso particular de', 'equivale a', 'exemplo de', 'motiva', 'relacionado', 'contraexemplo de', 'dual de'];
 const STATUS = {auto: ['automático', 'warn'], ocr: ['lido por OCR', 'warn'], editado: ['editado', ''], verificado: ['verificado ✓', 'ok'], manual: ['manual', '']};
@@ -43,7 +43,7 @@ if (window.parent !== window) {
     const r = document.documentElement;
     Object.entries(d.vars || {}).forEach(([k, v]) => { if (/^--[a-z-]+$/.test(k) && v) r.style.setProperty(k, v); });
     r.dataset.tema = d.tema === 'escuro' ? 'escuro' : 'claro'; r.style.colorScheme = r.dataset.tema === 'escuro' ? 'dark' : 'light';
-    if (d.reto) r.dataset.estilo = 'reto'; else delete r.dataset.estilo;
+    if (d.estilo === 'medio' || d.estilo === 'reto') r.dataset.estilo = d.estilo; else if (d.reto) r.dataset.estilo = 'reto'; else delete r.dataset.estilo;
     const aplicaIcones = () => window.IconesPB && window.IconesPB.define(d.icones || '');          // preto e branco: mesmo script do WTeX
     if (window.IconesPB) aplicaIcones();
     else if (d.icones && !document.getElementById('icones-pb-js')) { const s = document.createElement('script'); s.id = 'icones-pb-js'; s.src = ev.origin + '/icones_pb.js'; s.onload = aplicaIcones; document.head.appendChild(s); }
@@ -57,12 +57,15 @@ if (window.parent !== window) {
   });
 }
 function aplicaTema() { if (document.documentElement.dataset.embutido) return; const t = ls.get('tema', 'auto'); if (t === 'auto') delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = t; $('#tema').textContent = {auto: '🌓', claro: '☀️', escuro: '🌙'}[t]; }
+$('#voltar').onclick = () => history.back(); $('#avancar').onclick = () => history.forward();
+document.addEventListener('keydown', e => { if (e.altKey && !e.ctrlKey && !e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; e.preventDefault(); e.key === 'ArrowLeft' ? history.back() : history.forward(); } });
 $('#tema').onclick = () => { const o = ['auto', 'claro', 'escuro']; ls.set('tema', o[(o.indexOf(ls.get('tema', 'auto')) + 1) % 3]); aplicaTema(); toast('Tema: ' + ls.get('tema', 'auto')); };
 aplicaTema();
 
 /* ---------------------------------------------------------- estilo geral das caixas: arredondado ou reto (com pontas) */
-function aplicaEstilo() { const e = ls.get('estilo', 'arredondado'); if (e === 'reto') document.documentElement.dataset.estilo = 'reto'; else delete document.documentElement.dataset.estilo; $('#estilo').textContent = e === 'reto' ? '◼' : '▢'; $('#estilo').classList.toggle('on', e === 'reto'); }
-$('#estilo').onclick = () => { ls.set('estilo', ls.get('estilo', 'arredondado') === 'reto' ? 'arredondado' : 'reto'); aplicaEstilo(); toast('Estilo: ' + (ls.get('estilo') === 'reto' ? 'caixas retas, com pontas' : 'caixas arredondadas')); };
+const ESTILOS_CAIXA = [['arredondado', '▢', 'caixas arredondadas'], ['medio', '◻', 'cantos suaves (intermediário)'], ['reto', '◼', 'caixas retas, com pontas']];
+function aplicaEstilo() { const e = ls.get('estilo', 'medio'), it = ESTILOS_CAIXA.find(x => x[0] === e) || ESTILOS_CAIXA[1]; if (e === 'reto' || e === 'medio') document.documentElement.dataset.estilo = e; else delete document.documentElement.dataset.estilo; $('#estilo').textContent = it[1]; $('#estilo').classList.toggle('on', e !== 'arredondado'); $('#estilo').title = 'Cantos das caixas: ' + it[2] + ' (clique para trocar: arredondado, intermediário, reto)'; }
+$('#estilo').onclick = () => { const o = ESTILOS_CAIXA.map(x => x[0]), k = (o.indexOf(ls.get('estilo', 'medio')) + 1) % o.length; ls.set('estilo', o[k]); aplicaEstilo(); toast('Cantos das caixas: ' + ESTILOS_CAIXA[k][2]); };
 aplicaEstilo();
 
 /* ---------------------------------------------------------- rótulos extras (setas do diagrama, artigo nos cartões, nomes no PDF) */
@@ -307,6 +310,54 @@ function abreOrganiza(aoFim) {
 let escopo = (() => { const u = new URLSearchParams(location.search).get('pasta'); try { if (u) sessionStorage.setItem('ta_escopo', u); return u || sessionStorage.getItem('ta_escopo') || '__todas'; } catch (e) { return u || '__todas'; } })();
 const setEscopo = v => { escopo = v; try { sessionStorage.setItem('ta_escopo', v); } catch (e) { /* sem armazenamento */ } };
 const pastaDoArtigo = (p, base) => { const c = (p.caminho || '').replace(/\\/g, '/'), b = (base || '').replace(/\\/g, '/').replace(/\/$/, ''); const d = c.slice(0, c.lastIndexOf('/')); return b && d.toLowerCase().startsWith(b.toLowerCase()) ? d.slice(b.length).replace(/^\//, '') : d.split('/').pop(); };
+
+/* janela de confirmação do programa (no lugar do confirm() do navegador); resolve true/false */
+function confirmaJanela(titulo, texto, rotuloOk = 'OK', perigo = false) {
+  return new Promise(resolve => {
+    const m = document.createElement('div'); m.className = 'modal'; m.style.zIndex = 80;
+    m.innerHTML = `<div class="box" style="width:min(460px,94vw)" role="alertdialog" aria-modal="true"><h3 style="margin:0">${ESC(titulo)}</h3><p style="margin:0;line-height:1.45">${ESC(texto)}</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn" id="cj-n">Cancelar</button><button class="btn ${perigo ? 'bad' : 'primary'}" id="cj-s">${ESC(rotuloOk)}</button></div></div>`;
+    document.body.appendChild(m);
+    const fim = v => { document.removeEventListener('keydown', tecla, true); m.remove(); resolve(v); };
+    const tecla = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fim(false); } else if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); fim(true); } };
+    document.addEventListener('keydown', tecla, true);
+    $('#cj-n', m).onclick = () => fim(false); $('#cj-s', m).onclick = () => fim(true); m.onmousedown = ev => { if (ev.target === m) fim(false); };
+    $('#cj-n', m).focus();
+  });
+}
+window.confirmaJanela = confirmaJanela;
+/* ---------- sessões: salvar as análises e os diagramas como arquivo (.wsessao) e abrir numa pasta com os mesmos PDFs ---------- */
+function salvaSessao(opc) {
+  const qs = new URLSearchParams(); if (opc.ids && opc.ids.length) qs.set('ids', opc.ids.join(',')); if (opc.diagramas) qs.set('diagramas', opc.diagramas.join(',')); qs.set('nome', opc.nome || 'sessao');
+  const a = document.createElement('a'); a.href = '/api/sessao/exportar?' + qs; a.download = (opc.nome || 'sessao') + '.wsessao'; document.body.appendChild(a); a.click(); a.remove();
+  toast('Salvando ' + (opc.rotulo || 'a sessão') + '… o arquivo .wsessao leva análises, relações e diagramas, não os PDFs.');
+}
+function abreSessao(pastaPadrao, depois) {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box" style="width:min(620px,94vw)"><div class="row sb"><h3>📂 Abrir sessão</h3><button class="btn sm" id="ss-x">✕</button></div>
+    <p class="muted small" style="margin:0">Escolha o arquivo .wsessao e a pasta onde estão os <b>mesmos PDFs</b>. Cada artigo é reconhecido pelo conteúdo do PDF, então o nome e a pasta podem ser outros. As análises e os diagramas entram sem apagar o que você já tem (os diagramas ganham um número se o nome já existir).</p>
+    <input type="file" id="ss-arq" accept=".wsessao,.json" class="field">
+    <input class="field" id="ss-pasta" placeholder="Pasta com os PDFs (subpastas incluídas)" value="${ESC(pastaPadrao || '')}">
+    <label class="row small" style="gap:6px"><input type="checkbox" id="ss-sub"> substituir a análise dos artigos que já foram analisados aqui</label>
+    <div id="ss-res" class="small"></div>
+    <div class="row sb"><span class="muted small" id="ss-n"></span><button class="btn primary" id="ss-ok">Abrir sessão</button></div></div>`;
+  document.body.appendChild(m);
+  const fecha = () => m.remove(); $('#ss-x', m).onclick = fecha; m.onmousedown = ev => { if (ev.target === m) fecha(); };
+  $('#ss-ok', m).onclick = async () => {
+    const f = $('#ss-arq', m).files[0], pasta = $('#ss-pasta', m).value.trim();
+    if (!f) { toast('Escolha o arquivo da sessão.'); return; } if (!pasta) { toast('Diga a pasta com os PDFs.'); return; }
+    $('#ss-ok', m).disabled = true; $('#ss-n', m).textContent = 'Abrindo…';
+    try {
+      const pacote = JSON.parse(await f.text()), r = await api('POST', '/sessao/importar', {pacote, pasta, substituir: $('#ss-sub', m).checked});
+      $('#ss-res', m).innerHTML = `<b>Pronto.</b> ${r.artigos} artigo(s) reconhecido(s), ${r.enunciados} enunciado(s), ${r.relacoes} relação(ões), ${r.diagramas} diagrama(s)` + (r.traducoes ? `, ${r.traducoes} tradução(ões)` : '') + '.'
+        + (r.ja_analisados.length ? `<br>Já tinham análise aqui (mantida): ${r.ja_analisados.map(ESC).join('; ')}.` : '')
+        + (r.sem_pdf.length ? `<br><span style="color:var(--warn)">Sem o PDF nesta pasta: ${r.sem_pdf.map(ESC).join('; ')}.</span>` : '')
+        + (r.sem_enunciado_no_diagrama ? `<br>${r.sem_enunciado_no_diagrama} bloco(s) de diagrama ficaram de fora por falta do artigo.` : '');
+      $('#ss-n', m).textContent = ''; $('#ss-ok', m).textContent = 'Fechar'; $('#ss-ok', m).disabled = false; $('#ss-ok', m).onclick = () => { fecha(); if (depois) depois(); };
+    } catch (e) { $('#ss-res', m).innerHTML = `<span style="color:var(--bad)">Não deu: ${ESC(e.message)}</span>`; $('#ss-n', m).textContent = ''; $('#ss-ok', m).disabled = false; }
+  };
+}
+window.salvaSessao = salvaSessao; window.abreSessao = abreSessao;
 rota(/^\/$/, async () => {
   const [ps, cfg, ens] = await Promise.all([api('GET', '/papers'), api('GET', '/config'), api('GET', '/enunciados/resumo')]);          // ens: contagens {paper_id, tipo, status, n}
   const novos = ps.filter(p => p.estado === 'novo').length;
@@ -315,7 +366,7 @@ rota(/^\/$/, async () => {
   const pastaDe = p => { const c = (p.caminho || '').replace(/\\/g, '/'), b = (cfg.pasta || '').replace(/\\/g, '/').replace(/\/$/, ''); const d = c.slice(0, c.lastIndexOf('/')); return b && d.toLowerCase().startsWith(b.toLowerCase()) ? d.slice(b.length).replace(/^\//, '') : d.split('/').pop(); };
   view(`<div id="stats"></div>
     <div class="card" id="cardscan"><div class="row"><input class="field" id="pasta" style="flex:1;min-width:260px" placeholder="Pasta com os PDFs (subpastas incluídas), ex.: C:\\Users\\...\\Artigos" value="${ESC(cfg.pasta || '')}"><button class="btn primary" id="scan">Escanear pasta</button>
-      <button class="btn" id="todos" ${novos ? '' : 'disabled'}>Analisar todos os novos (${novos})</button><button class="btn" id="org" title="Renomear os PDFs pelo título e organizar em pastas (com prévia e desfazer)">🗂 Organizar…</button></div>
+      <button class="btn" id="todos" ${novos ? '' : 'disabled'}>Analisar todos os novos (${novos})</button><button class="btn" id="org" title="Renomear os PDFs pelo título e organizar em pastas (com prévia e desfazer)">🗂 Organizar…</button><button class="btn" id="ss-salva" title="Salvar as análises, relações e diagramas dos artigos mostrados como um arquivo .wsessao">💾 Salvar sessão</button><button class="btn" id="ss-abre" title="Abrir um arquivo .wsessao numa pasta com os mesmos PDFs">📂 Abrir sessão…</button></div>
       <p class="muted small" style="margin:6px 0 0">A análise lê a camada de texto do PDF (cerca de 0,5 s por página) e acha definições, teoremas, lemas etc.</p></div>
     <div class="card" style="padding:0"><div class="row sb" style="padding:10px 14px"><h3>Artigos</h3><div class="row"><select class="field" id="fpasta" title="Mostrar só os artigos de uma pasta"></select><input class="field" id="busca" placeholder="filtrar por nome ou título…" style="min-width:220px"></div></div><div id="tab"></div></div>`);
   const noEscopo = p => fp === '__todas' || pastaDe(p) === fp;
@@ -325,7 +376,7 @@ rota(/^\/$/, async () => {
     const verif = soma(E.filter(e => e.status === 'verificado')), novosP = P.filter(p => p.estado === 'novo').length;
     $('#stats').innerHTML = `<div class="stats mini">${fp !== '__todas' ? `<div class="stat"><b>📁</b><span>${ESC(fp || '(pasta principal)')}</span></div>` : ''}<div class="stat"><b>${P.length}</b><span>artigos</span></div><div class="stat"><b>${P.length - novosP}</b><span>analisados</span></div><div class="stat"><b>${soma(E)}</b><span>enunciados</span></div><div class="stat"><b>${verif}</b><span>verificados</span></div>
       <div class="stat tipos"><span>por tipo</span><div class="row" style="margin:0;gap:4px">${Object.entries(por).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t, n]) => `<span class="chip ${corDe(t)}">${rotDe(t)} ${n}</span>`).join('') || '<span class="muted small">—</span>'}</div></div></div>`;
-    const cs = $('#cardscan'); if (cs) cs.style.display = fp === '__todas' ? '' : 'none';          // dentro de uma pasta/sessão não há escanear nem analisar tudo
+    for (const s of ['#pasta', '#scan', '#todos', '#org']) { const n = $(s); if (n) n.style.display = fp === '__todas' ? '' : 'none'; }          // dentro de uma pasta/sessão não há escanear nem analisar tudo; salvar e abrir sessão continuam
   };
   const tab = () => {
     const b0 = busca.toLowerCase();
@@ -346,6 +397,8 @@ rota(/^\/$/, async () => {
   montaPastas();
   desenhaStats();
   $('#org').onclick = () => abreOrganiza(() => render());
+  $('#ss-salva').onclick = () => salvaSessao({ids: ps.filter(noEscopo).map(p => p.id), nome: (fp && fp !== '__todas' ? fp : 'biblioteca').replace(/[^\w-]+/g, '-'), rotulo: 'a sessão'});
+  $('#ss-abre').onclick = () => abreSessao(fp === '__todas' ? (cfg.pasta || '') : ((cfg.pasta || '').replace(/[\\/]$/, '') + '\\' + fp), () => render());
   tab();
   $('#busca').oninput = e => { busca = e.target.value; tab(); };
   $('#scan').onclick = async () => { try { toast('Escaneando…'); const r = await api('POST', '/scan', {pasta: $('#pasta').value.trim()}); toast(r.novos + ' PDF(s) novo(s).'); render(); } catch (e) { toast('Erro: ' + e.message); } };
@@ -361,18 +414,19 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
   const sel = () => ens.find(e => e.id === selId);
   if (sel() && !params.p) pag = sel().pagina;
   const lado = ls.get('lado', window.innerWidth > 1300);
-  view(`<div class="pw"><aside class="side ${lado ? '' : 'fechada'}" id="side"><div class="ti">Artigos</div>${papers.map(p => `<a href="#/paper/${p.id}" class="${p.id === +id ? 'on' : ''}" title="${ESC(p.nome)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ESC(p.nome)}</span><small>${p.n_enunciados || ''}</small></a>`).join('')}</aside>
-    <div><div class="row sb" style="margin-bottom:10px"><div class="row"><button class="btn sm" id="lado" title="Mostrar/ocultar a lista de artigos">☰</button><a href="#/">Biblioteca</a><span class="muted">/</span><h2>${ESC(paper.nome)}</h2><span class="muted small">${paper.paginas} págs. · <span id="cnt">${ens.length}</span> enunciados</span></div>
-    <div class="row"><button class="btn sm" id="ocr-lote" title="Lê por OCR os trechos ilegíveis ([?]) de todos os enunciados deste artigo que ainda não foram revisados">∑ OCR dos [?] (<span id="n-pend">0</span>)</button><button class="btn sm" id="dg-abre" title="Abrir e editar o diagrama deste artigo na lateral direita">🕸 Diagrama</button><button class="btn sm" id="rel-auto" title="Procura citações como “Lemma 2.3” dentro dos enunciados">🔗 Detectar relações</button><button class="btn sm" id="reanalisa">${paper.estado === 'analisado' ? 'Reanalisar' : 'Analisar'}</button></div></div>
+  view(`<div class="pw"><aside class="side ${lado ? '' : 'fechada'}" id="side"><div class="ti">Artigos</div>${papers.map(p => `<a href="#/paper/${p.id}" class="${p.id === +id ? 'on' : ''}" title="${ESC(p.nome)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ESC(p.nome)}</span><small>${p.n_enunciados || ''}</small></a>`).join('')}</aside><div class="sep-v" id="sep-side" title="Arraste para mudar a largura (duplo clique: tamanho padrão)"></div>
+    <div class="pmain"><div class="row sb" style="margin-bottom:10px"><div class="row"><button class="btn sm" id="lado" title="Mostrar/ocultar a lista de artigos">☰</button><a href="#/">Textos</a><span class="muted">/</span><h2>${ESC(paper.nome)}</h2><span class="grupo-vis"><button class="btn sm" id="t-pdf" title="Mostrar/ocultar a página do PDF">🗎 PDF</button><button class="btn sm" id="t-dir" title="Mostrar/ocultar o painel da direita (enunciados e diagrama)">☷ Painel</button></span><span class="muted small">${paper.paginas} págs. · <span id="cnt">${ens.length}</span> enunciados</span></div>
+    <div class="row"><button class="btn sm" id="ocr-lote" title="Lê por OCR os trechos ilegíveis ([?]) de todos os enunciados deste artigo que ainda não foram revisados">∑ OCR dos [?] (<span id="n-pend">0</span>)</button><button class="btn sm" id="dg-abre" title="Mostrar o diagrama deste artigo na aba da direita, ao lado do PDF">🕸 Diagrama</button><button class="btn sm" id="rel-auto" title="Procura citações como “Lemma 2.3” dentro dos enunciados">🔗 Detectar relações</button><button class="btn sm" id="reanalisa">${paper.estado === 'analisado' ? 'Reanalisar' : 'Analisar'}</button></div></div>
     <details class="card flat" style="padding:6px 12px"><summary>Dados do artigo (usados na bibliografia do TeX)</summary><div class="grade2" style="grid-template-columns:2fr 1fr 80px 1fr">
       <label class="f">Autor(es)<input class="field" data-meta="autor" value="${ESC(paper.autor)}"></label><label class="f">Revista / fonte<input class="field" data-meta="revista" value="${ESC(paper.revista)}"></label>
       <label class="f">Ano<input class="field" data-meta="ano" value="${ESC(paper.ano)}"></label><label class="f">Chave BibTeX<input class="field" data-meta="chave" placeholder="automática" value="${ESC(paper.chave)}"></label>
       <label class="f" style="grid-column:1 / -1">Título<input class="field" data-meta="titulo" placeholder="${ESC(paper.nome)}" value="${ESC(paper.titulo)}"></label></div></details>
-    <div class="paper"><div class="viewer card"><div class="row sb" style="margin-bottom:8px"><div class="row"><button class="btn sm" id="ant">‹</button><input class="field" id="npag" type="number" min="1" max="${paper.paginas}" style="width:70px"><span class="muted small">/ ${paper.paginas}</span><button class="btn sm" id="prox">›</button></div>
+    <div class="paper" id="paper"><div class="viewer card"><div class="row sb" style="margin-bottom:8px"><div class="row"><button class="btn sm" id="ant">‹</button><input class="field" id="npag" type="number" min="1" max="${paper.paginas}" style="width:70px"><span class="muted small">/ ${paper.paginas}</span><button class="btn sm" id="prox">›</button></div>
       <div class="row"><button class="btn sm on" data-modo="sel">Selecionar</button><button class="btn sm" data-modo="marcar">＋ Marcar enunciado</button><button class="btn sm" data-modo="regiao" title="Desenhe mais um bloco para o enunciado selecionado (ex.: continua na outra coluna ou página)">＋ Bloco no selecionado</button><button class="btn sm" data-modo="formula">∑ Ler fórmula</button></div></div>
       <div class="row small" id="barra-modo" style="margin-bottom:6px" hidden>Tipo: <select class="field" id="tipoNovo">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select><span class="muted">arraste um retângulo sobre a página</span></div>
       <div class="rolagem" id="rolagem"></div></div>
-    <div><div class="lista" id="lista"></div><div id="editor"></div></div></div></div></div><div class="fbox card" id="fbox" hidden></div><aside class="dg-lat" id="dg-lat" hidden><div class="dl-grip" id="dl-grip" title="Arraste para mudar a largura"></div><div class="row sb dl-cab"><div class="row"><b>Diagrama</b><select class="field" id="dl-sel"></select><button class="btn sm" id="dl-add" title="Põe no diagrama o enunciado que está selecionado no PDF">＋ Enunciado selecionado</button></div><button class="btn sm" id="dl-x" title="Fechar">✕</button></div><div class="dl-raiz" id="dl-raiz"></div></aside>`);
+    <div class="sep-v" id="sep-pv" title="Arraste para mudar a largura (duplo clique: metade e metade)"></div>
+    <div class="pdir"><div class="abas-dir"><button class="on" id="ab-enun">☷ Enunciados</button><button id="ab-dg" title="O diagrama deste artigo, ao lado do PDF">🕸 Diagrama</button></div><div id="aba-enun"><div class="lista" id="lista"></div><div class="sep-h" id="sep-lista" title="Arraste para mudar a altura da lista (duplo clique: tamanho padrão)"></div><div id="editor"></div></div><div class="dg-aba" id="dg-lat" hidden><div class="row sb dl-cab"><div class="row"><select class="field" id="dl-sel"></select><button class="btn sm" id="dl-add" title="Põe no diagrama o enunciado que está selecionado no PDF">＋ Enunciado selecionado</button></div></div><div class="dl-raiz" id="dl-raiz"></div></div></div></div></div></div><div class="fbox card" id="fbox" hidden></div>`);
   /* diagrama na lateral direita */
   let dgApi = null;
   const dgLat = $('#dg-lat');
@@ -382,7 +436,8 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
     await montaDiagrama($('#dl-raiz'), did, {compacto: true, expoe: a => { dgApi = a; }, aoAbrirEnun: e => { selId = e.id; if (e.pagina !== pag) pag = e.pagina; atualiza(); carregaPag(); }});
   }
   async function abreDg(abrir) {
-    dgLat.hidden = !abrir; document.documentElement.classList.toggle('dg-aberto', abrir); ls.set('dgLat', abrir);
+    dgLat.hidden = !abrir; $('#aba-enun').hidden = abrir; $('#ab-enun').classList.toggle('on', !abrir); $('#ab-dg').classList.toggle('on', abrir); ls.set('dgLat', abrir);
+    if (abrir && ls.get('pw_semdir', false)) { ls.set('pw_semdir', false); $('#paper').classList.remove('sem-dir'); $('#t-dir').classList.add('on'); }
     if (!abrir) { window.onkeydown = null; return; }
     const lista = await api('GET', '/diagramas');
     const meu = ls.get('dgLat_' + id, null), igual = lista.find(d => d.nome === paper.nome);
@@ -392,7 +447,7 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
     $('#dl-sel').value = alvo; await mostraDg(alvo);
   }
   $('#dg-abre').onclick = () => abreDg(dgLat.hidden);
-  $('#dl-x').onclick = () => abreDg(false);
+  $('#ab-enun').onclick = () => abreDg(false); $('#ab-dg').onclick = () => { if (dgLat.hidden) abreDg(true); };
   $('#dl-sel').onchange = async ev => {
     let v = ev.target.value;
     if (v === 'novo') { v = await diagramaDoArtigo(+id, paper.nome + ' (2)'); }
@@ -401,14 +456,34 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
     ev.target.value = v; await mostraDg(+v);
   };
   $('#dl-add').onclick = () => { const e = sel(); if (!e) { toast('Selecione um enunciado no PDF ou na lista.'); return; } if (dgApi) dgApi.adicionaEnun(e.id); };
-  $('#dl-grip').onpointerdown = ev => {
-    ev.preventDefault(); const gp = $('#dl-grip'); gp.setPointerCapture(ev.pointerId);
-    const mv = e => { const w = Math.max(340, Math.min(window.innerWidth * 0.8, window.innerWidth - e.clientX)); document.documentElement.style.setProperty('--dgw', w + 'px'); ls.set('dgLatW', Math.round(w)); };
-    const fim = () => { gp.removeEventListener('pointermove', mv); gp.removeEventListener('pointerup', fim); };
-    gp.addEventListener('pointermove', mv); gp.addEventListener('pointerup', fim);
-  };
   if (ls.get('dgLat', false)) abreDg(true);
   $('#lado').onclick = () => { const s = $('#side'); s.classList.toggle('fechada'); ls.set('lado', !s.classList.contains('fechada')); };
+  /* tamanho dos blocos da página do artigo: lista de artigos | PDF | enunciados (e a altura da lista); tudo lembrado */
+  (() => {
+    const raiz = document.documentElement.style, pap = $('#paper'), pw = $('.pw');
+    const aplica = () => {
+      const w = ls.get('pw_side', 0), v = ls.get('pw_pdf', 0), h = ls.get('pw_lista', 0);
+      w ? raiz.setProperty('--side-w', w + 'px') : raiz.removeProperty('--side-w');
+      v ? pap.style.setProperty('--pv', v + 'px') : pap.style.removeProperty('--pv');
+      h ? raiz.setProperty('--lista-h', h + 'px') : raiz.removeProperty('--lista-h');
+      pap.classList.toggle('sem-pdf', !!ls.get('pw_sempdf', false)); pap.classList.toggle('sem-dir', !!ls.get('pw_semdir', false));
+      $('#t-pdf').classList.toggle('on', !ls.get('pw_sempdf', false)); $('#t-dir').classList.toggle('on', !ls.get('pw_semdir', false));
+    };
+    aplica();
+    const arrasta = (el, eixo, valor, grava, limites, padrao) => {
+      el.onpointerdown = ev => {
+        ev.preventDefault(); const x0 = eixo === 'x' ? ev.clientX : ev.clientY, v0 = valor(); el.setPointerCapture(ev.pointerId); el.classList.add('arr');
+        el.onpointermove = e => { const [lo, hi] = limites(), d = (eixo === 'x' ? e.clientX : e.clientY) - x0; grava(Math.round(Math.max(lo, Math.min(hi, v0 + d)))); };
+        el.onpointerup = () => { el.onpointermove = el.onpointerup = null; el.classList.remove('arr'); };
+      };
+      el.ondblclick = () => { padrao(); };
+    };
+    arrasta($('#sep-side'), 'x', () => $('#side').offsetWidth, v => { ls.set('pw_side', v); aplica(); }, () => [170, Math.min(520, pw.offsetWidth - 420)], () => { ls.set('pw_side', 0); aplica(); });
+    arrasta($('#sep-pv'), 'x', () => $('.viewer', pap).offsetWidth, v => { ls.set('pw_pdf', v); aplica(); }, () => [260, pap.offsetWidth - 12 - 300], () => { ls.set('pw_pdf', 0); aplica(); });
+    arrasta($('#sep-lista'), 'y', () => $('#lista').offsetHeight, v => { ls.set('pw_lista', v); aplica(); }, () => [70, Math.max(120, window.innerHeight - 220)], () => { ls.set('pw_lista', 0); aplica(); });
+    $('#t-pdf').onclick = () => { const novo = !ls.get('pw_sempdf', false); ls.set('pw_sempdf', novo); if (novo) ls.set('pw_semdir', false); aplica(); };
+    $('#t-dir').onclick = () => { const novo = !ls.get('pw_semdir', false); ls.set('pw_semdir', novo); if (novo) ls.set('pw_sempdf', false); aplica(); };
+  })();
   $$('[data-meta]').forEach(i => i.onchange = async () => { await api('PUT', `/papers/${id}/meta`, {[i.dataset.meta]: i.value}); toast('Dados do artigo salvos.'); });
 
   const rolagem = $('#rolagem');
@@ -603,7 +678,7 @@ rota(/^\/enunciados$/, async () => {
   const [ps0, cfg0] = await Promise.all([api('GET', '/papers'), api('GET', '/config')]);
   const ps = escopo === '__todas' ? ps0 : ps0.filter(p => pastaDoArtigo(p, cfg0.pasta) === escopo), idsEsc = new Set(ps.map(p => p.id));
   let filtro = {tipo: '', q: '', paper: ''}, limite = 80;
-  view(`<div class="card"><h2>Enunciados${escopo !== '__todas' ? ` <span class="tag" title="Só os artigos desta pasta. Escolha outra na Biblioteca.">📁 ${ESC(escopo)}</span>` : ''}</h2><div class="filtros" style="margin-top:8px"><select class="field" id="f-tipo"><option value="">todos os tipos</option>${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>
+  view(`<div class="card"><h2>Enunciados${escopo !== '__todas' ? ` <span class="tag" title="Só os artigos desta pasta. Escolha outra em Textos.">📁 ${ESC(escopo)}</span>` : ''}</h2><div class="filtros" style="margin-top:8px"><select class="field" id="f-tipo"><option value="">todos os tipos</option>${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>
     <select class="field" id="f-paper"><option value="">todos os artigos</option>${ps.filter(p => p.n_enunciados).map(p => `<option value="${p.id}">${ESC(p.nome)} (${p.n_enunciados})</option>`).join('')}</select>
     <input class="field" id="f-q" placeholder="buscar no texto…" style="flex:1;min-width:200px"><span class="muted small" id="f-n"></span></div></div><div id="res"></div>`);
   async function lista() {

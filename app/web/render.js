@@ -24,8 +24,18 @@
   const IGNORA_0 = new Set(['newblock', 'normalcolor', 'arraybackslash', 'hrule', 'addlinespace', 'frenchspacing', 'twocolumn', 'onecolumn', 'textwidth', 'linewidth', 'noindent', 'indent', 'hfill', 'vfill', 'relax', 'protect', 'null', 'strut', 'raggedbottom', 'flushbottom', 'sloppy', 'fussy', 'nopagebreak', 'allowbreak', 'nolinebreak', 'break', 'clearpage', 'cleardoublepage', 'pagebreak', 'newpage', 'bigskip', 'medskip', 'smallskip', 'maketitle', 'unskip', 'ignorespaces', 'leavevmode', 'vss', 'hss', 'penalty', 'xspace', 'endfirsthead', 'endhead', 'endfoot', 'endlastfoot', 'centering', 'raggedright', 'raggedleft']);
 
   /* ------------------------------------------------------------ fórmulas */
+  /** símbolo de fim de prova do documento: ■ (cheio), □ (vazio, o padrão do amsthm) ou o texto definido em \qedsymbol */
+  let qedAtual = { html: '□', tex: '\\square' };
+  function qedDoDoc(cfg) {
+    const raw = String((cfg && cfg.qedsymbol) || '').replace(/\\ensuremath|\$|\\mathbin|\\[,;:!]|\\q?quad/g, '').trim();
+    if (!raw) return { html: '□', tex: '\\square' };
+    if (/blacksquare|∎|■|filledbox|\\rule|\\qed\b|\\blacktriangle/.test(raw)) return { html: '■', tex: '\\blacksquare' };
+    if (/\\square|\\Box|\\openbox|□/.test(raw)) return { html: '□', tex: '\\square' };
+    const txt = raw.replace(/\\(?:text|textbf|textit|mathrm|mathbf)\b|\\[A-Za-z]+\*?|[{}]/g, '').trim();
+    return txt ? { html: esc(txt), tex: '\\text{' + txt.replace(/[\\{}]/g, '') + '}' } : { html: '□', tex: '\\square' };
+  }
   function limpaMath(t) {
-    return t.replace(/\\label\{[^}]*\}/g, '').replace(/\\qedhere/g, '').replace(/\\nonumber|\\notag/g, '').replace(/\\protect(?![A-Za-z])\s*/g, '');          // \protect não existe no KaTeX
+    return t.replace(/\\label\{[^}]*\}/g, '').replace(/\\qedhere/g, '\\quad ' + qedAtual.tex).replace(/\\nonumber|\\notag/g, '').replace(/\\protect(?![A-Za-z])\s*/g, '');          // \protect não existe no KaTeX
   }
   function mathHTML(tex, display, ctx) {
     try {
@@ -41,7 +51,7 @@
 
   /** TeX (do KaTeX) de um ambiente de equação numerado; a = item de ambientesDeEquacao */
   function eqTeX(src, a) {
-    const bruto = src.slice(a.cs, a.ce).replace(/\\label\{[^}]*\}/g, '').replace(/\\qedhere/g, '');
+    const bruto = src.slice(a.cs, a.ce).replace(/\\label\{[^}]*\}/g, '').replace(/\\qedhere/g, '\\quad ' + qedAtual.tex);
     const limpa = l => l.replace(/\\(nonumber|notag)\b/g, '');
     const tag = (n, l) => (n && !/\\tag\*?\{/.test(l || '') ? ` \\tag{${n}}` : '');          // linha que já traz \tag{…} do autor não ganha outro (o KaTeX acusa "Multiple \tag")
     if (a.env === 'equation') return limpa(bruto) + tag(a.linhas[0] && a.linhas[0].numTxt, bruto);
@@ -574,7 +584,9 @@
     const op = pegaOpc(s, k, cFim);
     let cabHTML = esc(cab);
     if (op) { cabHTML = rt(s, op.a, op.b, o); k = op.next; }
-    return `<div class="proof"><span class="ph">${cabHTML}.</span> ${rt(s, k, cFim, o)}<span class="qed">□</span></div>`;
+    qedAtual = qedDoDoc(o.ctx.cfg);          // \qedsymbol do documento (cheio ou vazio); \qedhere dentro da última equação põe o símbolo nela e a prova não ganha outro
+    const aqui = /\\qedhere/.test(s.slice(k, cFim)), corpo = rt(s, k, cFim, o);
+    return `<div class="proof"><span class="ph">${cabHTML}.</span> ${corpo}${aqui ? '' : `<span class="qed">${qedAtual.html}</span>`}</div>`;
   }
 
   /** aparência de uma caixa (\newmdenv/\newtcolorbox): cores, espessura, lados e cantos; o tema escuro escurece o fundo pelo CSS */
