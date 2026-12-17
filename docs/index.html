@@ -36,6 +36,9 @@ header img{width:76px;height:76px}
 .area p{margin:0;color:var(--suave);font-size:15.5px}
 .caixa{padding:6px 24px}
 li{margin:6px 0}
+h3.so{font-size:19px;margin:18px 0 4px}
+pre{background:var(--fundo);border:1px solid var(--borda);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,Consolas,Menlo,monospace}
+.sistemas{display:grid;gap:20px}
 footer{margin-top:56px;padding-bottom:40px;font-size:14px;color:var(--suave);text-align:center}
 </style>
 </head>
@@ -48,7 +51,7 @@ footer{margin-top:56px;padding-bottom:40px;font-size:14px;color:var(--suave);tex
     <a class="bt forte" href="https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe">Baixar para Windows</a>
     <a class="bt" href="https://github.com/victorchsant/WTeX">Código no GitHub</a>
   </div>
-  <p class="nota">Versão preliminar 0.1 · cerca de 6,5 MB · Windows 10 ou 11</p>
+  <p class="nota">Versão preliminar 0.1 · cerca de 6,5 MB · Windows 10 ou 11 · <a href="#instalar">Linux e macOS (experimental)</a></p>
 </header>
 
 <main>
@@ -68,16 +71,50 @@ footer{margin-top:56px;padding-bottom:40px;font-size:14px;color:var(--suave);tex
       <h3>LRender</h3><p>Vídeos de matemática em uma linha do tempo: fórmulas, gráficos animados, narração e gravação da tela. Também a partir de slides Beamer.</p></div></article>
   </div>
 
-  <h2>Para instalar</h2>
-  <div class="caixa">
-    <ul>
-      <li><b>Windows 10 ou 11</b>, <b>Python</b> e uma distribuição <b>LaTeX</b> (MiKTeX ou TeX Live). O instalador procura os dois e avisa se faltarem.</li>
-      <li>As partes opcionais são escolhidas na instalação; nada de terceiros é instalado sem você pedir.</li>
-      <li>O instalador ainda não é assinado. Se o Windows avisar que o editor é desconhecido, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</li>
-      <li>Linux e macOS têm scripts, mas ainda não foram testados nesses sistemas.</li>
-    </ul>
-    <p><a href="https://github.com/victorchsant/WTeX/blob/main/docs/pt-BR/INSTALACAO.md">Guia de instalação</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.pt-BR.md">Lista completa de funcionalidades</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.md">English</a></p>
+  <h2 id="instalar">Para instalar</h2>
+  <div class="sistemas">
+    <div class="caixa">
+      <h3 class="so">Windows</h3>
+      <ul>
+        <li><b>Windows 10 ou 11</b>, <b>Python</b> 3.10 ou mais novo e uma distribuição <b>LaTeX</b> (MiKTeX ou TeX Live). O instalador procura os dois e avisa se faltarem.</li>
+        <li>As partes opcionais são escolhidas na instalação; nada de terceiros é instalado sem você pedir.</li>
+        <li>O instalador ainda não é assinado. Se o Windows avisar que o editor é desconhecido, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</li>
+      </ul>
+    </div>
+
+    <div class="caixa">
+      <h3 class="so">Linux (experimental)</h3>
+      <p><b>Ainda não testado em um computador com Linux.</b> Precisa de Python 3.10 ou mais novo (com <code>venv</code> e <code>tkinter</code>), TeX Live, <code>poppler-utils</code> e, de preferência, Chrome, Chromium ou Edge. Para vídeos, também o ffmpeg.</p>
+      <p>Baixe os <a href="https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-source-files.zip">arquivos do programa (zip)</a>, extraia, abra o terminal na pasta e rode:</p>
+      <pre>sh instalar.sh --dependencias   # mostra o comando do seu sistema, pergunta antes de rodar e instala o WTeX
+sh iniciar.sh                   # abre o WTeX</pre>
+      <ul>
+        <li>Funciona com <code>apt</code>, <code>dnf</code>, <code>pacman</code> e <code>zypper</code>.</li>
+        <li><code>sh instalar.sh --so-conferir</code> só mostra o que falta, sem instalar nada.</li>
+        <li><code>sh instalar.sh --atalho</code> põe o WTeX no menu de aplicativos.</li>
+      </ul>
+    </div>
+
+    <div class="caixa">
+      <h3 class="so">macOS (experimental)</h3>
+      <p><b>Ainda não testado em um Mac.</b> Instale antes o Python 3.10 ou mais novo (o de <a href="https://www.python.org/downloads/">python.org</a> já traz o necessário), o <a href="https://tug.org/mactex/">MacTeX</a> e, de preferência, Chrome ou Edge. O <code>poppler</code> vem pelo Homebrew: <code>brew install poppler</code>.</p>
+      <p>Baixe os <a href="https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-source-files.zip">arquivos do programa (zip)</a>, extraia, abra o Terminal na pasta e rode:</p>
+      <pre>sh instalar.sh --so-conferir    # mostra o que falta, sem instalar nada
+sh instalar.sh                  # instala o WTeX na própria pasta
+sh iniciar.sh                   # abre o WTeX</pre>
+    </div>
+
+    <div class="caixa">
+      <h3 class="so">O que pode não funcionar no Linux e no macOS</h3>
+      <ul>
+        <li>A janela sem a barra de título do sistema, as vozes e o OCR do próprio Windows.</li>
+        <li>Instalar Lean, Maxima, Giac e PARI/GP por dentro do programa: os pacotes oferecidos são os do Windows.</li>
+        <li>A instalação automática de pacotes LaTeX (testada só com MiKTeX) e os programas opcionais, como gramática, tradução e pandoc.</li>
+      </ul>
+      <p>Se testar em um desses sistemas, <a href="https://github.com/victorchsant/WTeX/issues">conte o que aconteceu</a>.</p>
+    </div>
   </div>
+  <p><a href="https://github.com/victorchsant/WTeX/blob/main/docs/pt-BR/INSTALACAO.md">Guia de instalação</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.pt-BR.md">Lista completa de funcionalidades</a> · <a href="https://github.com/victorchsant/WTeX/blob/main/README.md">English</a></p>
 </main>
 
 <footer>
