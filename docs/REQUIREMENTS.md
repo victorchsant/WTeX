@@ -1,6 +1,6 @@
 # WTeX: machine requirements and recommendations
 
-Updated 23/11/2026 (WTeX under development, version 0.1). Portuguese version: [pt-BR](pt-BR/REQUISITOS.txt).
+Updated 22/12/2026 (WTeX under development, version 0.2). Portuguese version: [pt-BR](pt-BR/REQUISITOS.txt).
 
 **How to read this document**
 

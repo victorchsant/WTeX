@@ -1,6 +1,6 @@
 WTeX — REQUISITOS E RECOMENDAÇÕES DE MÁQUINA
 =============================================
-Atualizado em 23/11/2026 (WTeX em desenvolvimento, versão 0.1).
+Atualizado em 22/12/2026 (WTeX em desenvolvimento, versão 0.2).
 
 Como ler este documento
 -----------------------

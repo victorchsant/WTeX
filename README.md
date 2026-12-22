@@ -3,7 +3,7 @@
 A LaTeX editor and a set of tools for mathematics and the exact sciences, running on your own computer.
 **English** · [Português](README.pt-BR.md)
 
-### [⬇ Download for Windows](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)
+### [⬇ Download for Windows](https://github.com/victorchsant/WTeX/releases/download/v0.2/WTeX-Eco-Setup.exe)
 
 `WTeX-Eco-Setup.exe`, about 6.5 MB · [all downloads](https://github.com/victorchsant/WTeX/releases) · first run: Windows may warn about an unknown publisher (the installer is not signed yet): choose **More info > Run anyway**.
 
@@ -126,7 +126,7 @@ WTeX does not bundle most of these: they are installed by the installer or downl
 
 ## Installation (Windows)
 
-**With the installer** ([`WTeX-Eco-Setup.exe`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-Setup.exe)): install [Python](https://www.python.org/downloads/)
+**With the installer** ([`WTeX-Eco-Setup.exe`](https://github.com/victorchsant/WTeX/releases/download/v0.2/WTeX-Eco-Setup.exe)): install [Python](https://www.python.org/downloads/)
 (3.12 recommended) and a LaTeX distribution first. The installer looks for both, lets you choose the folder and the optional
 features and, if you want, associates the file types. Then open WTeX from the Start menu or the desktop shortcut.
 How the installer is built: `empacotamento/windows/LEIA-ME.md`.
@@ -136,7 +136,7 @@ How the installer is built: `empacotamento/windows/LEIA-ME.md`.
 For those who prefer not to run an installer, or who want to read and edit the code. Nothing is registered with Windows: WTeX runs
 straight from its folder (only the Python libraries go to your Python installation).
 
-1. Get the files: download [`WTeX-Eco-source-files.zip`](https://github.com/victorchsant/WTeX/releases/download/v0.1/WTeX-Eco-source-files.zip) from the Releases page and extract it anywhere
+1. Get the files: download [`WTeX-Eco-source-files.zip`](https://github.com/victorchsant/WTeX/releases/download/v0.2/WTeX-Eco-source-files.zip) from the Releases page and extract it anywhere
    (or use **Code > Download ZIP** on this page, or `git clone`).
 2. Install [Python](https://www.python.org/downloads/) 3.10 or newer (3.12 recommended) and a LaTeX distribution
    ([MiKTeX](https://miktex.org) or [TeX Live](https://tug.org/texlive/)). If Python is missing, `instalar.bat` offers to install it
