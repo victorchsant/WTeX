@@ -768,6 +768,14 @@
     bl.querySelector('[data-a=ok]').onclick = () => fechaTudo(true, true);
     bl.querySelector('[data-a=canc]').onclick = () => fechaTudo(false);
     const del = bl.querySelector('[data-a=del]'); if (del) del.onclick = () => { ta.value = ''; fechaTudo(true); };
+    if (b.kind === 'bibliografia' && window.BibRef && window.BibRef.painel) {          // referências: buscar e organizar na própria janela
+      const ferr = document.createElement('div'); bl.querySelector('.ed-bar').after(ferr);
+      window.BibRef.painel(ferr, {
+        itens: () => { const l = window.BibRef.lista(ta.value); return l ? l.itens : []; },
+        troca: itens => { ta.value = window.BibRef.escreveLista(ta.value, itens); atualiza(); },
+        documento: () => window.WTeX.textoCompleto(), caminho: () => S.caminho
+      });
+    }
     atualiza(); ta.focus({ preventScroll: true }); alvoIns = ta;
     if (!pre) {
       const me = ligaMathNoEditor(bl, ta); const btMat = bl.querySelector('[data-a=mat]');

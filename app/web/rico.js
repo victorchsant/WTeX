@@ -791,6 +791,14 @@
     };
     const numera = () => { [...lista.children].forEach((d, k) => { d.querySelector('.bn').textContent = '[' + (k + 1) + ']'; }); };
     itens.forEach(it => lista.appendChild(linha(it))); numera();
+    if (G.BibRef && G.BibRef.painel) {          // buscar e organizar, na própria janela
+      const ferr = document.createElement('div'); raiz.insertBefore(ferr, lista);
+      G.BibRef.painel(ferr, {
+        itens: () => [...lista.children].map(d => ({ rot: d.dataset.rot, chave: d.querySelector('.bib-chave').value.trim(), texto: paraLatex(d.querySelector('.bib-txt')).replace(/\n+/g, ' ') })),
+        troca: novos => { lista.textContent = ''; novos.forEach(it => lista.appendChild(linha(it))); numera(); sujar(); },
+        documento: () => G.WTeX.textoCompleto(), caminho: () => G.WTeX.S.caminho
+      });
+    }
     const add = document.createElement('button'); add.type = 'button'; add.className = 'bib-add'; add.contentEditable = 'false'; add.dataset.hdr = '1'; add.textContent = '+ Adicionar referência'; raiz.appendChild(add);
     raiz.addEventListener('input', sujar);
     raiz.addEventListener('click', ev => {

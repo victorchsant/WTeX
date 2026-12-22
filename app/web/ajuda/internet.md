@@ -28,7 +28,8 @@ Cada item tem a própria licença. Veja a janela **Sobre**.
 O documento fica no seu computador. A internet é usada quando você:
 
 - baixa um item opcional ou instala um pacote do LaTeX (o LaTeX pode instalar sozinho, se você escolher isso);
-- busca uma referência por DOI ou arXiv;
+- busca, completa ou baixa uma referência: o título, o DOI ou o número do arXiv vão para o arXiv, o Crossref, o OpenAlex ou o doi.org, e o PDF vem do endereço de cópia livre que eles informam;
+- manda pesquisar no Google: a pesquisa abre no seu navegador;
 - usa a IA ou o WLean com um **serviço externo**: nesse caso, o texto enviado sai do seu computador;
 - abre um link;
 - clica em **Buscar atualização**, na janela Sobre: o WTeX consulta a página do projeto no GitHub, sem enviar os seus arquivos.

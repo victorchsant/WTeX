@@ -9,7 +9,7 @@ A LaTeX editor with Visual, Hybrid and TeX modes, the PDF beside the text, and t
 - Visual editing of the document without rewriting what was not touched: whatever the program does not understand comes back identical.
 - Compilation with the LaTeX on your computer, with a precompiled preamble (MiKTeX and pdfLaTeX) and SyncTeX.
 - A PDF viewer with magnifier, a dark mode applied only to the display, several tabs and OCR of selected regions.
-- Tools: review, calculation with steps, algebra in other programs, checking calculations, graphs, BibTeX, converting,
+- Tools: review, calculation with steps, algebra in other programs, checking calculations, graphs, references, converting,
   tables, grammar, translation, optional AI and WLean (verification with Lean, link graph, Lean-to-LaTeX drafts).
 
 ## Where the code is

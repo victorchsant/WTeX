@@ -85,8 +85,11 @@ function poeSoltos(soltos, E, op, usado) {
 }
 /** camadas pelas relações: quem é usado fica à esquerda (ou em cima), quem usa à direita (ou embaixo); ordem dentro da camada pelo baricentro, para cruzar menos */
 function layoutCamadas(dg, E, op = {}) {
-  const filhos = {}, pais = {}; dg.nos.forEach(n => { filhos[n.id] = []; pais[n.id] = []; });
-  dg.arestas.forEach(a => { if (filhos[a.de] && filhos[a.para] && a.de !== a.para) { filhos[a.de].push(a.para); pais[a.para].push(a.de); } });
+  const filhos = {}, pais = {}; dg.nos.forEach(n => { filhos[n.id] = []; pais[n.id] = []; });          // filhos = o que fica À ESQUERDA do cartão
+  dg.arestas.forEach(a => {          // vale o sentido em que a seta é DESENHADA: ela sai da esquerda e chega à direita
+    const vira = (dg.sentido || 'basico') === 'basico' && !!INVERSO[a.tipo], de = vira ? a.para : a.de, para = vira ? a.de : a.para;
+    if (filhos[de] && filhos[para] && de !== para) { filhos[para].push(de); pais[de].push(para); }
+  });
   const ligado = n => filhos[n.id].length || pais[n.id].length, nos = dg.nos.filter(ligado), soltos = dg.nos.filter(n => !ligado(n));
   const prof = {}, vis = new Set();
   const f = id => { if (prof[id] !== undefined) return prof[id]; if (vis.has(id)) return 0; vis.add(id); const d = Math.max(-1, ...(filhos[id] || []).map(f)) + 1; vis.delete(id); return prof[id] = d; };
@@ -120,6 +123,32 @@ function layoutGrade(dg, E, op = {}) {          // uma coluna por artigo (na ord
 const INVERSO = {'usa': 'é usado em', 'exemplo de': 'tem como exemplo', 'caso particular de': 'tem como caso particular', 'contraexemplo de': 'tem como contraexemplo'};
 const SENTIDOS = [['basico', 'do básico ao resultado (é usado em)'], ['escrito', 'como está escrito (usa)']];
 const ANIMACOES = [['', 'não'], ['pontos', 'pontos'], ['cometa', 'cometa'], ['tracos', 'traços'], ['passo', 'construção'], ['onda', 'onda']];
+
+/* ---------- idioma do que aparece NO diagrama (tipos dos cartões, nomes das setas, "Nota"): o do material dos artigos, ou o escolhido ---------- */
+const IDIOMAS = {pt: 'português', en: 'inglês', fr: 'francês', es: 'espanhol'};
+const TIPOS_LINGUA = {
+  en: {def: 'Definition', not: 'Notation', cond: 'Condition', hip: 'Hypothesis', ex: 'Example', lema: 'Lemma', prop: 'Proposition', teo: 'Theorem', coro: 'Corollary', afirm: 'Claim', conj: 'Conjecture', obs: 'Remark', prob: 'Problem', nota: 'Note'},
+  fr: {def: 'Définition', not: 'Notation', cond: 'Condition', hip: 'Hypothèse', ex: 'Exemple', lema: 'Lemme', prop: 'Proposition', teo: 'Théorème', coro: 'Corollaire', afirm: 'Assertion', conj: 'Conjecture', obs: 'Remarque', prob: 'Problème', nota: 'Note'},
+  es: {def: 'Definición', not: 'Notación', cond: 'Condición', hip: 'Hipótesis', ex: 'Ejemplo', lema: 'Lema', prop: 'Proposición', teo: 'Teorema', coro: 'Corolario', afirm: 'Afirmación', conj: 'Conjetura', obs: 'Observación', prob: 'Problema', nota: 'Nota'}
+};
+const RELACOES_LINGUA = {          // chave = o nome em português (os dados continuam guardados assim)
+  en: {'usa': 'uses', 'é usado em': 'is used in', 'implica': 'implies', 'generaliza': 'generalizes', 'caso particular de': 'special case of', 'tem como caso particular': 'has special case', 'equivale a': 'equivalent to', 'exemplo de': 'example of', 'tem como exemplo': 'has example', 'motiva': 'motivates', 'relacionado': 'related', 'contraexemplo de': 'counterexample to', 'tem como contraexemplo': 'has counterexample', 'dual de': 'dual of'},
+  fr: {'usa': 'utilise', 'é usado em': 'est utilisé dans', 'implica': 'implique', 'generaliza': 'généralise', 'caso particular de': 'cas particulier de', 'tem como caso particular': 'a pour cas particulier', 'equivale a': 'équivaut à', 'exemplo de': 'exemple de', 'tem como exemplo': 'a pour exemple', 'motiva': 'motive', 'relacionado': 'lié', 'contraexemplo de': 'contre-exemple de', 'tem como contraexemplo': 'a pour contre-exemple', 'dual de': 'dual de'},
+  es: {'usa': 'usa', 'é usado em': 'se usa en', 'implica': 'implica', 'generaliza': 'generaliza', 'caso particular de': 'caso particular de', 'tem como caso particular': 'tiene como caso particular', 'equivale a': 'equivale a', 'exemplo de': 'ejemplo de', 'tem como exemplo': 'tiene como ejemplo', 'motiva': 'motiva', 'relacionado': 'relacionado', 'contraexemplo de': 'contraejemplo de', 'tem como contraexemplo': 'tiene como contraejemplo', 'dual de': 'dual de'}
+};
+const PALAVRAS_LINGUA = {
+  en: 'the of and is are for with let then there exists such any all if we assume suppose which has have be this from where when',
+  pt: 'que não uma um com para são então existe seja sejam tal qualquer todo se como em no na dos das ao pelo pela onde quando satisfaz vale',
+  fr: 'le la les des est une et pour avec soit soient alors il existe tel tout si nous on dans qui sur par où sont',
+  es: 'el los las una es y para con sea sean entonces existe tal cualquier todo si como en del por donde cuando son que'
+};
+/** idioma predominante dos textos (matemática e comandos LaTeX não contam); sem pistas, português */
+function idiomaDoTexto(textos) {
+  const listas = Object.entries(PALAVRAS_LINGUA).map(([k, v]) => [k, new Set(v.split(' '))]), pontos = {pt: 0, en: 0, fr: 0, es: 0};
+  textos.forEach(tx => (String(tx || '').replace(/\$\$[^$]*\$\$|\$[^$]*\$|\\\[[^\]]*\\\]|\\[a-zA-Z]+/g, ' ').toLowerCase().match(/[a-zà-ÿ]+/g) || []).forEach(p => listas.forEach(([k, s]) => { if (s.has(p)) pontos[k]++; })));
+  const melhor = Object.entries(pontos).sort((a, b) => b[1] - a[1])[0];
+  return melhor[1] ? melhor[0] : 'pt';
+}
 
 /** camada animada sobre as setas. O SVG é refeito a cada movimento, então a animação é recalculada pelo relógio e sobrevive ao redesenho.
  *  Com um bloco selecionado, anima só a cadeia dele (o que chega nele e o que sai dele). */
@@ -202,6 +231,30 @@ async function montaDiagrama(raiz, id, opc = {}) {
   let nome = reg.nome, E = {}, sel = null, modoCon = false, srcCon = null;
   const carregaE = async () => { const ids = [...new Set(dg.nos.map(n => n.enun_id).filter(Boolean))].filter(i => !E[i]); if (ids.length) (await api('GET', '/enunciados?ids=' + ids.join(','))).forEach(e => E[e.id] = e); };
   await carregaE();
+  if (dg.idioma === undefined) dg.idioma = ls.get('idioma_dg', '');          // '' = o idioma do material
+  const material = () => idiomaDoTexto(dg.nos.map(n => E[n.enun_id]).filter(Boolean).map(e => e.texto));
+  let idiomaAtual = 'pt';
+  const atualizaIdioma = () => { idiomaAtual = dg.idioma || material(); };
+  const relNome = nome => (RELACOES_LINGUA[idiomaAtual] || {})[nome] || nome;
+  const tipoNome = t => (TIPOS_LINGUA[idiomaAtual] || {})[t] || (t === 'nota' ? 'Nota' : rotDe(t));
+  const chipDg = t => `<span class="chip ${corDe(t)}">${tipoNome(t)}</span>`;
+  const TRAD = {};          // 'en:12' -> {texto, titulo} (traduções guardadas, só quando dg.textos = 'trad')
+  const campo = (e, c) => (dg.textos === 'trad' && TRAD[idiomaAtual + ':' + e.id] && TRAD[idiomaAtual + ':' + e.id][c]) || e[c];
+  async function carregaTraducoes(pedir) {
+    atualizaIdioma();
+    if (dg.textos !== 'trad' || !['pt', 'en'].includes(idiomaAtual)) return 0;
+    const ens = dg.nos.map(n => E[n.enun_id]).filter(e => e && idiomaDoTexto([e.texto]) !== idiomaAtual);
+    if (!ens.length) return 0;
+    const lang = idiomaAtual, r = await api('GET', `/traducoes-enunciados?lang=${lang}&ids=${ens.map(e => e.id).join(',')}`);
+    Object.entries(r).forEach(([i, v]) => { TRAD[lang + ':' + i] = v; });
+    const faltam = ens.filter(e => !(r[e.id] && r[e.id].texto));
+    if (pedir && faltam.length) {
+      for (const e of faltam) await api('POST', `/enunciados/${e.id}/traduzir`, {para: lang});
+      toast(`Traduzindo ${faltam.length} enunciado(s)… os cartões mudam quando terminar.`);
+      observa(async () => { if (!cv.isConnected) return; await carregaTraducoes(false); desenha(); });
+    }
+    return faltam.length;
+  }
   const salva = debounce(() => api('PUT', '/diagramas/' + id, {nome, dados: dg}), 500);
   const htmlDg = `<div class="dgbar"><span class="dgg">${opc.compacto ? '' : '<a class="btn sm" href="#/diagramas">← Diagramas</a>'}<input class="field" id="d-nome" value="${ESC(nome)}" style="flex:1 1 130px;min-width:110px;max-width:260px;font-weight:600"></span>
     <span class="dgg"><button class="btn sm primary" id="b-enun" title="Adicionar enunciados ao diagrama">＋ <span class="rot">Enunciados</span></button><button class="btn sm" id="b-nota" title="Adicionar uma nota livre">＋ <span class="rot">Nota</span></button><button class="btn sm" id="b-con" title="Clique no bloco de origem e depois no de destino. Também dá para arrastar da bolinha que aparece na borda do bloco quando o mouse passa por ele.">↗ <span class="rot">Conectar</span></button>
@@ -230,7 +283,7 @@ async function montaDiagrama(raiz, id, opc = {}) {
   /* sentido das setas: por padrão elas seguem o fluxo natural (do básico ao resultado), então "A usa B" aparece como B → A, "B é usado em A".
      Os dados continuam guardados como "usa" (de = quem usa); só o desenho e os textos mudam. */
   const invertida = a => (dg.sentido || 'basico') === 'basico' && !!INVERSO[a.tipo];
-  const vis = a => invertida(a) ? {de: a.para, para: a.de, nome: INVERSO[a.tipo]} : {de: a.de, para: a.para, nome: a.tipo};
+  const vis = a => invertida(a) ? {de: a.para, para: a.de, nome: relNome(INVERSO[a.tipo])} : {de: a.de, para: a.para, nome: relNome(a.tipo)};
   const nomeVis = tp => (dg.sentido || 'basico') === 'basico' ? (INVERSO[tp] || tp) : tp;
   const novaAresta = (origem, destino, tipo) => {          // origem → destino como está na tela
     const a = {id: 'a' + (++dg.cont.a), de: origem, para: destino, tipo, rotulo: ''};
@@ -276,13 +329,13 @@ async function montaDiagrama(raiz, id, opc = {}) {
   function desenhaNos() {
     nosEl.innerHTML = dg.nos.map(n => {
       const e = E[n.enun_id];
-      const corpo = e ? `<div class="cab">${chip(e.tipo)}<b>${ESC(e.numero || '')} ${ESC(e.titulo || '')}</b><span class="muted tiny art">${ESC(e.paper_nome ? (e.paper_nome.length > 18 ? e.paper_nome.slice(0, 17).trimEnd() + '…' : e.paper_nome) : '')}</span></div><div class="tx" data-tx="${n.id}"></div>`
-        : `<div class="cab"><b>📝 Nota</b></div><div class="tx" data-tx="${n.id}"></div>`;
+      const corpo = e ? `<div class="cab">${chipDg(e.tipo)}<b>${ESC(e.numero || '')} ${ESC(campo(e, 'titulo') || '')}</b><span class="muted tiny art">${ESC(e.paper_nome ? (e.paper_nome.length > 18 ? e.paper_nome.slice(0, 17).trimEnd() + '…' : e.paper_nome) : '')}</span></div><div class="tx" data-tx="${n.id}"></div>`
+        : `<div class="cab"><b>${n.artigo ? '📄 Artigo' : n.referencia ? '📚 Obra citada' : '📝 ' + tipoNome('nota')}</b></div><div class="tx" data-tx="${n.id}"></div>`;
       return `<div class="dn ${e ? 't-' + corDe(e.tipo) : 't-nota'} ${n.aberto ? 'aberto' : ''} ${sel && sel.id === n.id ? 'sel' : ''} ${srcCon === n.id ? 'src' : ''}" data-n="${n.id}" style="left:${n.x}px;top:${n.y}px">${corpo}<i class="pt pt-n" data-lado="n" title="Arraste até outro bloco para ligar"></i><i class="pt pt-e" data-lado="e" title="Arraste até outro bloco para ligar"></i><i class="pt pt-s" data-lado="s" title="Arraste até outro bloco para ligar"></i><i class="pt pt-w" data-lado="w" title="Arraste até outro bloco para ligar"></i></div>`;
     }).join('');
-    dg.nos.forEach(n => { const el = nosEl.querySelector(`[data-tx="${n.id}"]`); const e = E[n.enun_id]; el.textContent = e ? e.texto.slice(0, n.aberto ? 4000 : 260) : (n.nota || 'Duplo clique para escrever…'); math(el); });
+    dg.nos.forEach(n => { const el = nosEl.querySelector(`[data-tx="${n.id}"]`); const e = E[n.enun_id]; el.textContent = e ? campo(e, 'texto').slice(0, n.aberto ? 4000 : 260) : (n.nota || 'Duplo clique para escrever…'); math(el); });
   }
-  const desenha = () => { desenhaNos(); desenhaArestas(); aplicaVista(); };
+  const desenha = () => { atualizaIdioma(); desenhaNos(); desenhaArestas(); aplicaVista(); };
   const aoRotulos = () => { if (cv.isConnected) desenha(); else document.removeEventListener('rotulos', aoRotulos); };
   document.addEventListener('rotulos', aoRotulos);
 
@@ -315,7 +368,8 @@ async function montaDiagrama(raiz, id, opc = {}) {
         $('#n-rel').onclick = () => adicionaRelacionados(n);
         if (opc.aoAbrirEnun) $('#n-abre').onclick = () => opc.aoAbrirEnun(e);
       } else {
-        l.innerHTML = `<h4>Nota</h4><textarea class="field" id="n-txt" rows="6">${ESC(n.nota || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn sm bad" id="n-del">Remover</button></div>`;
+        l.innerHTML = `<h4>${n.artigo ? 'Artigo' : n.referencia ? 'Obra citada' : 'Nota'}</h4>${n.artigo ? `<a class="btn sm" href="#/paper/${n.artigo}">📄 Abrir o artigo</a>` : ''}${n.referencia ? `<button class="btn sm" id="n-ref">⤓ Buscar e baixar</button> ${/^https?:/.test(n.url || '') ? `<a class="btn sm" href="${ESC(n.url)}" target="_blank" rel="noopener noreferrer">↗ Abrir o link</a>` : ''}` : ''}<textarea class="field" id="n-txt" rows="6">${ESC(n.nota || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn sm bad" id="n-del">Remover</button></div>`;
+        if (n.referencia) $('#n-ref').onclick = () => janelaReferencia(n.referencia);
         $('#n-txt').oninput = ev => { n.nota = ev.target.value; const el = nosEl.querySelector(`[data-tx="${n.id}"]`); el.textContent = n.nota; salva(); };
       }
       $('#n-del').onclick = () => { dg.nos = dg.nos.filter(x => x !== n); dg.arestas = dg.arestas.filter(a => a.de !== n.id && a.para !== n.id); sel = null; desenha(); lateral(); salva(); };
@@ -510,7 +564,11 @@ async function montaDiagrama(raiz, id, opc = {}) {
     const velho = document.getElementById('menu-estilo-dg'); if (velho) return velho.remove();
     const m = document.createElement('div'); m.id = 'menu-estilo-dg';
     const sel_ = (k, lista) => `<select class="field" data-k="${k}">${lista.map(([v, n]) => `<option value="${v}" ${(dg[k] || (k === 'rotulos' ? 'sempre' : k === 'espessura' ? 'normal' : k === 'sentido' ? 'basico' : '')) === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
-    m.innerHTML = `<b>Estilo das setas</b>
+    const opcoes = (lista, atual) => lista.map(([v, n]) => `<option value="${v}" ${atual === v ? 'selected' : ''}>${n}</option>`).join('');
+    m.innerHTML = `<b>Idioma do diagrama</b>
+      <label>Tipos e setas <select class="field" data-g="idioma">${opcoes([['', `o do material (${IDIOMAS[material()]})`], ...Object.entries(IDIOMAS)], dg.idioma || '')}</select></label>
+      <label>Textos dos cartões <select class="field" data-g="textos" title="A tradução é feita no seu computador (Ferramentas de tradução), só para português e inglês">${opcoes([['', 'como estão no PDF'], ['trad', 'traduzidos para o idioma acima']], dg.textos || '')}</select></label>
+      <b>Estilo das setas</b>
       <div class="ms-prontos">${Object.entries(ESTILOS_PRONTOS).map(([k, e]) => `<button class="btn sm" data-p="${k}" title="${ESC(e.dica)}">${e.nome}</button>`).join('')}</div>
       <label>Formato ${sel_('formato', FORMATOS_SETA)}</label><label>Nomes das relações ${sel_('rotulos', NOMES_SETA)}</label>
       <label>Sentido das relações ${sel_('sentido', SENTIDOS)}</label>
@@ -522,7 +580,13 @@ async function montaDiagrama(raiz, id, opc = {}) {
       <button class="btn primary sm" data-l="tudo" title="Estilo Limpo, camadas e ajuste à tela de uma vez">✨ Arrumar tudo</button>
       <span class="muted small">Enunciados sem nenhuma relação ficam numa grade à parte, embaixo.</span>`;
     m.onclick = e => e.stopPropagation();
-    m.onchange = e => { const k = e.target.dataset.k, c = e.target.dataset.c; if (k) aplicaSetas({[k]: e.target.value}); else if (c) {
+    m.onchange = async e => { const k = e.target.dataset.k, c = e.target.dataset.c, g = e.target.dataset.g; if (g) {
+      dg[g] = e.target.value; if (g === 'idioma') ls.set('idioma_dg', dg.idioma);
+      salva(); atualizaIdioma();
+      if (dg.textos === 'trad' && !['pt', 'en'].includes(idiomaAtual)) toast('A tradução dos textos existe só para português e inglês.');
+      try { await carregaTraducoes(true); } catch (er) { toast('Tradução: ' + er.message); }
+      desenha(); lateral();
+    } else if (k) aplicaSetas({[k]: e.target.value}); else if (c) {
       const velha = LARGURAS[(dg.caixa || {}).largura] || 250;
       aplicaCaixas({[c]: e.target.value});
       if (c === 'largura') { const r = ((LARGURAS[e.target.value] || 250) + 100) / (velha + 100); dg.nos.forEach(n => { n.x = Math.round(n.x * r); }); }          // caixa mais larga: as colunas se afastam na mesma proporção
@@ -561,7 +625,8 @@ async function montaDiagrama(raiz, id, opc = {}) {
     {t: ladoAberto ? '◨ Ocultar o painel lateral' : '◨ Mostrar o painel lateral', f: () => mostraLado(!ladoAberto)}]); };
   $('#z-mais').onclick = () => zoom(1.2); $('#z-menos').onclick = () => zoom(1 / 1.2);
   const copiaMermaid = () => {
-    const nm = n => `${n.id}["${rotuloNo(n.id).replace(/"/g, "'")}"]`;
+    const noIdioma = n => { const e = E[n.enun_id]; return e ? `${tipoNome(e.tipo)}${e.numero ? ' ' + e.numero : ''}${campo(e, 'titulo') ? ' (' + campo(e, 'titulo') + ')' : ''}` : tipoNome('nota'); };
+    const nm = n => `${n.id}["${noIdioma(n).replace(/"/g, "'")}"]`;
     const t = 'flowchart LR\n' + dg.nos.map(n => '  ' + nm(n)).join('\n') + '\n' + dg.arestas.map(a => { const v = vis(a); return `  ${v.de} -- ${(a.rotulo || v.nome).replace(/"/g, "'")} --> ${v.para}`; }).join('\n');
     navigator.clipboard.writeText(t); toast('Mermaid copiado.');
   };
@@ -570,6 +635,7 @@ async function montaDiagrama(raiz, id, opc = {}) {
     const bx = (-dg.vista.x + 30) / dg.vista.k, by = (-dg.vista.y + 30) / dg.vista.k; adicionaNo({enun_id: eid}, bx, by);
     await carregaE(); await importaRelacoes(true); desenha(); salva(); toast('Adicionado ao diagrama.');
   }});
+  atualizaIdioma(); try { await carregaTraducoes(false); } catch (e) { /* sem tradução guardada */ }
   desenha(); lateral();
   animaSetas(cv, svg, nosEl, dg, () => sel && !sel.de && dg.arestas.some(a => a.de === sel.id || a.para === sel.id) ? sel.id : null, desenhaArestas, a => vis(a));
   if (!dg.nos.some(n => n.x || n.y) && dg.nos.length) { layoutCamadas(dg, E); desenha(); dg.empilhar = true; }

@@ -397,10 +397,36 @@
     const itens = rev.dados.map((x, k) => `<div class="er-item ${x.nivel === 'erro' ? 'erro' : 'aviso'}" data-r="${k}"><div class="er-topo"><span class="er-ic ${x.nivel === 'erro' ? 'erro' : 'aviso'}">${NV[x.nivel] || '•'}</span><span class="er-msg">${esc(x.msg)}</span>${x.linha ? `<button type="button" class="er-ir" data-a="ir-r">${esc((x.arquivo_nome && x.arquivo && norm(x.arquivo) !== norm(T.S.caminho) ? x.arquivo_nome + ':' : '') + 'linha ' + x.linha)}</button>` : ''}</div></div>`).join('');
     return com('<div class="er-sec">Referências, citações, .bib e arquivos' + (rev.texto && rev.texto !== textoDoc() ? ' · o texto mudou: Verificar de novo' : '') + '</div>' + (itens || '<div class="er-vazio">✓ Nada de errado encontrado.</div>'));
   }
+  /* aba Referências: o que pode prejudicar numa entrada da bibliografia (thebibliography e as entradas citadas do .bib) */
+  const bibAv = { texto: null, lista: [], carregando: false };
+  function itensRefs() {
+    const B = window.BibRef; if (!B) return [];
+    const t = textoDoc().replace(/\r\n/g, '\n');
+    if (bibAv.texto === t) return bibAv.lista;
+    const l = B.lista(t), usadas = B.citadas(t);
+    const linhaDe = k => { const m = new RegExp('\\\\bibitem\\s*(\\[[^\\]]*\\])?\\s*\\{' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\}').exec(t); return m ? t.slice(0, m.index).split('\n').length : 0; };
+    bibAv.texto = t; bibAv.lista = l ? B.confere(l.itens).map(x => ({ ...x, linha: linhaDe(x.chave) })) : [];
+    const nomes = []; for (const m of t.matchAll(/\\bibliography\s*\{([^}]*)\}|\\addbibresource\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}/g)) (m[1] || m[2]).split(',').forEach(x => nomes.push(x.trim()));
+    if (nomes.length && T.S.caminho) {
+      bibAv.carregando = true;
+      fetch('/api/bib?caminho=' + encodeURIComponent(T.S.caminho) + '&nomes=' + encodeURIComponent(nomes.join(','))).then(r => r.json()).then(r => {
+        if (bibAv.texto !== t) return;
+        bibAv.lista = bibAv.lista.concat(B.confereBib(r.entradas || {}, usadas)); bibAv.carregando = false; if (pop) desenhaLista();
+      }).catch(() => { bibAv.carregando = false; });
+    }
+    return bibAv.lista;
+  }
+  function corpoRefs() {
+    const l = itensRefs(), btn = '<div class="er-sec er-ferr"><button type="button" class="btn sm" data-a="ir-refs">Buscar e organizar referências →</button> <button type="button" class="btn sm" data-a="sug-refs" title="Procura cada entrada na internet e sugere o que corrigir ou completar. Só roda quando você clica.">🌐 Pesquisar a lista e sugerir</button></div><div id="er-sugref"></div>';
+    const itens = l.map((x, k) => `<div class="er-item ${x.nivel}" data-b="${k}"><div class="er-topo"><span class="er-ic ${x.nivel}">${x.nivel === 'erro' ? '✖' : '⚠'}</span><span class="er-msg"><b>${esc(x.chave)}</b>${x.bib ? ' (.bib)' : ''}: ${esc(x.msg)}</span>${x.linha ? `<button type="button" class="er-ir">linha ${x.linha}</button>` : ''}</div></div>`).join('');
+    return '<div class="er-lista">' + btn + (itens || '<div class="er-vazio">✓ Nada nas referências que possa prejudicar.<br><span class="muted">Confere autor, título, ano, onde achar o trabalho, caracteres que quebram a compilação e repetições. Volume, número e páginas não contam.</span></div>') + '</div>';
+  }
+  const sugEl = document.createElement('div'); sugEl.className = 'bibref';          // fica fora do redesenho: a pesquisa continua enquanto a janela é atualizada
+  sugEl.addEventListener('click', ev => ev.stopPropagation());
   function abasHtml() {
     const nO = (itensOrto() || []).length, nR = rev.dados ? rev.dados.length : null;
     const b = (k, n, c) => `<button type="button" class="er-aba${abaPop === k ? ' sel' : ''}" data-aba="${k}"${k === 'revisar' ? ' title="Referências, citações, .bib e arquivos: o que aponta para algo que não existe"' : ''}>${n}${c ? ` <span class="muted">${c}</span>` : ''}</button>`;
-    return `<div class="er-abas">${b('latex', 'LaTeX', '')}${b('orto', 'Ortografia', nO || '')}${b('revisar', 'Cruzamentos', nR || '')}</div>`;
+    return `<div class="er-abas">${b('latex', 'LaTeX', '')}${b('orto', 'Ortografia', nO || '')}${b('revisar', 'Cruzamentos', nR || '')}${b('refs', 'Referências', itensRefs().length || '')}</div>`;
   }
   function desenhaLista() {
     const itens = [];
@@ -416,8 +442,8 @@
         (d.onde ? `<div class="er-dica">${esc(d.onde)}${d.percebido ? ' O LaTeX só percebeu na linha ' + d.percebido + '.' : ''}</div>` : '') + ponto + como +
         (d.dicaTxt ? `<div class="er-dica">${esc(d.dicaTxt)}</div>` : '') + (d.sug.length ? '<div class="er-sugs">' + d.sug.slice(0, 4).map((s, q) => `<button type="button" class="er-fix" data-s="${q}" title="${esc(s.rotulo)}">${esc(s.rotulo)}</button>`).join('') + '</div>' : '') + '</div>';
     }).join('') : '<div class="er-vazio">✓ Nenhum problema encontrado.<br><span class="muted">O verificador procura erros de sintaxe do LaTeX: parênteses, colchetes e chaves sem fechar, fórmulas e ambientes que abrem e não fecham (ou fecham sem ter aberto), símbolos fora do lugar, referências e citações sem destino e nomes de ambiente digitados errado.</span></div>';
-    if (abaPop !== 'latex') { pop.innerHTML = `<div class="er-cab"><b>Problemas</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos <span title="A contagem do botão só inclui os problemas de LaTeX">(LaTeX)</span></span><span class="grow"></span>${abaPop === 'revisar' ? '<button type="button" class="btn sm" data-a="reler-r">Verificar de novo</button>' : ''}</div>` + abasHtml() + (abaPop === 'orto' ? corpoOrto() : corpoRevisar()); pop._itens = itens; if (abaPop === 'orto') preencheSugs(); return; }
-        pop.innerHTML = `<div class="er-cab"><b>Problemas</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos</span><span class="grow"></span><button type="button" class="btn sm" data-a="reler">Verificar de novo</button></div>${abasHtml()}<div class="er-lista">${cab}${corpo}${ocultos ? `<div class="er-sec">${ocultos} aviso${ocultos > 1 ? 's' : ''} ignorado${ocultos > 1 ? 's' : ''} <button type="button" class="er-ir" data-a="restaurar">mostrar de novo</button></div>` : ''}</div>`;
+    if (abaPop !== 'latex') { pop.innerHTML = `<div class="er-cab"><b>Avisos</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos <span title="A contagem do botão só inclui os problemas de LaTeX">(LaTeX)</span></span><span class="grow"></span>${abaPop === 'revisar' ? '<button type="button" class="btn sm" data-a="reler-r">Verificar de novo</button>' : ''}</div>` + abasHtml() + (abaPop === 'orto' ? corpoOrto() : abaPop === 'refs' ? corpoRefs() : corpoRevisar()); pop._itens = itens; if (abaPop === 'orto') preencheSugs(); const vaga = pop.querySelector('#er-sugref'); if (vaga) vaga.appendChild(sugEl); return; }
+        pop.innerHTML = `<div class="er-cab"><b>Avisos</b><span class="muted">${contagem().e} erros · ${contagem().a} avisos</span><span class="grow"></span><button type="button" class="btn sm" data-a="reler">Verificar de novo</button></div>${abasHtml()}<div class="er-lista">${cab}${corpo}${ocultos ? `<div class="er-sec">${ocultos} aviso${ocultos > 1 ? 's' : ''} ignorado${ocultos > 1 ? 's' : ''} <button type="button" class="er-ir" data-a="restaurar">mostrar de novo</button></div>` : ''}</div>`;
     pop._itens = itens;
   }
   botao.onclick = () => {
@@ -432,6 +458,10 @@
       if (ev.target.closest('[data-a="reler-r"]')) { carregaRevisar(); return; }
       if (ev.target.closest('[data-a="ir-gram"]')) { abreFerr('gramatica'); return; }
       if (ev.target.closest('[data-a="ir-revisar"]')) { abreFerr('revisar'); return; }
+      if (ev.target.closest('[data-a="ir-refs"]')) { T.refsAba = 'org'; abreFerr('bib'); return; }
+      if (ev.target.closest('[data-a="sug-refs"]')) { if (T.refsAlvo) window.BibRef.revisarNaInternet(sugEl, T.refsAlvo); return; }
+      const rb = ev.target.closest('[data-b]');
+      if (rb && abaPop === 'refs') { const x = bibAv.lista[+rb.dataset.b]; if (x && x.linha && T.hooks.irNoTex) T.hooks.irNoTex({ linha: x.linha }); return; }
       const io = ev.target.closest('[data-o]');
       if (io && abaPop === 'orto') {
         const x = ortoMemo.lista[+io.dataset.o], O = T.ortografia; if (!x) return;

@@ -2,7 +2,7 @@
 
 ## O PDF não compila
 
-1. Abra a lista de problemas, no botão no alto, e comece pelo primeiro erro.
+1. Abra a janela **Avisos**, no botão no alto, e comece pelo primeiro erro.
 2. Veja a aba **Log**, em Ferramentas.
 3. Se faltar um pacote, aceite a instalação ou instale pelo MiKTeX ou TeX Live.
 4. Se aparecer que o LaTeX não foi encontrado, instale o MiKTeX ou o TeX Live.

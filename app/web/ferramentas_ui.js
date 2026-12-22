@@ -55,7 +55,7 @@
   const abaAlg = c => T.abaAlgebra(c, { inserir, copia });
 
   /* ---------------------------------------------------------------- janela */
-  const ABAS = [['revisar', '🔎 Revisar'], ['calcular', '∑ Calcular'], ['algebra', '🧮 Álgebra'], ['conferir', '✓ Conferir'], ['grafico', '📈 Gráfico'], ['bib', '❝ BibTeX'], ['projeto', '📁 Projeto'], ['log', '📋 Log'], ['converter', '⇄ Converter'], ['tabelas', '📚 Tabelas'], ['gramatica', '✎ Gramática'], ['clip', '📎 Transferência'], ['traducao', '🌐 Tradução'], ['wlean', '∀ WLean'], ['ia', '🤖 IA']];
+  const ABAS = [['revisar', '🔎 Revisar'], ['calcular', '∑ Calcular'], ['algebra', '🧮 Álgebra'], ['conferir', '✓ Conferir'], ['grafico', '📈 Gráfico'], ['bib', '❝ Referências'], ['projeto', '📁 Projeto'], ['log', '📋 Log'], ['converter', '⇄ Converter'], ['tabelas', '📚 Tabelas'], ['gramatica', '✎ Gramática'], ['clip', '📎 Transferência'], ['traducao', '🌐 Tradução'], ['wlean', '∀ WLean'], ['ia', '🤖 IA']];
   const abasOrd = () => (window.TexDock && window.TexDock.ferr ? window.TexDock.ferr.map(([k]) => ABAS.find(a => a[0] === k)).filter(Boolean) : ABAS);          // na ordem que o usuário escolheu
   const barraAbas = () => abasOrd().map(([k, n]) => `<button type="button" class="btn sm" draggable="true" data-aba="${k}" title="Arraste para mudar a ordem">${n}</button>`).join('');
   const fecha = () => { if (pop) { pop.remove(); pop = null; } document.removeEventListener('keydown', tecla, true); };
@@ -1108,12 +1108,28 @@
   }
 
   /* ---------------------------------------------------------------- BibTeX */
+  /* a lista \begin{thebibliography} do documento, lida e reescrita onde o documento está aberto (guia TeX ou Visual) */
+  const alvoDoDocumento = {
+    itens() { const l = window.BibRef.lista(docTexto()); return l ? l.itens : []; },
+    troca(itens) {
+      const B = window.BibRef, ta = texFoco();
+      if (ta && B.lista(ta.value)) { ta.value = B.escreveLista(ta.value, itens); ta.dispatchEvent(new InputEvent('input', { bubbles: true })); if (T.hooks.aplicaTexAgora) T.hooks.aplicaTexAgora(true); return; }
+      T.fechaTudo(true);
+      const i = T.S.doc.blocos.findIndex(x => x.kind === 'bibliografia');
+      if (i >= 0) T.aplicaEdicao(i, B.escreveLista(T.S.doc.blocos[i].src, itens));
+      else inserir('\\begin{thebibliography}{9}\n' + itens.map(x => '\\bibitem{' + x.chave + '} ' + x.texto).join('\n') + '\n\\end{thebibliography}');
+    },
+    documento: () => docTexto(), caminho: () => T.S.caminho
+  };
+  T.refsAlvo = alvoDoDocumento;          // a janela de Avisos usa o mesmo alvo
   function abaBib(c) {
-    c.innerHTML = `<div class="nota">Digite um DOI (10.1137/…), um endereço do arXiv ou o identificador (1706.03762). Só o DOI/identificador vai para a internet (doi.org e arxiv.org).</div>
-      <div class="row ferr-lin"><input id="fb-id" class="campo" size="44" placeholder="10.1137/S0036144598347011  ou  arxiv.org/abs/1706.03762"><button class="btn sm primary" id="fb-go">Buscar</button></div><div class="ferr-res" id="fb-res"></div>`;
-    const go = async () => {
+    c.innerHTML = `<div id="fb-painel"></div><h4>Entrada BibTeX (.bib)</h4><div class="nota">Digite um DOI (10.1137/…), um endereço do arXiv ou o identificador (1706.03762). Só o DOI/identificador vai para a internet (doi.org e arxiv.org).</div>
+      <div class="row ferr-lin"><input id="fb-id" class="campo" size="44" placeholder="10.1137/S0036144598347011  ou  arxiv.org/abs/1706.03762"><button class="btn sm" id="fb-go">Gerar entrada</button></div><div class="ferr-res" id="fb-res"></div>`;
+    window.BibRef.painel(c.querySelector('#fb-painel'), alvoDoDocumento, { aberta: T.refsAba || 'buscar', bibtex: id => { c.querySelector('#fb-id').value = id; go(); } });
+    T.refsAba = '';
+    const entrada = async id => {
       const box = c.querySelector('#fb-res'); box.innerHTML = '<div class="nota">Buscando…</div>';
-      let r; try { r = await post('bib', { entrada: c.querySelector('#fb-id').value }); } catch (e) { box.innerHTML = `<div class="ferr-vazio">${esc(e.message)}</div>`; return; }
+      let r; try { r = await post('bib', { entrada: id }); } catch (e) { box.innerHTML = `<div class="ferr-vazio">${esc(e.message)}</div>`; return; }
       if (!r.ok) { box.innerHTML = `<div class="ferr-vazio">${esc(r.erro)}</div>`; return; }
       box.innerHTML = `<div class="nota">Fonte: ${esc(r.fonte)} — você pode editar a entrada antes de adicionar.</div><textarea class="ferr-ta" id="fb-bib" rows="9" spellcheck="false">${esc(r.bib)}</textarea>
         <div class="row"><button class="btn sm primary" data-i="add">Adicionar ao .bib do documento</button><button class="btn sm" data-i="cite">Inserir \\cite{…}</button><button class="btn sm" data-i="cp">Copiar</button></div><div class="nota" id="fb-msg"></div>`;
@@ -1127,6 +1143,7 @@
       box.querySelector('[data-i=cite]').onclick = () => { const k = chaveDe(); if (k) inserir('\\cite{' + k + '}', { emLinha: true }); };
       box.querySelector('[data-i=cp]').onclick = () => copia(c.querySelector('#fb-bib').value);
     };
+    const go = () => { const q = c.querySelector('#fb-id').value.trim(); if (q) entrada(q); };
     c.querySelector('#fb-go').onclick = go;
     c.querySelector('#fb-id').addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); });
   }

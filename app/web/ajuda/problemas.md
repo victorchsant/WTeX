@@ -1,6 +1,6 @@
 # Erros, corretor e aparência
 
-## Problemas do documento
+## Avisos do documento
 
 ![Uma referência digitada errada: o WTeX mostra a linha e sugere a correção.](img/problemas.png)
 
@@ -10,6 +10,18 @@ O botão no alto mostra quantos erros e avisos há. Clique para ver a lista, com
 - Se a compilação falhar, a lista inclui o erro do LaTeX com a linha.
 - O verificador nunca altera nada sozinho.
 - Se ele acusar algo que o seu projeto aceita, use **ignorar** ou **todos assim**. Isso fica guardado por arquivo e pode ser desfeito no rodapé da lista.
+
+A janela tem quatro abas: **LaTeX**, **Ortografia**, **Cruzamentos** e **Referências**.
+
+## Aba Referências
+
+Aponta o que pode prejudicar uma entrada da bibliografia (`thebibliography` e as entradas citadas do `.bib`):
+
+- **Erros:** entrada vazia ou com o texto de exemplo, dado por preencher (`??`, TODO), chaves desencontradas, `&`, `#`, `%` ou `_` sem barra, chave repetida.
+- **Avisos:** falta de autor, título ou ano, não dizer onde o trabalho saiu, a mesma obra duas vezes.
+- DOI, link, volume, número e páginas **não são exigidos**.
+
+A conferência é feita no seu computador. **Pesquisar a lista e sugerir** procura cada entrada na internet, só quando você clica, e cada troca depende do seu aceite.
 
 ## Corretor ortográfico
 

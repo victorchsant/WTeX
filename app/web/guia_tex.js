@@ -101,13 +101,13 @@
       <label class="cm-i org-op" title="Só entre enunciados, figuras, tabelas e seções do nível principal do documento; listas, fórmulas e ambientes aninhados não recebem linhas em branco (para não mudar o recuo do texto)"><input type="checkbox" data-k="orgQuebras" ${opc.orgQuebras !== false ? 'checked' : ''}> Linha em branco entre blocos</label>
       <label class="cm-i org-op" title="Uma fórmula $…$ partida em várias linhas ($ sozinho, conteúdo, $ sozinho) volta para uma linha só, junto do texto em volta. Só dentro do mesmo parágrafo; não mexe em $$…$$, \[…\], ambientes de fórmula nem comentários"><input type="checkbox" data-k="orgMath" ${opc.orgMath !== false ? 'checked' : ''}> Juntar fórmulas partidas em linhas</label>
       <label class="est-lin">Recuo <select data-k="orgUnidade"><option value="tab"${(opc.orgUnidade || 'tab') === 'tab' ? ' selected' : ''}>Tab</option><option value="2"${opc.orgUnidade === '2' ? ' selected' : ''}>2 espaços</option><option value="4"${opc.orgUnidade === '4' ? ' selected' : ''}>4 espaços</option></select></label>
-      <div class="cm-sep"></div><button type="button" class="cm-i" data-a="go">Organizar agora</button>
+      <div class="cm-sep"></div><button type="button" class="cm-i" data-a="go">Organizar agora</button><button type="button" class="cm-i" data-a="refs" title="Nomes (sobrenome antes), formato, ordem e repetidas da bibliografia">⇅ Organizar referências…</button>
       <div class="muted small org-nota">Não mexe em verbatim nem em comentários.</div>`;
     document.body.appendChild(pop);
     const r = ev.currentTarget.getBoundingClientRect();
     pop.style.left = Math.min(r.left, innerWidth - pop.offsetWidth - 8) + 'px'; pop.style.top = (r.bottom + 4) + 'px';
     pop.addEventListener('change', e => { const k = e.target.dataset.k; if (k) { opc[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; T.salvaOpc(); } });
-    pop.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { fechaPop(); organizar(); } });
+    pop.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { fechaPop(); organizar(); } else if (e.target.closest('[data-a="refs"]')) { fechaPop(); T.refsAba = 'org'; T.ferramentas('bib'); } });
     document.addEventListener('pointerdown', foraPop, true); document.addEventListener('keydown', teclaPop, true);
   };
   window.WTeX.organizarCodigo = organizar;

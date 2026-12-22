@@ -1674,6 +1674,21 @@ def _versao():
         return '?'
 
 
+_refs = None
+
+
+def busca_de_referencias():
+    """o módulo refs.py do TexAnalyst (busca e download por título, DOI ou arXiv), ou None"""
+    global _refs
+    pasta = caminhos.texanalyst()
+    if _refs is None and pasta and (pasta / 'app' / 'refs.py').is_file():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('ta_refs', pasta / 'app' / 'refs.py')
+        _refs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_refs)
+    return _refs
+
+
 class H(BaseHTTPRequestHandler):
     server_version = 'WTeX/' + _versao()
 
@@ -2148,6 +2163,25 @@ class H(BaseHTTPRequestHandler):
                 elif acao == 'bib':
                     ent = (b.get('entrada') or '').strip()
                     r = F.bib_de_arxiv(ent) if re.search(r'arxiv|^\d{4}\.\d{4,5}|^[a-z\-]+/\d{7}', ent, re.I) else F.bib_de_doi(ent)
+                elif acao in ('ref-buscar', 'ref-baixar', 'ref-google'):          # o mesmo buscador de referências do TexAnalyst
+                    refs = busca_de_referencias()
+                    if refs is None:
+                        r = {'ok': False, 'erro': 'O TexAnalyst não está instalado junto: a busca de referências vem dele.'}
+                    elif acao == 'ref-google':
+                        r = {'ok': True, 'url': refs.abre_google(' '.join(str(b.get('q') or '').split())[:500])}
+                    elif acao == 'ref-buscar':
+                        itens, avisos = refs.buscar(b.get('q') or '')
+                        r = {'ok': True, 'itens': [{k: v for k, v in x.items() if k != 'pdfs'} for x in itens], 'avisos': avisos}
+                    else:
+                        doc = Path(b.get('caminho') or '')
+                        if not doc.is_file():
+                            r = {'ok': False, 'erro': 'Salve o documento antes: o PDF vai para a pasta "Referências" ao lado dele.'}
+                        else:
+                            try:
+                                arq, achado = refs.baixar(b.get('chave') or '', doc.parent / 'Referências')
+                                r = {'ok': True, 'baixado': bool(arq), 'arquivo': arq.name if arq else '', 'doi': achado.get('doi', ''), 'arxiv': achado.get('arxiv', '')}
+                            except ValueError as e:
+                                r = {'ok': False, 'erro': str(e)}
                 elif acao == 'bib-anexar':
                     r = F.anexa_bib(b.get('caminho') or '', b.get('bib') or '', b.get('arquivo') or None)
                 else:

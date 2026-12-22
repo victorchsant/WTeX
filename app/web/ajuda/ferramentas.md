@@ -45,10 +45,14 @@ Também há o botão **✓** ao lado do bloco no Visual e do ambiente na guia Te
 
 > Uma conta que não pôde ser provada não está necessariamente errada, e um teste numérico não é demonstração. Leia o motivo mostrado em cada resultado.
 
-## Gráfico, BibTeX, Projeto e Log
+## Gráfico, Referências, Projeto e Log
 
 - **Gráfico**: gera um gráfico para o documento.
-- **BibTeX**: busca a referência a partir de um DOI ou de um endereço do arXiv. A busca usa a internet.
+- **Referências**: busca um trabalho por título, DOI ou arXiv, põe na lista, gera a entrada `.bib` e baixa o PDF, quando há cópia livre, para a pasta `Referências`, ao lado do documento. A busca usa a internet.
+  - **Organizar a lista** muda o formato dos nomes (sobrenome antes, ABNT, AMS, APA), ordena, tira repetidas e, se você marcar, completa os dados pela internet. Primeiro mostra como fica; só muda com **Aplicar**.
+  - **A–Z Ordem alfabética** ordena por sobrenome (sem contar "de", "da", "van", "von"), iniciais, coautores, ano e título.
+  - **Sugestões para a lista** pesquisa todas as entradas e sugere correções, uma a uma.
+  - A mesma ferramenta abre ao clicar no título das referências no Visual e em **Organizar ▾** na guia TeX. Ela trabalha sobre `thebibliography`, não sobre o arquivo `.bib`.
 - **Projeto**: mostra a árvore dos arquivos ligados por `\input` e `\include`.
 - **Log**: lê o log da última compilação: erros, referências indefinidas e linhas que passam da margem.
 

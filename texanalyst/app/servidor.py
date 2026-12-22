@@ -52,7 +52,26 @@ def tarefa_analisar(paper_id):
     def run(msg):
         p = db.q1('SELECT * FROM papers WHERE id=?', (paper_id,))
         t0 = time.time()
-        n, ens = extrator.analisar(p['caminho'], lambda i, n, fase='': msg(f'{fase} página {i}/{n}'))
+        lido = None
+        if p.get('fonte'):          # artigo lido do código LaTeX: compila e tira os enunciados do .tex
+            import tex_import
+            try:
+                lido = tex_import.analisar(p['fonte'], db.DADOS, msg)
+            except Exception as e:          # não compilou: se há um PDF, lê o PDF como antes
+                if not Path(p['caminho']).is_file():
+                    raise
+                msg(f'O código não compilou ({e}); lendo o PDF.')
+        if lido:
+            pdf, n, ens, meta, avisos = lido
+            larg, alt = extrator.info_pdf(str(pdf))[1:]
+            db.ex('UPDATE papers SET caminho=?, paginas=?, larg=?, alt=?, titulo=CASE WHEN IFNULL(titulo,\'\')=\'\' THEN ? ELSE titulo END, autor=CASE WHEN IFNULL(autor,\'\')=\'\' THEN ? ELSE autor END WHERE id=?',
+                  (str(pdf), n, larg, alt, meta.get('titulo', ''), meta.get('autor', ''), paper_id))
+            for f in (db.DADOS / 'paginas').glob(f'{paper_id}[-_]*'):
+                f.unlink(missing_ok=True)
+            for a in avisos:
+                msg(a)
+        else:
+            n, ens = extrator.analisar(p['caminho'], lambda i, n, fase='': msg(f'{fase} página {i}/{n}'))
         # reconcilia com o que já existe: mantém o id (e relações, diagramas, documentos) dos enunciados que continuam;
         # preserva os editados/verificados/manuais; só atualiza o texto dos que ainda estão "automáticos"
         agora = db.agora()
@@ -186,10 +205,32 @@ def varre_pasta(pasta):
     pasta = Path(pasta)
     if not pasta.is_dir():
         raise ValueError('Pasta não encontrada: ' + str(pasta))
-    novos = 0
+    import tex_import
+    novos, do_tex = 0, set()
+    for f in tex_import.principais(pasta):          # primeiro os .tex: o PDF de mesmo nome ao lado é o mesmo artigo
+        if db.DADOS in f.parents:
+            continue
+        ao_lado = str(f.with_suffix('.pdf'))
+        do_tex.add(ao_lado.lower())
+        if db.q1('SELECT id FROM papers WHERE fonte=?', (str(f),)):
+            continue
+        ja = db.q1('SELECT id FROM papers WHERE caminho=?', (ao_lado,))
+        if ja:          # já estava como PDF: passa a ser lido do código na próxima análise
+            db.ex('UPDATE papers SET fonte=? WHERE id=?', (str(f), ja['id']))
+            continue
+        if Path(ao_lado).is_file():          # o PDF já está pronto: mostra-o de imediato; a análise é que lê o código
+            try:
+                n, w, h = extrator.info_pdf(ao_lado)
+                db.ex('INSERT INTO papers (caminho,nome,paginas,larg,alt,fonte) VALUES (?,?,?,?,?,?)', (ao_lado, f.stem, n, w, h, str(f)))
+                novos += 1
+                continue
+            except Exception:
+                pass
+        novo_tex(f)
+        novos += 1
     for f in sorted(pasta.rglob('*.pdf')):
         cam = str(f)
-        if db.q1('SELECT id FROM papers WHERE caminho=?', (cam,)):
+        if cam.lower() in do_tex or db.DADOS / 'tex' in f.parents or db.DADOS / 'tex_projetos' in f.parents or db.q1('SELECT id FROM papers WHERE caminho=?', (cam,)):
             continue
         try:
             n, w, h = extrator.info_pdf(cam)
@@ -198,6 +239,19 @@ def varre_pasta(pasta):
         db.ex('INSERT INTO papers (caminho,nome,paginas,larg,alt) VALUES (?,?,?,?,?)', (cam, f.stem, n, w, h))
         novos += 1
     return novos
+
+
+def novo_tex(fonte):
+    """artigo novo a partir de um .tex: entra na biblioteca e a compilação vai para a fila"""
+    import tex_import
+    ja = db.q1('SELECT id FROM papers WHERE fonte=?', (str(fonte),))
+    if ja:
+        return ja['id']
+    nome = tex_import.nome_do_artigo(fonte)
+    i = db.ex('INSERT INTO papers (caminho,nome,paginas,larg,alt,fonte) VALUES (?,?,0,612,792,?)',
+              (str(tex_import.pasta_de_saida(db.DADOS, fonte) / 'artigo.pdf'), nome, str(fonte)))
+    nova_tarefa('Compilar e analisar ' + nome, tarefa_analisar(i), 'analise')
+    return i
 
 
 REF = re.compile(r'\b(' + extrator.PALAVRAS + r')\s+([0-9]+(?:\.[0-9]+)*[a-z]?)', re.I)
@@ -334,6 +388,90 @@ class H(BaseHTTPRequestHandler):
             c = carrega_config(); c['pasta'] = b['pasta']; salva_config(c)
             novos = varre_pasta(b['pasta'])
             return self._resp(200, {'novos': novos})
+        # ---- referências: buscar (título, DOI, arXiv), baixar e ler a bibliografia de um artigo. Só com o clique da pessoa.
+        if p == '/api/tex/adicionar' and met == 'POST':          # arquivos do projeto (.tex, .sty, .bib…) ou um .zip
+            import tex_import
+            if int(self.headers.get('Content-Length') or 0) > tex_import.MAX_ENVIO * 4 // 3:
+                return self._resp(400, {'erro': 'Projeto grande demais.'})
+            try:
+                achados = tex_import.recebe(self._corpo().get('arquivos') or [], db.DADOS)
+            except Exception as e:
+                return self._resp(400, {'erro': str(e)})
+            return self._resp(200, {'ids': [novo_tex(f) for f in achados[:20]]})
+        if p == '/api/refs/diagrama' and met == 'POST':          # diagrama automático do cruzamento de referências dos artigos da sessão
+            import refs, organiza
+            ids = [int(i) for i in self._corpo().get('ids') or [] if str(i).isdigit()][:200]
+            if not ids:
+                return self._resp(400, {'erro': 'Não há artigos aqui.'})
+            organiza.le_titulos(ids)
+            arts = [a for a in db.q('SELECT * FROM papers WHERE id IN (%s)' % ','.join('?' * len(ids)), ids) if Path(a['caminho']).is_file()]
+            nos, setas, resumo = refs.cruzamento(arts)
+            dados = {'nos': nos, 'arestas': setas, 'vista': {'x': 20, 'y': 20, 'k': 0.9}, 'cont': {'n': len(nos), 'a': len(setas)}, 'sentido': 'basico', 'formato': 'reta'}
+            i = db.ex('INSERT INTO diagramas (nome,dados,criado,atualizado) VALUES (?,?,?,?)',
+                      ('Cruzamento de referências', json.dumps(dados, ensure_ascii=False), db.agora(), db.agora()))
+            return self._resp(200, {'id': i, **resumo})
+        if p == '/api/refs/buscar' and met == 'POST':
+            import refs
+            res, avisos = refs.buscar(self._corpo().get('q', ''))
+            return self._resp(200, {'itens': [{k: v for k, v in r.items() if k != 'pdfs'} | {'tem_pdf': bool(r['pdfs'])} for r in res], 'avisos': avisos})
+        if p == '/api/refs/google' and met == 'POST':          # a pesquisa no Google, no navegador da pessoa (o endereço é montado aqui)
+            import refs
+            q = ' '.join(str(self._corpo().get('q', '')).split())[:500]
+            if not q:
+                return self._resp(400, {'erro': 'nada para pesquisar'})
+            return self._resp(200, {'url': refs.abre_google(q)})
+        if p == '/api/refs/baixar' and met == 'POST':
+            import refs
+            base = carrega_config().get('pasta') or ''
+            pasta = (Path(base) if base and Path(base).is_dir() else db.DADOS) / 'Referências'
+            try:
+                arq, r = refs.baixar(self._corpo().get('chave', ''), pasta)
+            except ValueError as e:
+                return self._resp(400, {'erro': str(e)})
+            if not arq:
+                return self._resp(200, {'baixado': False, 'doi': r.get('doi', ''), 'titulo': r.get('titulo', ''), 'arxiv': r.get('arxiv', '')})
+            try:
+                n, w, h = extrator.info_pdf(str(arq))
+            except Exception:
+                arq.unlink(missing_ok=True)
+                return self._resp(200, {'baixado': False, 'doi': r.get('doi', ''), 'titulo': r.get('titulo', ''), 'arxiv': r.get('arxiv', '')})
+            i = db.ex('INSERT INTO papers (caminho,nome,paginas,larg,alt,titulo,autor,ano,revista) VALUES (?,?,?,?,?,?,?,?,?)',
+                      (str(arq), arq.stem, n, w, h, r.get('titulo', ''), r.get('autores', ''), r.get('ano', ''), r.get('revista') or ('arXiv:' + r['arxiv'] if r.get('arxiv') else '')))
+            nova_tarefa('Analisar ' + arq.stem, tarefa_analisar(i), 'analise')
+            return self._resp(200, {'baixado': True, 'id': i, 'arquivo': str(arq), 'titulo': r.get('titulo', '')})
+        m = re.fullmatch(r'/api/papers/(\d+)/referencias', p)
+        if m and met == 'GET':
+            import refs
+            pp = db.q1('SELECT * FROM papers WHERE id=?', (int(m.group(1)),))
+            if not pp or not Path(pp['caminho']).is_file():
+                return self._resp(404, {'erro': 'PDF não encontrado'})
+            return self._resp(200, {'itens': refs.bibliografia_guardada(pp['caminho'])})
+        m = re.fullmatch(r'/api/papers/(\d+)/citacoes/(\d+)', p)
+        if m and met == 'GET':
+            import refs
+            pp = db.q1('SELECT * FROM papers WHERE id=?', (int(m.group(1)),))
+            if not pp or not Path(pp['caminho']).is_file():
+                return self._resp(404, {'erro': 'PDF não encontrado'})
+            marcas = refs.citacoes(pp['caminho'], int(m.group(2)))
+            itens = {}
+            if marcas:
+                meus = [(x['id'], refs.normaliza(x['titulo'])) for x in db.q("SELECT id,titulo FROM papers WHERE titulo<>'' AND id<>?", (pp['id'],))]
+                usados = {x['n'] for x in marcas}
+                for i in refs.bibliografia_guardada(pp['caminho']):
+                    if i['n'] in usados:          # a referência já está na biblioteca?
+                        t = refs.normaliza(i['texto'])
+                        itens[i['n']] = dict(i, na_biblioteca=next((k for k, tt in meus if len(tt) > 20 and tt in t), None))
+            return self._resp(200, {'marcas': marcas, 'itens': itens})
+        # ---- traduções já guardadas de vários enunciados (cartões do diagrama noutro idioma)
+        if p == '/api/traducoes-enunciados' and met == 'GET':
+            alvo = qs.get('lang', 'en')
+            saida = {}
+            for i in [int(x) for x in qs.get('ids', '').split(',') if x.strip().isdigit()]:
+                for campo in ('texto', 'titulo'):
+                    r = tex.buscar_traducao(f'e{i}:{campo}', alvo)
+                    if r:
+                        saida.setdefault(str(i), {})[campo] = r['texto']
+            return self._resp(200, saida)
         # ---- papers
         if p == '/api/papers' and met == 'GET':
             return self._resp(200, [paper_resumo(r, contagem.get(r['id'], 0)) for contagem in [{x['paper_id']: x['n'] for x in db.q('SELECT paper_id, COUNT(*) AS n FROM enunciados GROUP BY paper_id')}] for r in db.q('SELECT * FROM papers ORDER BY nome')])

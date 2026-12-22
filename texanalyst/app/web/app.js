@@ -358,15 +358,139 @@ function abreSessao(pastaPadrao, depois) {
   };
 }
 window.salvaSessao = salvaSessao; window.abreSessao = abreSessao;
+/* artigo a partir do código: escolher os arquivos (ou um .zip), enviar, compilar */
+function adicionaTex() {
+  const i = document.createElement('input'); i.type = 'file'; i.multiple = true;
+  i.accept = '.tex,.ltx,.sty,.cls,.bib,.bbl,.bst,.def,.cfg,.clo,.tikz,.pgf,.zip,.gz,.tgz,.tar,.png,.jpg,.jpeg,.pdf,.eps';
+  i.onchange = async () => {
+    if (!i.files.length) return;
+    try {
+      toast('Enviando o projeto…');
+      const arquivos = await Promise.all([...i.files].map(f => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok({nome: f.name, b64: String(r.result).split(',')[1] || ''}); r.onerror = erro; r.readAsDataURL(f); })));
+      const x = await api('POST', '/tex/adicionar', {arquivos});
+      toast(`${x.ids.length} documento(s) na fila: compilando o LaTeX…`);
+      observa(() => { if (location.hash === '' || location.hash === '#/') render(); });
+      render();
+    } catch (e) { toast('Erro: ' + e.message); }
+  };
+  i.click();
+}
+/* cartão da referência clicada na página */
+function cartaoReferencia(r, ev) {
+  const velho = document.getElementById('cartao-ref'); if (velho) velho.remove();
+  const m = document.createElement('div'); m.id = 'cartao-ref'; m.className = 'card';
+  m.innerHTML = `<div class="small"><b>[${ESC(r.n)}]</b> ${ESC(r.texto)}</div><div class="row small" style="margin-top:8px">
+    ${r.na_biblioteca ? `<a class="btn sm primary" href="#/paper/${r.na_biblioteca}">📄 Abrir (já está na biblioteca)</a>` : '<button class="btn sm primary" id="cr-baixa">⤓ Buscar e baixar</button>'}
+    ${r.url ? `<a class="btn sm" href="${ESC(r.url)}" target="_blank" rel="noopener noreferrer">↗ Abrir o link</a>` : ''}<button class="btn sm" id="cr-x">Fechar</button></div>`;
+  document.body.appendChild(m);
+  m.style.left = Math.max(8, Math.min(ev.clientX, innerWidth - m.offsetWidth - 8)) + 'px';
+  m.style.top = Math.max(8, ev.clientY + 14 + m.offsetHeight > innerHeight ? ev.clientY - m.offsetHeight - 14 : ev.clientY + 14) + 'px';
+  const fecha = () => { m.remove(); document.removeEventListener('pointerdown', fora, true); document.removeEventListener('keydown', esc); window.removeEventListener('hashchange', fecha); };
+  const fora = e => { if (!m.contains(e.target)) fecha(); }, esc = e => { if (e.key === 'Escape') fecha(); };
+  document.addEventListener('pointerdown', fora, true); document.addEventListener('keydown', esc); window.addEventListener('hashchange', fecha);
+  $('#cr-x', m).onclick = fecha;
+  const b = $('#cr-baixa', m); if (b) b.onclick = () => { fecha(); janelaReferencia(r.consulta); };
+}
+
+/* ---------- referências: buscar por título, DOI ou arXiv; baixar a cópia livre; sem ela, avisar e mostrar o DOI ---------- */
+const enderecoRef = r => r.doi ? 'https://doi.org/' + encodeURI(r.doi) : (r.arxiv ? 'https://arxiv.org/abs/' + encodeURI(r.arxiv) : '');
+function avisoSemPdf(r) {
+  const url = enderecoRef(r), m = document.createElement('div'); m.className = 'modal'; m.style.zIndex = 70;
+  m.innerHTML = `<div class="box" style="width:min(560px,94vw)" role="alertdialog" aria-modal="true"><h3 style="margin:0">Não deu para baixar automaticamente</h3>
+    <p style="margin:0">${r.titulo ? '<b>' + ESC(r.titulo) + '</b><br>' : ''}Não achei uma cópia livre do PDF. ${url ? 'Acesse pelo endereço abaixo (pode pedir o acesso da sua instituição), salve o PDF na pasta da biblioteca e use <b>Escanear pasta</b>.' : 'Essa referência não tem DOI conhecido: procure pelo título no site da revista ou da editora.'}</p>
+    ${url ? `<p style="margin:0;word-break:break-all"><a href="${ESC(url)}" target="_blank" rel="noopener noreferrer">${ESC(url)}</a></p>` : ''}
+    <div class="row" style="justify-content:flex-end">${url ? '<button class="btn" id="av-c">⧉ Copiar o endereço</button>' : ''}<button class="btn" id="av-g">🔍 Pesquisar no Google</button><button class="btn primary" id="av-x">Entendi</button></div></div>`;
+  document.body.appendChild(m);
+  $('#av-x', m).onclick = () => m.remove(); m.onmousedown = ev => { if (ev.target === m) m.remove(); };
+  $('#av-g', m).onclick = () => pesquisaGoogle(r.doi || r.titulo || r.arxiv);
+  if (url) $('#av-c', m).onclick = () => { navigator.clipboard.writeText(url).then(() => toast('Endereço copiado.'), () => toast('Selecione o endereço e copie.')); };
+}
+async function pesquisaGoogle(q) {
+  try { await api('POST', '/refs/google', {q}); toast('Pesquisa aberta no navegador.'); } catch (e) { toast('Não deu para abrir o navegador: ' + e.message); }
+}
+function janelaReferencia(consulta, depois) {
+  const m = document.createElement('div'); m.className = 'modal'; m.style.zIndex = 60;
+  m.innerHTML = `<div class="box" style="width:min(760px,95vw)"><div class="row sb"><h3>🔎 Baixar referência</h3><button class="btn sm" id="rf-x">Fechar</button></div>
+    <div class="row"><input class="field" id="rf-q" style="flex:1;min-width:240px" placeholder="Título, DOI (10.…) ou número do arXiv (2101.00001)" value="${ESC(consulta || '')}"><button class="btn primary" id="rf-ok">Buscar e baixar</button><button class="btn" id="rf-g" title="Abre no navegador uma pesquisa pelo título ou DOI">🔍 Google</button></div>
+    <p class="muted small" style="margin:0">A busca usa a internet (arXiv, Crossref e OpenAlex) e só baixa cópias livres. Quando o resultado é o mesmo que você pediu, o download começa sozinho.</p>
+    <div id="rf-st" class="small"></div><div class="scroll" id="rf-res" style="max-height:52vh"></div></div>`;
+  document.body.appendChild(m);
+  let itens = [], mudou = false;
+  const fecha = () => { m.remove(); if (mudou && depois) depois(); };
+  $('#rf-x', m).onclick = fecha; m.onmousedown = ev => { if (ev.target === m) fecha(); };
+  const st = t => { $('#rf-st', m).textContent = t; };
+  const baixa = async (r, botao) => {
+    if (botao) botao.disabled = true;
+    st('Baixando “' + (r.titulo || r.doi || r.arxiv) + '”…');
+    try {
+      const x = await api('POST', '/refs/baixar', {chave: r.chave});
+      if (x.baixado) { mudou = true; st('Baixado: ' + x.arquivo + ' (a análise já está na fila).'); if (botao) botao.textContent = '✓ Baixado'; observa(); toast('Referência baixada.'); }
+      else { st('Sem cópia livre para baixar.'); if (botao) botao.disabled = false; avisoSemPdf(x); if (!x.doi && !x.arxiv) pesquisaGoogle(x.titulo || r.titulo); }
+    } catch (e) { st('Erro: ' + e.message); if (botao) botao.disabled = false; }
+  };
+  const busca = async () => {
+    const q = $('#rf-q', m).value.trim(); if (!q) { toast('Escreva o título, o DOI ou o número do arXiv.'); return; }
+    $('#rf-ok', m).disabled = true; st('Procurando…'); $('#rf-res', m).innerHTML = '';
+    try {
+      const x = await api('POST', '/refs/buscar', {q}); itens = x.itens;
+      st(x.avisos.join(' '));
+      $('#rf-res', m).innerHTML = itens.map((r, k) => `<div class="card flat" style="padding:8px 12px;margin-bottom:6px"><b>${ESC(r.titulo || r.doi || r.arxiv)}</b><div class="muted small">${ESC([r.autores, r.ano, r.revista].filter(Boolean).join(' · '))}</div>
+        <div class="row small" style="margin-top:6px"><button class="btn sm ${r.exato ? 'primary' : ''}" data-k="${k}">⤓ Baixar</button>${enderecoRef(r) ? `<a href="${ESC(enderecoRef(r))}" target="_blank" rel="noopener noreferrer">${ESC(r.doi ? 'DOI ' + r.doi : 'arXiv:' + r.arxiv)}</a>` : ''}<span class="tag">${ESC(r.fonte)}</span>${r.exato ? '<span class="tag ok">é o que você pediu</span>' : ''}</div></div>`).join('')
+        || `<div class="muted" style="padding:10px">Nada encontrado. Confira o título ou use o DOI.</div>`;
+      $$('[data-k]', m).forEach(b => b.onclick = () => baixa(itens[+b.dataset.k], b));
+      if (itens.length && itens[0].exato) await baixa(itens[0], $('[data-k="0"]', m));
+      else { await pesquisaGoogle(q); st((x.avisos.join(' ') + ' Não achei exatamente esse trabalho: abri uma pesquisa no Google no navegador.').trim()); }
+    } catch (e) { st('Erro: ' + e.message); await pesquisaGoogle(q); }
+    $('#rf-ok', m).disabled = false;
+  };
+  $('#rf-g', m).onclick = () => { const q = $('#rf-q', m).value.trim(); if (q) pesquisaGoogle(q); else toast('Escreva o título ou o DOI.'); };
+  $('#rf-ok', m).onclick = busca; $('#rf-q', m).onkeydown = ev => { if (ev.key === 'Enter') busca(); };
+  if (consulta) busca(); else $('#rf-q', m).focus();
+}
+async function janelaBibliografia(paperId) {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box" style="width:min(820px,95vw)"><div class="row sb"><h3>📚 Referências deste artigo</h3><div class="row"><button class="btn sm" id="bi-todas" title="Procura cada referência na internet e mostra onde achar ou baixar. Só roda quando você clica.">🌐 Pesquisar todas</button><button class="btn sm" id="bi-x">Fechar</button></div></div><div class="small muted" id="bi-st">Lendo o PDF…</div><div class="scroll" id="bi-res" style="max-height:60vh"></div></div>`;
+  document.body.appendChild(m);
+  $('#bi-x', m).onclick = () => m.remove(); m.onmousedown = ev => { if (ev.target === m) m.remove(); };
+  try {
+    const {itens} = await api('GET', `/papers/${paperId}/referencias`);
+    $('#bi-st', m).textContent = itens.length ? `${itens.length} referência(s). A leitura é automática: confira o texto na janela de busca antes de baixar.` : 'Não achei a lista de referências no texto deste PDF. Use “Baixar referência” na aba Textos.';
+    $('#bi-res', m).innerHTML = itens.map((r, k) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-bottom:6px"><button class="btn sm" data-r="${k}">🔎</button><span class="small"><b>[${ESC(r.n)}]</b> ${ESC(r.texto)}</span></div>`).join('');
+    $$('[data-r]', m).forEach(b => b.onclick = () => janelaReferencia(itens[+b.dataset.r].consulta));
+    const todas = $('#bi-todas', m); if (!itens.length) todas.hidden = true;
+    let rodando = false, parar = false;
+    todas.onclick = async () => {
+      if (rodando) { parar = true; return; }
+      rodando = true; parar = false; todas.textContent = '■ Parar'; let livres = 0, achadas = 0, feitas = 0;
+      for (const [k, r] of itens.entries()) {
+        if (parar || !m.isConnected) break;
+        const linha = $(`[data-r="${k}"]`, m).parentElement, alvo = linha.querySelector('.bi-sug') || linha.querySelector('span').appendChild(Object.assign(document.createElement('div'), {className: 'bi-sug muted'}));
+        $('#bi-st', m).textContent = `Pesquisando ${k + 1} de ${itens.length}…`; feitas++;
+        if (r.na_biblioteca) { alvo.textContent = '📄 Já está na sua biblioteca.'; continue; }
+        try {
+          const res = await api('POST', '/refs/buscar', {q: r.consulta}), x = res.itens.find(v => v.exato);
+          if (!x) { alvo.innerHTML = 'Não achei com segurança. <button class="btn sm">Google</button>'; alvo.querySelector('button').onclick = () => pesquisaGoogle(r.consulta); continue; }
+          achadas++; if (x.tem_pdf) livres++;
+          const link = x.doi ? `https://doi.org/${x.doi}` : x.url;
+          alvo.innerHTML = `${ESC([x.revista, x.ano, 'via ' + x.fonte].filter(Boolean).join(' · '))} ${x.tem_pdf ? '<button class="btn sm primary">⤓ Cópia livre</button>' : 'Sem cópia livre.'} ${link ? `<a href="${ESC(link)}" target="_blank" rel="noopener noreferrer">↗ Abrir</a>` : ''}`;
+          const bx = alvo.querySelector('button'); if (bx) bx.onclick = () => janelaReferencia(r.consulta);
+        } catch (e) { alvo.textContent = 'Não deu para pesquisar: ' + e.message; break; }
+      }
+      rodando = false; if (!m.isConnected) return;
+      todas.textContent = '🌐 Pesquisar todas';
+      $('#bi-st', m).textContent = `${parar ? 'Parado. ' : ''}${feitas} pesquisada(s): ${achadas} encontrada(s), ${livres} com cópia livre. Nada é baixado sem você pedir.`;
+    };
+  } catch (e) { $('#bi-st', m).textContent = 'Erro: ' + e.message; }
+}
 rota(/^\/$/, async () => {
   const [ps, cfg, ens] = await Promise.all([api('GET', '/papers'), api('GET', '/config'), api('GET', '/enunciados/resumo')]);          // ens: contagens {paper_id, tipo, status, n}
   const novos = ps.filter(p => p.estado === 'novo').length;
   let busca = '';
   let fp = escopo;          // ?pasta=Nome abre já nessa pasta (o WTeX usa para a sessão de exemplos)
-  const pastaDe = p => { const c = (p.caminho || '').replace(/\\/g, '/'), b = (cfg.pasta || '').replace(/\\/g, '/').replace(/\/$/, ''); const d = c.slice(0, c.lastIndexOf('/')); return b && d.toLowerCase().startsWith(b.toLowerCase()) ? d.slice(b.length).replace(/^\//, '') : d.split('/').pop(); };
+  const pastaDe = p => { const c = (p.fonte || p.caminho || '').replace(/\\/g, '/'), b = (cfg.pasta || '').replace(/\\/g, '/').replace(/\/$/, ''); const d = c.slice(0, c.lastIndexOf('/')); return b && d.toLowerCase().startsWith(b.toLowerCase()) ? d.slice(b.length).replace(/^\//, '') : d.split('/').pop(); };
   view(`<div id="stats"></div>
     <div class="card" id="cardscan"><div class="row"><input class="field" id="pasta" style="flex:1;min-width:260px" placeholder="Pasta com os PDFs (subpastas incluídas), ex.: C:\\Users\\...\\Artigos" value="${ESC(cfg.pasta || '')}"><button class="btn primary" id="scan">Escanear pasta</button>
-      <button class="btn" id="todos" ${novos ? '' : 'disabled'}>Analisar todos os novos (${novos})</button><button class="btn" id="org" title="Renomear os PDFs pelo título e organizar em pastas (com prévia e desfazer)">🗂 Organizar…</button><button class="btn" id="ss-salva" title="Salvar as análises, relações e diagramas dos artigos mostrados como um arquivo .wsessao">💾 Salvar sessão</button><button class="btn" id="ss-abre" title="Abrir um arquivo .wsessao numa pasta com os mesmos PDFs">📂 Abrir sessão…</button></div>
+      <button class="btn" id="todos" ${novos ? '' : 'disabled'}>Analisar todos os novos (${novos})</button><button class="btn" id="org" title="Renomear os PDFs pelo título e organizar em pastas (com prévia e desfazer)">🗂 Organizar…</button><button class="btn" id="cruz" title="Cria um diagrama com os artigos listados aqui: quem cita quem, e as obras de fora citadas por dois ou mais deles">🕸 Diagrama das referências</button><button class="btn" id="tex-add" title="Ler um artigo do código LaTeX: o .tex (com .sty, .bib, figuras…) ou um .zip do projeto. O programa compila o PDF e tira os enunciados do código.">📄 Adicionar LaTeX…</button><button class="btn" id="ref-busca" title="Procurar um artigo pelo título, DOI ou número do arXiv e baixar o PDF quando houver cópia livre">🔎 Baixar referência…</button><button class="btn" id="ss-salva" title="Salvar as análises, relações e diagramas dos artigos mostrados como um arquivo .wsessao">💾 Salvar sessão</button><button class="btn" id="ss-abre" title="Abrir um arquivo .wsessao numa pasta com os mesmos PDFs">📂 Abrir sessão…</button></div>
       <p class="muted small" style="margin:6px 0 0">A análise lê a camada de texto do PDF (cerca de 0,5 s por página) e acha definições, teoremas, lemas etc.</p></div>
     <div class="card" style="padding:0"><div class="row sb" style="padding:10px 14px"><h3>Artigos</h3><div class="row"><select class="field" id="fpasta" title="Mostrar só os artigos de uma pasta"></select><input class="field" id="busca" placeholder="filtrar por nome ou título…" style="min-width:220px"></div></div><div id="tab"></div></div>`);
   const noEscopo = p => fp === '__todas' || pastaDe(p) === fp;
@@ -398,6 +522,16 @@ rota(/^\/$/, async () => {
   desenhaStats();
   $('#org').onclick = () => abreOrganiza(() => render());
   $('#ss-salva').onclick = () => salvaSessao({ids: ps.filter(noEscopo).map(p => p.id), nome: (fp && fp !== '__todas' ? fp : 'biblioteca').replace(/[^\w-]+/g, '-'), rotulo: 'a sessão'});
+  $('#tex-add').onclick = () => adicionaTex();
+  $('#cruz').onclick = async () => {
+    const b = $('#cruz'); b.disabled = true; toast('Lendo as bibliografias…');
+    try {
+      const x = await api('POST', '/refs/diagrama', {ids: ps.filter(noEscopo).map(p => p.id)});
+      toast(`${x.entre} citação(ões) entre os artigos, ${x.comuns} obra(s) citada(s) em comum` + (x.sem_lista.length ? `; sem bibliografia legível: ${x.sem_lista.length}` : ''));
+      location.hash = '#/diagramas/' + x.id;
+    } catch (e) { toast('Erro: ' + e.message); b.disabled = false; }
+  };
+  $('#ref-busca').onclick = () => janelaReferencia('', () => render());
   $('#ss-abre').onclick = () => abreSessao(fp === '__todas' ? (cfg.pasta || '') : ((cfg.pasta || '').replace(/[\\/]$/, '') + '\\' + fp), () => render());
   tab();
   $('#busca').oninput = e => { busca = e.target.value; tab(); };
@@ -416,7 +550,7 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
   const lado = ls.get('lado', window.innerWidth > 1300);
   view(`<div class="pw"><aside class="side ${lado ? '' : 'fechada'}" id="side"><div class="ti">Artigos</div>${papers.map(p => `<a href="#/paper/${p.id}" class="${p.id === +id ? 'on' : ''}" title="${ESC(p.nome)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ESC(p.nome)}</span><small>${p.n_enunciados || ''}</small></a>`).join('')}</aside><div class="sep-v" id="sep-side" title="Arraste para mudar a largura (duplo clique: tamanho padrão)"></div>
     <div class="pmain"><div class="row sb" style="margin-bottom:10px"><div class="row"><button class="btn sm" id="lado" title="Mostrar/ocultar a lista de artigos">☰</button><a href="#/">Textos</a><span class="muted">/</span><h2>${ESC(paper.nome)}</h2><span class="grupo-vis"><button class="btn sm" id="t-pdf" title="Mostrar/ocultar a página do PDF">🗎 PDF</button><button class="btn sm" id="t-dir" title="Mostrar/ocultar o painel da direita (enunciados e diagrama)">☷ Painel</button></span><span class="muted small">${paper.paginas} págs. · <span id="cnt">${ens.length}</span> enunciados</span></div>
-    <div class="row"><button class="btn sm" id="ocr-lote" title="Lê por OCR os trechos ilegíveis ([?]) de todos os enunciados deste artigo que ainda não foram revisados">∑ OCR dos [?] (<span id="n-pend">0</span>)</button><button class="btn sm" id="dg-abre" title="Mostrar o diagrama deste artigo na aba da direita, ao lado do PDF">🕸 Diagrama</button><button class="btn sm" id="rel-auto" title="Procura citações como “Lemma 2.3” dentro dos enunciados">🔗 Detectar relações</button><button class="btn sm" id="reanalisa">${paper.estado === 'analisado' ? 'Reanalisar' : 'Analisar'}</button></div></div>
+    <div class="row"><button class="btn sm" id="ocr-lote" title="Lê por OCR os trechos ilegíveis ([?]) de todos os enunciados deste artigo que ainda não foram revisados">∑ OCR dos [?] (<span id="n-pend">0</span>)</button><button class="btn sm" id="dg-abre" title="Mostrar o diagrama deste artigo na aba da direita, ao lado do PDF">🕸 Diagrama</button><button class="btn sm" id="rel-auto" title="Procura citações como “Lemma 2.3” dentro dos enunciados">🔗 Detectar relações</button><button class="btn sm" id="ref-art" title="A lista de referências deste artigo: procurar e baixar cada uma">📚 Referências</button><button class="btn sm" id="reanalisa">${paper.estado === 'analisado' ? 'Reanalisar' : 'Analisar'}</button></div></div>
     <details class="card flat" style="padding:6px 12px"><summary>Dados do artigo (usados na bibliografia do TeX)</summary><div class="grade2" style="grid-template-columns:2fr 1fr 80px 1fr">
       <label class="f">Autor(es)<input class="field" data-meta="autor" value="${ESC(paper.autor)}"></label><label class="f">Revista / fonte<input class="field" data-meta="revista" value="${ESC(paper.revista)}"></label>
       <label class="f">Ano<input class="field" data-meta="ano" value="${ESC(paper.ano)}"></label><label class="f">Chave BibTeX<input class="field" data-meta="chave" placeholder="automática" value="${ESC(paper.chave)}"></label>
@@ -446,6 +580,7 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
     if (!alvo) { if (!ens.length) { alvo = (await api('POST', '/diagramas', {nome: paper.nome, dados: dadosVazios()})).id; } else { alvo = await diagramaDoArtigo(+id, paper.nome); } const l2 = await api('GET', '/diagramas'); $('#dl-sel').innerHTML = l2.map(d => `<option value="${d.id}">${ESC(d.nome)}</option>`).join('') + '<option value="novo">＋ Novo, com os enunciados deste artigo</option><option value="vazio">＋ Novo, vazio</option>'; }
     $('#dl-sel').value = alvo; await mostraDg(alvo);
   }
+  $('#ref-art').onclick = () => janelaBibliografia(+id);
   $('#dg-abre').onclick = () => abreDg(dgLat.hidden);
   $('#ab-enun').onclick = () => abreDg(false); $('#ab-dg').onclick = () => { if (dgLat.hidden) abreDg(true); };
   $('#dl-sel').onchange = async ev => {
@@ -488,7 +623,7 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
 
   const rolagem = $('#rolagem');
   const LARG = paper.larg || 612, ALT = paper.alt || 792;      // página em pontos (as caixas são guardadas em pontos)
-  rolagem.innerHTML = Array.from({length: paper.paginas}, (_, i) => `<div class="pagina" data-p="${i + 1}" style="aspect-ratio:${LARG} / ${ALT}"><img alt="página ${i + 1}" decoding="async"><div class="ov" data-p="${i + 1}"></div></div>`).join('');
+  rolagem.innerHTML = Array.from({length: paper.paginas}, (_, i) => `<div class="pagina" data-p="${i + 1}" style="aspect-ratio:${LARG} / ${ALT}"><img alt="página ${i + 1}" decoding="async"><div class="ov" data-p="${i + 1}"></div><div class="cits"></div></div>`).join('');
   const paginasEl = $$('.pagina', rolagem);
   const ovDe = p => paginasEl[p - 1].querySelector('.ov');
 
@@ -506,7 +641,20 @@ rota(/^\/paper\/(\d+)$/, async (id, params) => {
     }));
   }
   // rolagem contínua para baixo: cada página só baixa a imagem quando está perto da tela (IntersectionObserver); a página atual acompanha a rolagem
-  const carrega1 = el => { const im = $('img', el); if (!im.getAttribute('src')) im.src = `/api/papers/${id}/pagina/${el.dataset.p}.png`; };
+  const carrega1 = el => { const im = $('img', el); if (!im.getAttribute('src')) { im.src = `/api/papers/${id}/pagina/${el.dataset.p}.png`; marcaCitacoes(el); } };
+  /* as citações [n] e os itens da bibliografia ficam clicáveis na própria página */
+  async function marcaCitacoes(el) {
+    let x; try { x = await api('GET', `/papers/${id}/citacoes/${el.dataset.p}`); } catch (e) { return; }
+    const camada = $('.cits', el);
+    x.marcas.forEach(c => {
+      const [x0, t, x1, b] = c.box, r = x.itens[c.n]; if (!r) return;
+      const a = document.createElement('button'); a.className = 'cit'; a.type = 'button';
+      a.style.cssText = `left:${(x0 - 1) / LARG * 100}%;top:${(t - 1) / ALT * 100}%;width:${(x1 - x0 + 2) / LARG * 100}%;height:${(b - t + 2) / ALT * 100}%`;
+      a.title = `[${r.n}] ${r.texto}`; a.setAttribute('aria-label', 'Referência ' + r.n);
+      a.onclick = ev => { ev.stopPropagation(); cartaoReferencia(r, ev); };
+      camada.appendChild(a);
+    });
+  }
   const obs = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { carrega1(x.target); obs.unobserve(x.target); } }), {root: rolagem, rootMargin: '900px 0px'});
   paginasEl.forEach(p => obs.observe(p));
   let rolando = false, trava = 0;

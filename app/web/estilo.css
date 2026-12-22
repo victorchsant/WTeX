@@ -1599,3 +1599,13 @@ html.sx-g .lg-ta::selection{background:var(--sx-sel,rgba(90,140,255,.35));color:
 html:not(.sx-g) .lg-sx{display:none}
 html.sx-g-proprio .lg-ta{background:var(--sx-bg)}
 .lg-ta{font-family:var(--cod-fonte,Consolas),Consolas,monospace;font-weight:var(--cod-peso,400)}
+
+/* referências: buscar e organizar (janela de edição, ferramentas) */
+.bibref{margin:0 0 10px;font-size:13px;text-align:left;white-space:normal;line-height:1.4}
+.bibref .row{gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.bibref .br-q{flex:1;min-width:200px}
+.bibref .br-res,.bibref .br-prev{max-height:38vh;overflow:auto}
+.bibref .br-item{display:block;border-top:1px solid var(--line,#8884);padding:6px 0}
+.bibref label.br-item{display:flex;gap:8px;align-items:flex-start}
+.bibref .br-item.igual{opacity:.6}
+.bibref .br-antes{text-decoration:line-through;opacity:.55}

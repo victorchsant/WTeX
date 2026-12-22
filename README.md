@@ -61,10 +61,14 @@ Status tags: ✅ built and tested · 🧪 built, only partly tested (the note sa
 - 🧪 **AI for the text** (review, improve, translate, fix LaTeX, continue, explain, check a proof) through Anthropic, Google Gemini, OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio or llama.cpp; nothing is sent without a click. Tested only against a fake server (never with a real key).
 - ✅ **OCR** of formulas and text from PDFs (TexTeller, pix2text-mfr, RapidLatexOCR) with a correction window.
 - ✅ **Convert** Word, ODT, Markdown, HTML, TXT and PDF to LaTeX; export Markdown/text; Article ⇄ Beamer.
-- ✅ BibTeX tool, project overview, compilation log, tables, clipboard history ("Transfer").
+- ✅ **References**: search by title, DOI or arXiv, download open copies, organise the list (name styles, proper alphabetical order, duplicates) and get suggestions for the whole list, only when you click.
+- ✅ **Warnings** window with LaTeX, spelling, cross-check and reference tabs.
+- ✅ BibTeX entries, project overview, compilation log, tables, clipboard history ("Transfer").
 
 ### TexAnalyst (Library, optional)
 - ✅ Library of PDF articles: analyses each article and finds theorems, lemmas, definitions, examples and proofs (English and Portuguese labels), keeps clippings and checks.
+- ✅ Reads **LaTeX** projects (`.tex`, `.zip`): compiles them and takes the statements from the source itself.
+- ✅ Clickable citations in the PDF, reference download and a who-cites-whom diagram.
 - ✅ Statements tab with filters by type and article; every statement opens in its source PDF.
 - ✅ **Diagrams** of relations between statements, with arrows that route around the cards, several arrow styles and animated arrow flow; automatic relations.
 - ✅ Right-click actions, three box styles, export to PNG, PDF, SVG and animation, and **sessions** (analyses and diagrams saved as a file and reopened on the same PDFs).

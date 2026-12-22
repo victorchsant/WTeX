@@ -51,6 +51,7 @@ O botão **Documento**, na barra, escolhe classe, tamanho da letra, papel, idiom
 
 ## Referências e citações
 
+- Clique no título das referências para buscar um trabalho e organizar a lista (veja [Ferramentas](#ferramentas)).
 - Parar o mouse sobre uma citação ou referência mostra a obra ou o que foi referenciado.
 - O botão direito sobre a chamada leva ao `\label`, à obra, ao arquivo do `\input` ou à imagem.
 - Ao digitar `\cite{`, `\ref{` ou `\eqref{` aparece a lista de opções. Setas escolhem; Enter ou Tab aceitam.

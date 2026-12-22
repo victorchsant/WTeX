@@ -60,10 +60,14 @@ Legenda: ✅ feito e testado · 🧪 feito, só em parte testado (a nota diz o q
 - 🧪 **IA do texto** (revisar, melhorar, traduzir, corrigir LaTeX, continuar, explicar, conferir demonstração) por Anthropic, Google Gemini, OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio ou llama.cpp; nada é enviado sem o clique. Testada só com um servidor falso (nunca com chave de verdade).
 - ✅ **OCR** de fórmulas e texto em PDFs (TexTeller, pix2text-mfr, RapidLatexOCR) com janela de correção.
 - ✅ **Converter** Word, ODT, Markdown, HTML, TXT e PDF para LaTeX; exportar Markdown/texto; Artigo ⇄ Beamer.
-- ✅ Ferramenta BibTeX, visão do projeto, log da compilação, tabelas e histórico da área de transferência ("Transferência").
+- ✅ **Referências**: busca por título, DOI ou arXiv, download de cópias livres, organização da lista (formato dos nomes, ordem alfabética, repetidas) e sugestões para a lista toda, só quando você clica.
+- ✅ Janela **Avisos** com abas de LaTeX, ortografia, cruzamentos e referências.
+- ✅ Entradas BibTeX, visão do projeto, log da compilação, tabelas e histórico da área de transferência ("Transferência").
 
 ### TexAnalyst (Biblioteca, opcional)
 - ✅ Biblioteca de artigos em PDF: analisa cada artigo e acha teoremas, lemas, definições, exemplos e demonstrações (rótulos em inglês e português), guarda recortes e verificações.
+- ✅ Lê projetos **LaTeX** (`.tex`, `.zip`): compila e tira os enunciados do próprio código.
+- ✅ Citações clicáveis no PDF, download de referências e diagrama de quem cita quem.
 - ✅ Aba Enunciados com filtros por tipo e por artigo; cada enunciado abre no PDF de origem.
 - ✅ **Diagramas** de relações entre enunciados, com setas que desviam dos cartões, vários estilos de seta e fluxo animado nas setas; relações automáticas.
 - ✅ Ações pelo botão direito, três estilos de caixa, exportação em PNG, PDF, SVG e animação, e **sessões** (análises e diagramas salvos em arquivo e reabertos sobre os mesmos PDFs).

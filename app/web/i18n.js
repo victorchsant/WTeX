@@ -86,7 +86,7 @@
     // botões das janelas de edição e avisos fixos
     'Aplicar': 'Apply', 'Excluir': 'Delete', 'Ctrl+Enter aplica · Esc cancela': 'Ctrl+Enter applies · Esc cancels', 'Fórmula': 'Formula', 'em destaque': 'display', 'no texto': 'inline', 'Citação ▾ ': 'Citation ▾',
     'Mostrar no TeX': 'Show in TeX', 'Mostrar no PDF': 'Show in PDF', 'Copiar': 'Copy', 'Mudar o tipo deste campo (ex.: Definição → Exemplo), mantendo o conteúdo': 'Change this field’s type (e.g. Definition → Example), keeping the content',
-    'Problemas': 'Problems', 'Mostrar mais': 'Show more', 'Compilando…': 'Compiling…', 'PDF pronto': 'PDF ready', 'Erro na compilação': 'Compilation error', 'aberto': 'opened', 'Código aplicado ao documento.': 'Code applied to the document.',
+    'Problemas': 'Problems', 'Avisos': 'Warnings', '❝ Referências': '❝ References', 'Referências': 'References', 'Mostrar mais': 'Show more', 'Compilando…': 'Compiling…', 'PDF pronto': 'PDF ready', 'Erro na compilação': 'Compilation error', 'aberto': 'opened', 'Código aplicado ao documento.': 'Code applied to the document.',
     'PDF atualizado.': 'PDF refreshed.', 'PDF: ainda não compilado': 'PDF: not compiled yet', 'PDF: compilando o documento inteiro…': 'PDF: compiling the whole document…', 'PDF: erro na compilação': 'PDF: compilation error',
     'Pacotes LaTeX que faltarem': 'Missing LaTeX packages', 'Perguntar': 'Ask', 'Instalar sozinho': 'Install automatically', 'Não instalar': 'Do not install', 'Faltam pacotes LaTeX': 'LaTeX packages are missing',
     'Para compilar, este documento precisa de pacotes que ainda não estão instalados neste computador:': 'To compile, this document needs packages that are not installed on this computer yet:',

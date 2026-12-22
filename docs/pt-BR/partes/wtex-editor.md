@@ -9,7 +9,7 @@ Editor de LaTeX com modos Visual, Híbrido e TeX, PDF ao lado e ferramentas para
 - Edição visual do documento sem reescrever o que não foi tocado: o que o programa não entende volta idêntico.
 - Compilação com o LaTeX do computador, com preâmbulo pré-compilado (MiKTeX e pdfLaTeX) e SyncTeX.
 - PDF com lupa, modo escuro só na exibição, várias guias e OCR de trechos.
-- Ferramentas: revisar, calcular com passos, álgebra em outros programas, conferir contas, gráficos, BibTeX, converter,
+- Ferramentas: revisar, calcular com passos, álgebra em outros programas, conferir contas, gráficos, referências, converter,
   tabelas, gramática, tradução, IA opcional e WLean (verificação com Lean, grafo de ligações, rascunho de Lean para LaTeX).
 
 ## Onde está o código

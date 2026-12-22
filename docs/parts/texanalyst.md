@@ -1,6 +1,6 @@
 # TexAnalyst (Library area)
 
-A library of PDF articles: it finds statements, keeps clippings, builds relation diagrams and generates a `.tex`. It is **optional**:
+A library of PDF and LaTeX articles: it finds statements, keeps clippings, builds relation diagrams and generates a `.tex`. It is **optional**:
 the editor works without it.
 
 ![A statement marked in an invented article.](../../app/web/ajuda/img/biblioteca-artigo.png)
@@ -9,6 +9,8 @@ the editor works without it.
 
 Diagrams can be exported (PNG, PDF, SVG, animated HTML or SVG) and saved, with the analyses, as a `.wsessao` session
 that reopens on the same PDFs.
+
+It also downloads references (arXiv, DOI), makes the citations in the PDF clickable and draws a who-cites-whom diagram.
 
 ## How it connects to WTeX
 
@@ -22,6 +24,8 @@ It also works on its own, on port 8780.
 | `servidor.py` | local server and API |
 | `db.py` | SQLite database |
 | `extrator.py`, `texto.py`, `idioma.py` | reading the PDFs and rebuilding the text |
+| `tex_import.py` | reading and compiling LaTeX projects |
+| `refs.py` | searching, downloading and cross-referencing works |
 | `organiza.py` | renaming by title and arranging in folders |
 | `sessao_io.py` | saving and opening sessions |
 | `relacoes_tipo.py` | detecting the kind of relation |

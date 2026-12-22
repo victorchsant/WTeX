@@ -1,6 +1,6 @@
 # TexAnalyst (área Biblioteca)
 
-Biblioteca de artigos em PDF: acha enunciados, guarda recortes, monta diagramas de relações e gera um `.tex`. É **opcional**:
+Biblioteca de artigos em PDF e LaTeX: acha enunciados, guarda recortes, monta diagramas de relações e gera um `.tex`. É **opcional**:
 o editor funciona sem ele.
 
 ![Um enunciado marcado num artigo inventado.](../../../app/web/ajuda/img/biblioteca-artigo.png)
@@ -9,6 +9,8 @@ o editor funciona sem ele.
 
 Os diagramas podem ser exportados (PNG, PDF, SVG, animação em HTML ou SVG) e salvos, com as análises, como uma sessão
 `.wsessao` que reabre sobre os mesmos PDFs.
+
+Também baixa referências (arXiv, DOI), deixa as citações do PDF clicáveis e desenha o diagrama de quem cita quem.
 
 ## Como se liga ao WTeX
 
@@ -22,6 +24,8 @@ Ele também funciona sozinho, na porta 8780.
 | `servidor.py` | servidor local e API |
 | `db.py` | banco SQLite |
 | `extrator.py`, `texto.py`, `idioma.py` | leitura dos PDFs e reconstrução do texto |
+| `tex_import.py` | leitura e compilação de projetos LaTeX |
+| `refs.py` | busca, download e cruzamento de referências |
 | `organiza.py` | renomear pelo título e arrumar em pastas |
 | `tex.py` | gerador de `.tex` |
 | `sessao_io.py`, `relacoes_tipo.py` | salvar e abrir sessões; detectar o tipo de relação |

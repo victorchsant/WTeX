@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS traducoes (
 with _lock:
     _con.executescript(SCHEMA)
     cols = {r['name'] for r in _con.execute('PRAGMA table_info(papers)').fetchall()}
-    for c in ('autor', 'ano', 'chave', 'revista'):
+    for c in ('autor', 'ano', 'chave', 'revista', 'fonte'):          # fonte: o .tex de onde o artigo é lido
         if c not in cols:
             _con.execute(f"ALTER TABLE papers ADD COLUMN {c} TEXT DEFAULT ''")
     colse = {r['name'] for r in _con.execute('PRAGMA table_info(enunciados)').fetchall()}
